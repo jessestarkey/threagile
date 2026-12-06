@@ -67,10 +67,16 @@ func TestSqlNoSqlInjectionRuleCreateRisks(t *testing.T) {
 			expectRiskCreated:            false,
 			isVulnerableToQueryInjection: false,
 		},
-		"lax database always vulnerable to query injection": {
+		"lax protocol into a technology with no query language": {
 			assetType:                    types.Datastore,
 			protocol:                     types.HTTP,
 			isVulnerableToQueryInjection: false,
+			expectRiskCreated:            false,
+		},
+		"lax protocol into a queryable database": {
+			assetType:                    types.Datastore,
+			protocol:                     types.HTTP,
+			isVulnerableToQueryInjection: true,
 			expectRiskCreated:            true,
 			expectedLikelihood:           types.Likely,
 			expectedImpact:               types.MediumImpact,
@@ -304,7 +310,7 @@ func TestSqlNoSqlInjectionRuleGenerateRisksMultipleDatastoresEachWithRiskyFlowGe
 	assert.Len(t, risks, 2)
 }
 
-func TestSqlNoSqlInjectionRuleGenerateRisksLaxDatabaseProtocolNotVulnerableAttributeStillCreatesRisk(t *testing.T) {
+func TestSqlNoSqlInjectionRuleGenerateRisksLaxDatabaseProtocolNeedsAQueryableTechnology(t *testing.T) {
 	rule := NewSqlNoSqlInjectionRule()
 	risks, err := rule.GenerateRisks(&types.Model{
 		TechnicalAssets: map[string]*types.TechnicalAsset{
@@ -342,10 +348,9 @@ func TestSqlNoSqlInjectionRuleGenerateRisksLaxDatabaseProtocolNotVulnerableAttri
 	})
 
 	assert.Nil(t, err)
-	assert.Len(t, risks, 1)
-	// Lax protocol always triggers regardless of IsVulnerableToQueryInjection attribute
-	assert.Equal(t, types.Likely, risks[0].ExploitationLikelihood)
-	assert.Equal(t, types.MediumImpact, risks[0].ExploitationImpact)
+	// An HTTP link into a technology with no query language (a vault, file store, or log sink) has
+	// nothing to inject into.
+	assert.Empty(t, risks)
 }
 
 func TestSqlNoSqlInjectionRuleGenerateRisksNonDevOpsUsageVeryLikelyLikelihood(t *testing.T) {

@@ -58,8 +58,10 @@ func (r *SqlNoSqlInjectionRule) GenerateRisks(input *types.Model) ([]*types.Risk
 			potentialDatabaseAccessProtocol := incomingFlow.Protocol.IsPotentialDatabaseAccessProtocol()
 			isVulnerableToQueryInjection := technicalAsset.Technologies.GetAttribute(types.IsVulnerableToQueryInjection)
 			potentialLaxDatabaseAccessProtocol := incomingFlow.Protocol.IsPotentialLaxDatabaseAccessProtocol()
-			if potentialDatabaseAccessProtocol && isVulnerableToQueryInjection ||
-				potentialLaxDatabaseAccessProtocol {
+			// HTTP and binary links count too, for REST-based NoSQL databases, but only into a
+			// technology with a query language to inject into. Without that check, every HTTPS link
+			// into a vault, file store, or log sink would fire.
+			if (potentialDatabaseAccessProtocol || potentialLaxDatabaseAccessProtocol) && isVulnerableToQueryInjection {
 				risks = append(risks, r.createRisk(input, technicalAsset, incomingFlow))
 			}
 		}
