@@ -33,8 +33,8 @@ references: >-
   OWASP LLM Top 10 2026 LLM04 (Supply Chain); OWASP Top 10 for Agentic Applications 2026 ASI04
   (Agentic Supply Chain); OWASP Agentic Skills Top 10 2026 AST02 (Supply Chain Compromise); MITRE
   ATLAS AML.T0010 (AI Supply Chain Compromise) and AML.T0011.000 (Unsafe AI Artifacts); MAESTRO
-  layers 3 and 4; CWE-1357; CWE-494; CWE-829; NIST SP 800-53 SR-3, SR-4, SA-9, and SI-7; Mappings
-  from the OWASP GenAI Security Crosswalk 2026-Q3
+  layers 3 and 4; CWE-1357; CWE-494; CWE-829; NIST SP 800-53 SR-3, SR-4, SA-9, and SI-7; NIST SP
+  800-218A PW.4; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
   (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Are models, frameworks, and tool packages admitted only from an approved internal registry, pinned and verified by hash or signature on every load, scanned before admission, and tracked in an AI bill of materials?'
 detection_logic: >

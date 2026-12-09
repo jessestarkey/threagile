@@ -27,8 +27,8 @@ mitigation: >-
   or NuGet) that this asset uses.
 references: >-
   CWE-1104 (Use of Unmaintained Third Party Components); OWASP Top 10:2025 A03 (Software Supply
-  Chain Failures); NIST SP 800-53 RA-5 (Vulnerability Monitoring and Scanning); MITRE ATT&CK T1190
-  (Exploit Public-Facing Application)
+  Chain Failures); NIST SP 800-53 RA-5 (Vulnerability Monitoring and Scanning); NIST SP 800-218
+  (SSDF 1.1) PW.4, RV.1, RV.2; MITRE ATT&CK T1190 (Exploit Public-Facing Application)
 check: 'Is an SCA tool integrated into the CI/CD pipeline, scanning this asset''s full transitive dependency graph against a current known-vulnerability database on every build and on a recurring schedule?'
 detection_logic: >
   Confirm that an SCA tool runs in the CI/CD pipeline for this asset's build, and that its scan

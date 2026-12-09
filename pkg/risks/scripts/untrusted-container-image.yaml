@@ -27,7 +27,8 @@ mitigation: >-
   High CVEs above the organization's accepted threshold.
 references: >-
   DISA Kubernetes STIG; NIST SP 800-53 SA-12 (Supply Chain Protection) and SR-3 (Supply Chain
-  Controls and Processes); SLSA (Supply-chain Levels for Software Artifacts)
+  Controls and Processes); NIST SP 800-218 (SSDF 1.1) PW.4, PS.2; SLSA (Supply-chain Levels for
+  Software Artifacts)
 check: 'Is the image sourced only from a DoD-approved, scanned registry, pinned by digest, and signature-verified by an admission controller before it is scheduled?'
 detection_logic: >
   Audit the admission controller's image-verification policy (a Kyverno ClusterPolicy or a

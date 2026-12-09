@@ -23,8 +23,8 @@ mitigation: >-
   its eligibility for use in this pipeline, since malicious package versions are frequently
   identified and pulled within days of publication.
 references: >-
-  NIST SP 800-218 (Secure Software Development Framework, PW.4 and PO.5); NIST SP 800-53 SI-3
-  (Malicious Code Protection); OWASP Software Component Verification Standard
+  NIST SP 800-218 (SSDF 1.1) PO.5, PW.4; NIST SP 800-53 SI-3 (Malicious Code
+  Protection); OWASP Software Component Verification Standard
 check: 'Is the automatic execution of dependency install scripts suppressed in CI, and is a cooldown between publication and adoption enforced?'
 detection_logic: >
   Audit the package manager's CI configuration for install-script suppression flags, and for an

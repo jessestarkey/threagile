@@ -23,8 +23,8 @@ mitigation: >-
   Where the platform supports it, prefer a configuration that sources the pipeline definition
   exclusively from the repository, namely true pipeline-as-code with no console override capability.
 references: >-
-  NIST SP 800-218 (Secure Software Development Framework, PO.3 and PS.1); NIST SP 800-53 CM-3
-  (Configuration Change Control)
+  NIST SP 800-218 (SSDF 1.1) PO.3, PS.1; NIST SP 800-53 CM-3 (Configuration
+  Change Control)
 check: 'Are pipeline and policy edits made outside the repository restricted to a minimal administrative group and logged to the SIEM?'
 detection_logic: >
   Audit the CI/CD platform's access-control configuration for who can edit pipeline definitions or

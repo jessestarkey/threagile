@@ -25,8 +25,8 @@ mitigation: >-
   Where a dependency proxy or artifact repository manager is used, configure it to reserve the
   internal namespace and to block public-index publication under names that match it.
 references: >-
-  NIST SP 800-53 SR-4 (Provenance); NIST SP 800-218 (Secure Software Development Framework, PW.4);
-  OWASP Dependency Confusion guidance
+  NIST SP 800-53 SR-4 (Provenance); NIST SP 800-218 (SSDF 1.1) PW.4; OWASP
+  Dependency Confusion guidance
 check: 'Does the dependency resolver''s configuration restrict internally named packages to the internal feed, with no public-index fallback?'
 detection_logic: >
   Audit the package manager's scoped registry or upstream source configuration for every internally
