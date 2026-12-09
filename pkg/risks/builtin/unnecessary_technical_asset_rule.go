@@ -18,7 +18,6 @@ func (*UnnecessaryTechnicalAssetRule) Category() *types.RiskCategory {
 			"an indicator for an unnecessary technical asset (or for an incomplete model). " +
 			"This is also the case if the asset has no communication links (either outgoing or incoming).",
 		Impact:                     "If this risk is unmitigated, attackers might be able to target unnecessary technical assets.",
-		ASVS:                       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet:                 "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action:                     "Attack Surface Reduction",
 		Mitigation:                 "Try to avoid using technical assets that do not process or store anything.",

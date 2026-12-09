@@ -19,7 +19,7 @@ func (*UntrustedDeserializationRule) Category() *types.RiskCategory {
 			"<br><br>See <a href=\"https://christian-schneider.net/JavaDeserializationSecurityFAQ.html\">https://christian-schneider.net/JavaDeserializationSecurityFAQ.html</a> " +
 			"for more details.",
 		Impact:     "If this risk is unmitigated, attackers might be able to execute code on target systems by exploiting untrusted deserialization endpoints.",
-		ASVS:       "V5 - Validation, Sanitization and Encoding Verification Requirements",
+		ASVS:       "V1 - Encoding and Sanitization",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
 		Action:     "Stop deserializing untrusted input with native object serializers. Instead, use data-only formats with schema validation, and enforce strict type allowlists where native deserialization must remain.",
 		Mitigation: "Replace native object serialization on every externally reachable interface (Java ObjectInputStream and RMI, .NET BinaryFormatter and unvalidated ViewState, Python pickle, PHP unserialize, Ruby Marshal, and unsafe YAML loaders) with JSON or Protocol Buffers bound to explicit DTO types and validated against a schema.\n" +

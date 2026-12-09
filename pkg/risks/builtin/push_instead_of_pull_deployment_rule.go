@@ -20,7 +20,6 @@ func (*PushInsteadPullDeploymentRule) Category() *types.RiskCategory {
 			"interfaces.",
 		Impact: "If this risk is unmitigated, attackers might have more potential target vectors for attacks, as the overall attack surface is " +
 			"unnecessarily increased.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Replace push-based deployment from the build pipeline with a pull-based GitOps agent inside the target " +
 			"environment that fetches and verifies signed artifacts itself.",

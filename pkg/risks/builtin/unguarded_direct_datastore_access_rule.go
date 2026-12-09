@@ -16,7 +16,6 @@ func (*UnguardedDirectDatastoreAccessRule) Category() *types.RiskCategory {
 		Title:       "Unguarded Direct Datastore Access",
 		Description: "Data stores accessed across trust boundaries must be guarded by some protecting service or application.",
 		Impact:      "If this risk is unmitigated, attackers might be able to directly attack sensitive data stores without any protecting components in-between.",
-		ASVS:        "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet:  "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Remove direct cross-boundary access to this datastore by placing an application service or API in front of " +
 			"it, and restrict the datastore's network rules to that service alone.",

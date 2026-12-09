@@ -23,7 +23,6 @@ func (*MissingNetworkSegmentationRule) Category() *types.RiskCategory {
 			"by a network segmentation trust-boundary.",
 		Impact: "If this risk is unmitigated, attackers successfully attacking other components of the system might have an easy path towards " +
 			"more valuable targets, as they are not separated by network segmentation.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Place this high-value asset in its own network segment with default-deny rules that admit only its documented " +
 			"callers and ports.",

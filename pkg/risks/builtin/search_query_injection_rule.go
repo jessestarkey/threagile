@@ -20,7 +20,7 @@ func (*SearchQueryInjectionRule) Category() *types.RiskCategory {
 			"for more details (here related to Solr, but in general showcasing the topic of search query injections).",
 		Impact: "If this risk remains unmitigated, attackers might be able to read more data from the search index and " +
 			"eventually further escalate towards a deeper system penetration via code executions.",
-		ASVS:       "V5 - Validation, Sanitization and Encoding Verification Requirements",
+		ASVS:       "V1 - Encoding and Sanitization",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
 		Action: "Build search queries with the client library's structured query API and escaped user terms, never by " +
 			"concatenating caller input into query strings, and never forward caller parameters to the engine unfiltered.",

@@ -20,7 +20,6 @@ func (*UncheckedDeploymentRule) Category() *types.RiskCategory {
 			"There are several open-source and commercial tools existing in the categories DAST, SAST, and IAST.",
 		Impact: "If this risk remains unmitigated, vulnerabilities in custom-developed software or their dependencies " +
 			"might not be identified during continuous deployment cycles.",
-		ASVS:       "V14 - Configuration Verification Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
 		Action: "Add SAST, software composition analysis, secret scanning, IaC scanning, container image scanning, and DAST as " +
 			"blocking gates that every artifact must pass before it can reach production.",

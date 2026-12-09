@@ -17,7 +17,7 @@ func (*CrossSiteRequestForgeryRule) Category() *types.RiskCategory {
 		Description: "When a web application is accessed via web protocols Cross-Site Request Forgery (CSRF) risks might arise.",
 		Impact: "If this risk remains unmitigated, attackers might be able to trick logged-in victim users into unwanted actions within the web application " +
 			"by visiting an attacker controlled web site.",
-		ASVS:       "V4 - Access Control Verification Requirements",
+		ASVS:       "V3 - Web Frontend Security",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
 		Action: "Protect every state-changing request with the framework's synchronizer token or signed double-submit cookie, " +
 			"and set SameSite on all session cookies as defense in depth.",

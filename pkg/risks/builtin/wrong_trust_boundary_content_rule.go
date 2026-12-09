@@ -17,7 +17,6 @@ func (*WrongTrustBoundaryContentRule) Category() *types.RiskCategory {
 		Description: "When a trust boundary of type " + types.NetworkPolicyNamespaceIsolation.String() + " contains " +
 			"non-container assets it is likely to be a model failure.",
 		Impact:                     "If this potential model error is not fixed, some risks might not be visible.",
-		ASVS:                       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet:                 "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
 		Action:                     "Model Consistency",
 		Mitigation:                 "Try to model the correct types of trust boundaries and data assets.",

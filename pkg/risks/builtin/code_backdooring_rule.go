@@ -19,7 +19,6 @@ func (*CodeBackdooringRule) Category() *types.RiskCategory {
 			"backdooring of dependencies and even of more lower-level build infrastructure, like backdooring compilers (similar to what the XcodeGhost malware did) or dependencies.",
 		Impact: "If this risk remains unmitigated, attackers might be able to execute code on and completely takeover " +
 			"production environments.",
-		ASVS:       "V10 - Malicious Code Verification Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html",
 		Action: "Restrict source repository and build pipeline access to managed devices over private networks, enforce signed " +
 			"commits with mandatory independent review, and sign and verify every build artifact.",

@@ -17,7 +17,6 @@ func (*IncompleteModelRule) Category() *types.RiskCategory {
 		Description: "When the threat model contains unknown technologies or transfers data over unknown protocols, this is " +
 			"an indicator for an incomplete model.",
 		Impact:                     "If this risk is unmitigated, other risks might not be noticed as the model is incomplete.",
-		ASVS:                       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet:                 "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
 		Action:                     "Threat Modeling Completeness",
 		Mitigation:                 "Try to find out what technology or protocol is used instead of specifying that it is unknown.",

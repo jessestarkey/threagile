@@ -17,7 +17,7 @@ func (*UnencryptedAssetRule) Category() *types.RiskCategory {
 		Description: "Due to the confidentiality rating of the technical asset itself and/or the stored data assets " +
 			"this technical asset must be encrypted. The risk rating depends on the sensitivity technical asset itself and of the data assets stored.",
 		Impact:     "If this risk is unmitigated, attackers might be able to access unencrypted data when successfully compromising sensitive components.",
-		ASVS:       "V6 - Stored Cryptography Verification Requirements",
+		ASVS:       "V14 - Data Protection",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
 		Action: "Enable encryption at rest for this asset and all of its backups and snapshots using FIPS 140-validated " +
 			"cryptography, with customer-managed keys held in a separate key vault for sensitive data.",

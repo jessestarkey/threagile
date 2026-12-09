@@ -19,7 +19,7 @@ func (*MissingIdentityPropagationRule) Category() *types.RiskCategory {
 			"For DevOps usages at least a technical-user authorization is required.",
 		Impact: "If this risk is unmitigated, attackers might be able to access or modify foreign data after a successful compromise of a component within " +
 			"the system due to missing resource-based authorization checks.",
-		ASVS:       "V4 - Access Control Verification Requirements",
+		ASVS:       "V8 - Authorization",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html",
 		Action: "Propagate the end user's verified identity to this backend asset in a signed token, and enforce object- and " +
 			"function-level authorization against that identity on every request.",

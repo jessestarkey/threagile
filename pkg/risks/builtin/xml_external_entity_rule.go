@@ -18,7 +18,7 @@ func (*XmlExternalEntityRule) Category() *types.RiskCategory {
 		Impact: "If this risk is unmitigated, attackers might be able to read sensitive files (configuration data, key/credential files, deployment files, " +
 			"business data files, etc.) form the filesystem of affected components and/or access sensitive services or files " +
 			"of other components.",
-		ASVS:       "V14 - Configuration Verification Requirements",
+		ASVS:       "V1 - Encoding and Sanitization",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html",
 		Action: "Disable DTD processing and external entity resolution in every XML parser that handles caller-supplied XML, " +
 			"or move the interface to a non-XML format.",

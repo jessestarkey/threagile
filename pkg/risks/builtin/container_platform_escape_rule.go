@@ -21,7 +21,6 @@ func (*ContainerPlatformEscapeRule) Category() *types.RiskCategory {
 		Impact: "If this risk is unmitigated, attackers which have successfully compromised a container (via other vulnerabilities) " +
 			"might be able to deeply persist in the target system by executing code in many deployed containers " +
 			"and the container platform itself.",
-		ASVS:       "V14 - Configuration Verification Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
 		Action: "Harden the container platform against escape: enforce the restricted pod security profile, block privileged " +
 			"and host-namespace workloads, and apply the DISA Kubernetes STIG or CIS Kubernetes Benchmark.",

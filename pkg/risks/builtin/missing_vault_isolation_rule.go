@@ -18,7 +18,6 @@ func (*MissingVaultIsolationRule) Category() *types.RiskCategory {
 			"by their own network segmentation trust-boundary (" + types.ExecutionEnvironment.String() + " boundaries do not count as network isolation).",
 		Impact: "If this risk is unmitigated, attackers successfully attacking other components of the system might have an easy path towards " +
 			"highly sensitive vault assets and their data stores, as they are not separated by network segmentation.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Isolate the secrets vault and its storage backend in a dedicated network segment reachable only through " +
 			"private endpoints by the workloads that need it.",

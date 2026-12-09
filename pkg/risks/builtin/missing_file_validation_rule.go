@@ -16,7 +16,7 @@ func (*MissingFileValidationRule) Category() *types.RiskCategory {
 		Title:       "Missing File Validation",
 		Description: "When a technical asset accepts files, these input files should be strictly validated about filename and type.",
 		Impact:      "If this risk is unmitigated, attackers might be able to provide malicious files to the application.",
-		ASVS:        "V12 - File and Resources Verification Requirements",
+		ASVS:        "V5 - File Handling",
 		CheatSheet:  "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
 		Action:      "Validate every uploaded file server-side by allowlisted type, content signature, and size, then rename it, scan it for malware, and store it outside the web root.",
 		Mitigation: "Accept only an allowlist of the file types that the business function needs, and confirm each file's real type server-side from its magic bytes (Apache Tika or libmagic), never from the client's Content-Type or filename.\n" +

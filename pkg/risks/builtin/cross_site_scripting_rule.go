@@ -17,7 +17,7 @@ func (*CrossSiteScriptingRule) Category() *types.RiskCategory {
 		Description: "For each web application Cross-Site Scripting (XSS) risks might arise. In terms " +
 			"of the overall risk level take other applications running on the same domain into account as well.",
 		Impact:     "If this risk remains unmitigated, attackers might be able to access individual victim sessions and steal or modify user data.",
-		ASVS:       "V5 - Validation, Sanitization and Encoding Verification Requirements",
+		ASVS:       "V1 - Encoding and Sanitization",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
 		Action: "Apply context-aware output encoding through an auto-escaping template engine, eliminate unsafe DOM sinks, and " +
 			"deploy a strict nonce- or hash-based Content Security Policy.",

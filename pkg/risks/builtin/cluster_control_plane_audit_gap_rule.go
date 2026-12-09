@@ -24,7 +24,6 @@ func (*ClusterControlPlaneAuditGapRule) Category() *types.RiskCategory {
 			"secret access, or admission-controller decisions.",
 		Impact: "If this risk remains unmitigated, post-compromise lateral movement inside the cluster produces no audit " +
 			"trail for an incident responder to reconstruct.",
-		ASVS:       "V7 - Error Handling and Logging",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html",
 		Action: "Deploy an explicit Kubernetes audit policy capturing exec/attach/port-forward, secret access, and " +
 			"admission-controller decisions at Request or RequestResponse level, forwarded to the SIEM.",

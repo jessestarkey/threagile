@@ -20,7 +20,7 @@ func (*MissingVaultRule) Category() *types.RiskCategory {
 			"This component is usually some kind of Vault.",
 		Impact: "If this risk is unmitigated, attackers might be able to easier steal config secrets (like credentials, private keys, client certificates, etc.) once " +
 			"a vulnerability to access files is present and exploited.",
-		ASVS:       "V6 - Stored Cryptography Verification Requirements",
+		ASVS:       "V13 - Configuration",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
 		Action: "Move every credential, key, and certificate out of configuration files, images, and environment variables " +
 			"into a dedicated secrets vault accessed through workload identity.",

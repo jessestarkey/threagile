@@ -18,7 +18,7 @@ func (*PathTraversalRule) Category() *types.RiskCategory {
 			"The risk rating depends on the sensitivity of the technical asset itself and of the data assets processed.",
 		Impact: "If this risk is unmitigated, attackers might be able to read sensitive files (configuration data, key/credential files, deployment files, " +
 			"business data files, etc.) from the filesystem of affected components.",
-		ASVS:       "V12 - File and Resources Verification Requirements",
+		ASVS:       "V5 - File Handling",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html",
 		Action: "Resolve every caller-influenced file path to its canonical form and verify it stays inside an allowlisted " +
 			"base directory, or replace caller-supplied filenames with server-side identifiers.",

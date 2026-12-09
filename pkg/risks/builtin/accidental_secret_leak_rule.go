@@ -21,7 +21,7 @@ func (*AccidentalSecretLeakRule) Category() *types.RiskCategory {
 			"checked-in or packaged-in passwords, API tokens, certificates, crypto keys, etc.",
 		Impact: "If this risk is unmitigated, attackers which have access to affected sourcecode repositories or artifact registries might " +
 			"find secrets accidentally checked-in.",
-		ASVS:       "V14 - Configuration Verification Requirements",
+		ASVS:       "V13 - Configuration",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Block secrets from entering source repositories and artifact registries with pre-commit and server-side push " +
 			"scanning, scan the existing history, and revoke and rotate any secret ever found.",

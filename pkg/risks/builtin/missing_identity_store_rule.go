@@ -18,7 +18,7 @@ func (*MissingIdentityStoreRule) Category() *types.RiskCategory {
 			"critical assets (and thus not seeing their risks).",
 		Impact: "If this risk is unmitigated, attackers might be able to exploit risks unseen in this threat model in the identity provider/store " +
 			"that is currently missing in the model.",
-		ASVS:       "V2 - Authentication Verification Requirements",
+		ASVS:       "V6 - Authentication",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
 		Action: "Add the identity provider and identity store that authenticate this system's users to the threat model, with " +
 			"their data flows to every asset that authorizes by end-user identity.",

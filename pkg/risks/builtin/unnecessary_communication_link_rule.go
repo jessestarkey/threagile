@@ -17,7 +17,6 @@ func (*UnnecessaryCommunicationLinkRule) Category() *types.RiskCategory {
 		Description: "When a technical communication link does not send or receive any data assets, this is " +
 			"an indicator for an unnecessary communication link (or for an incomplete model).",
 		Impact:                     "If this risk is unmitigated, attackers might be able to target unnecessary communication links.",
-		ASVS:                       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet:                 "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action:                     "Attack Surface Reduction",
 		Mitigation:                 "Try to avoid using technical communication links that do not send or receive anything.",

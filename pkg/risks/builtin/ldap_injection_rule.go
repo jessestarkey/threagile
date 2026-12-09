@@ -17,7 +17,7 @@ func (*LdapInjectionRule) Category() *types.RiskCategory {
 		Description: "When an LDAP server is accessed LDAP-Injection risks might arise. " +
 			"The risk rating depends on the sensitivity of the LDAP server itself and of the data assets processed.",
 		Impact:     "If this risk remains unmitigated, attackers might be able to modify LDAP queries and access more data from the LDAP server than allowed.",
-		ASVS:       "V5 - Validation, Sanitization and Encoding Verification Requirements",
+		ASVS:       "V1 - Encoding and Sanitization",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html",
 		Action: "Escape all caller-controlled input with RFC 4515 filter encoding and RFC 4514 DN encoding before it reaches " +
 			"an LDAP query, and bind with a least-privilege read-only service account.",

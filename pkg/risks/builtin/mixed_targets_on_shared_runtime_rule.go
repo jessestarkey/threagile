@@ -20,7 +20,6 @@ func (*MixedTargetsOnSharedRuntimeRule) Category() *types.RiskCategory {
 			"shared (underlying) runtime.",
 		Impact: "If this risk is unmitigated, attackers successfully attacking other components of the system might have an easy path towards " +
 			"more valuable targets, as they are running on the same shared runtime.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action:     "Runtime Separation",
 		Mitigation: "Use separate runtime environments for running different target components or apply similar separation styles to " +

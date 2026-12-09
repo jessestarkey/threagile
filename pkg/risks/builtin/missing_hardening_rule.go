@@ -22,7 +22,6 @@ func (r *MissingHardeningRule) Category() *types.RiskCategory {
 		Description: "Technical assets with a Relative Attacker Attractiveness (RAA) value of " + strconv.Itoa(r.raaLimit) + " % or higher should be " +
 			"explicitly hardened taking best practices and vendor hardening guides into account.",
 		Impact:     "If this risk remains unmitigated, attackers might be able to easier attack high-value targets.",
-		ASVS:       "V14 - Configuration Verification Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Apply and verify the DISA STIG or CIS benchmark for every layer of this high-value asset (OS, middleware, " +
 			"application), implemented as code and checked continuously.",

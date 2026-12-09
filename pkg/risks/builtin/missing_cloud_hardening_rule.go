@@ -20,7 +20,6 @@ func (*MissingCloudHardeningRule) Category() *types.RiskCategory {
 		Description: "Cloud components should be hardened according to the cloud vendor best practices. This affects their " +
 			"configuration, auditing, and further areas.",
 		Impact:     "If this risk is unmitigated, attackers might access cloud components in an unintended way.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Assess this cloud component against the provider's DISA STIG or CIS benchmark using continuous posture " +
 			"management, enforce guardrails as policy, and remediate every failed control.",

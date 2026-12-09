@@ -20,7 +20,6 @@ func (*UnguardedAccessFromInternetRule) Category() *types.RiskCategory {
 			"or reverse-proxy.",
 		Impact: "If this risk is unmitigated, attackers might be able to directly attack sensitive systems without any hardening components in-between " +
 			"due to them being directly exposed on the internet.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Remove direct internet reachability from this asset and route all inbound traffic through a reverse proxy, " +
 			"API gateway, or WAF in a DMZ, with administrative access only through a bastion or VPN.",

@@ -16,7 +16,7 @@ func (*MissingAuthenticationRule) Category() *types.RiskCategory {
 		Title:       "Missing Authentication",
 		Description: "Technical assets (especially multi-tenant systems) should authenticate incoming requests when the asset processes sensitive data. ",
 		Impact:      "If this risk is unmitigated, attackers might be able to access or modify sensitive data in an unauthenticated way.",
-		ASVS:        "V2 - Authentication Verification Requirements",
+		ASVS:        "V6 - Authentication",
 		CheatSheet:  "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
 		Action: "Require every request to this asset to carry a verified identity: enterprise identity provider authentication " +
 			"for users, and mutual TLS or short-lived workload identity tokens for services.",

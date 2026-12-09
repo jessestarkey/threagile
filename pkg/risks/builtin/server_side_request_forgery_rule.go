@@ -17,7 +17,7 @@ func (*ServerSideRequestForgeryRule) Category() *types.RiskCategory {
 		Description: "When a server system (i.e. not a client) is accessing other server systems via typical web protocols " +
 			"Server-Side Request Forgery (SSRF) or Local-File-Inclusion (LFI) or Remote-File-Inclusion (RFI) risks might arise. ",
 		Impact:     "If this risk is unmitigated, attackers might be able to access sensitive services or files of network-reachable components by modifying outgoing calls of affected components.",
-		ASVS:       "V12 - File and Resources Verification Requirements",
+		ASVS:       "V1 - Encoding and Sanitization",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
 		Action: "Remove caller control over outbound request destinations, or enforce a destination allowlist validated after " +
 			"DNS resolution, and block egress to metadata endpoints and internal address ranges.",

@@ -19,7 +19,7 @@ func (*UnencryptedCommunicationRule) Category() *types.RiskCategory {
 		Description: "Due to the confidentiality and/or integrity rating of the data assets transferred over the " +
 			"communication link this connection must be encrypted.",
 		Impact:     "If this risk is unmitigated, network attackers might be able to to eavesdrop on unencrypted sensitive data sent between components.",
-		ASVS:       "V9 - Communication Verification Requirements",
+		ASVS:       "V12 - Secure Communication",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html",
 		Action: "Encrypt this link with TLS 1.2 or higher (TLS 1.3 preferred) using FIPS-approved cipher suites and full " +
 			"certificate validation, or mutual TLS between services.",

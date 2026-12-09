@@ -20,7 +20,6 @@ func (*MissingBuildInfrastructureRule) Category() *types.RiskCategory {
 			"and built needs to be part of the model.",
 		Impact: "If this risk is unmitigated, attackers might be able to exploit risks unseen in this threat model due to " +
 			"critical build infrastructure components missing in the model.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html",
 		Action: "Add the developer endpoints, source repository, build pipeline, and artifact registry that produce this " +
 			"system's custom code to the threat model, with their data flows to the deployment targets.",

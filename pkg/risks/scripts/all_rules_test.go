@@ -93,6 +93,22 @@ var asvs5Chapters = []string{
 	"V17 - WebRTC",
 }
 
+// The built-in rules follow the same convention as the scripts: an optional asvs value that names
+// ASVS 5.0 chapters.
+func TestEveryBuiltInRuleCitesAsvs5ChaptersOnly(t *testing.T) {
+	for id, rule := range risks.GetBuiltInRiskRules() {
+		asvs := rule.Category().ASVS
+		if asvs == "" {
+			continue
+		}
+		t.Run(id, func(t *testing.T) {
+			for _, chapter := range strings.Split(asvs, " / ") {
+				assert.Contains(t, asvs5Chapters, chapter, "asvs must name an ASVS 5.0 chapter")
+			}
+		})
+	}
+}
+
 // kitchenSinkModel holds, for every technology in the catalogue, one in-scope process on a
 // container and one in-scope datastore on physical hardware, plus a few assets for rules gated on
 // machine, multi-tenancy or link facts. Everything is rated at the top of every CIA scale, so a

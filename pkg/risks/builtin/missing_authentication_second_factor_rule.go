@@ -19,7 +19,7 @@ func (*MissingAuthenticationSecondFactorRule) Category() *types.RiskCategory {
 		Description: "Technical assets (especially multi-tenant systems) should authenticate incoming requests with " +
 			"two-factor (2FA) authentication when the asset processes or stores highly sensitive data (in terms of confidentiality, integrity, and availability) and is accessed by humans.",
 		Impact:     "If this risk is unmitigated, attackers might be able to access or modify highly sensitive data without strong authentication.",
-		ASVS:       "V2 - Authentication Verification Requirements",
+		ASVS:       "V6 - Authentication",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
 		Action: "Require phishing-resistant multi-factor authentication (CAC/PIV or FIDO2) for every human session reaching " +
 			"this asset, enforced centrally at the identity provider.",

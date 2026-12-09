@@ -17,7 +17,6 @@ func (*DosRiskyAccessAcrossTrustBoundaryRule) Category() *types.RiskCategory {
 		Description: "Assets accessed across trust boundaries with critical or mission-critical availability rating " +
 			"are more prone to Denial-of-Service (DoS) risks.",
 		Impact:     "If this risk remains unmitigated, attackers might be able to disturb the availability of important parts of the system.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html",
 		Action: "Rate-limit and quota every cross-boundary entry point to this availability-critical asset, move maintenance " +
 			"access behind VPN or IP filtering, and deploy the asset redundantly.",

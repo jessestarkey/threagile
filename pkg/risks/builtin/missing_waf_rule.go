@@ -18,7 +18,6 @@ func (*MissingWafRule) Category() *types.RiskCategory {
 			"Even though a WAF is not a replacement for security (all components must be secure even without a WAF) it adds another layer of defense to the overall " +
 			"system by delaying some attacks and having easier attack alerting through it.",
 		Impact:     "If this risk is unmitigated, attackers might be able to apply standard attack pattern tests at great speed without any filtering.",
-		ASVS:       "V1 - Architecture, Design and Threat Modeling Requirements",
 		CheatSheet: "https://cheatsheetseries.owasp.org/cheatsheets/Virtual_Patching_Cheat_Sheet.html",
 		Action: "Route all traffic to this web application or API through a WAF running the OWASP Core Rule Set or provider " +
 			"managed rules in prevention mode, and lock the origin to accept traffic only from the WAF.",
