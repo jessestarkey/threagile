@@ -42,9 +42,14 @@ detection_logic: >
   audit the downstream logs for calls that are attributable only to the agent identity, with no
   originating user.
 risk_assessment: >
-  Critical when a shared or broad agent identity reaches assets that hold restricted-or-higher data,
-  or that have important-or-higher integrity or availability, especially across users or tenants.
-  However, the finding is High when every reachable asset is low-value.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the highest
+  confidentiality, integrity, or availability rating across the asset and the assets its service
+  identity reaches, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical when a
+  shared or broad agent identity reaches assets that hold restricted-or-higher data, or that have
+  important-or-higher integrity or availability, especially across users or tenants. However, the
+  finding is High when every reachable asset is low-value.
 false_positives: >
   This rule fires on any in-scope asset with the ai-agent-orchestrator, ai-tool-server, ai-gateway,
   or ai-multi-agent-gateway technology that has an authenticated outgoing link whose authorization

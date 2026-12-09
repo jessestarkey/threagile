@@ -33,8 +33,12 @@ detection_logic: >
   Then, alert if no scan has completed within the defined interval, or if the asset holds data but
   carries no sensitivity label at all.
 risk_assessment: >
-  High for any data store that holds CUI or PII, where no classification scan has ever been run, or
-  where the last scan predates the most recent significant data change.
+  Likelihood starts at Possible, and impact starts at Low. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for any data
+  store that holds CUI or PII, where no classification scan has ever been run, or where the last
+  scan predates the most recent significant data change.
 false_positives: >
   This rule fires on every in-scope datastore asset by design, so no tag suppresses it. Instead,
   dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated once the

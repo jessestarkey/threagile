@@ -40,8 +40,12 @@ detection_logic: >
   prompt-injection payloads through the natural-language interface. Finally, review the
   generated-query logs.
 risk_assessment: >
-  Critical when the model writes free-form queries over a broad service connection to a datastore
-  that holds confidential-or-higher data. Otherwise, the finding is High.
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the highest
+  confidentiality rating among the datastores the gateway queries, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is Critical when the model writes free-form queries over a broad service
+  connection to a datastore that holds confidential-or-higher data. Otherwise, the finding is High.
 false_positives: >
   This rule fires on an in-scope ai-agent-orchestrator, ai-tool-server, ai-llm-endpoint, or
   ai-rag-pipeline, namely the assets that turn requests into queries, that has an outgoing

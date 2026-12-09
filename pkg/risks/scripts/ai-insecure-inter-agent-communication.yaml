@@ -42,8 +42,13 @@ detection_logic: >
   agent identity, and confirm that it is rejected. Finally, audit the cross-agent logs for identity
   mismatches.
 risk_assessment: >
-  Critical for an unauthenticated or unencrypted agent-to-agent link that crosses a trust boundary
-  into an agent with important-or-higher integrity. Otherwise, the finding is High.
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the highest integrity
+  rating across the agent and the agents it reaches over insecure links, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is Critical for an unauthenticated or unencrypted agent-to-agent link
+  that crosses a trust boundary into an agent with important-or-higher integrity. Otherwise, the
+  finding is High.
 false_positives: >
   This rule fires on an in-scope ai-agent-orchestrator or ai-multi-agent-gateway with an outgoing
   link to another ai-agent-orchestrator or ai-multi-agent-gateway, where the link meets any of three

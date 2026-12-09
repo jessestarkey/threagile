@@ -29,8 +29,12 @@ detection_logic: >
   Kubescape against every running workload, and alert on capability violations. Finally, monitor the
   kernel audit logs for container processes whose cap_effective flags exceed the expected set.
 risk_assessment: >
-  High for containers with CAP_SYS_ADMIN or CAP_SYS_PTRACE, and Medium for CAP_NET_ADMIN or
-  CAP_NET_RAW. All of these are CAT II STIG findings.
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the highest of the
+  asset's confidentiality, integrity, and availability ratings, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is High for containers with CAP_SYS_ADMIN or CAP_SYS_PTRACE, and Medium
+  for CAP_NET_ADMIN or CAP_NET_RAW. All of these are CAT II STIG findings.
 false_positives: >
   This rule fires on every in-scope container asset by design, so no tag suppresses it. Instead,
   dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated once all

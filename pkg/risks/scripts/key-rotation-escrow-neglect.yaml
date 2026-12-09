@@ -31,8 +31,12 @@ detection_logic: >
   evidence that the escrow and recovery procedure for any customer-managed key was actually
   exercised, not merely documented.
 risk_assessment: >
-  High for customer-managed keys with no tested recovery procedure. However, the finding is Medium
-  for manual-only rotation of platform-managed keys.
+  Likelihood starts at Unlikely, and impact starts at Low. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for
+  customer-managed keys with no tested recovery procedure. However, the finding is Medium for
+  manual-only rotation of platform-managed keys.
 false_positives: >
   This rule fires on every in-scope vault asset by design, so no tag suppresses it. Instead, dispose
   of a confirmed-compliant asset through risk_tracking, logging it as mitigated once key rotation is

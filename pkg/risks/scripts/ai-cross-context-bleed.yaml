@@ -41,8 +41,13 @@ detection_logic: >
   cross-tenant and cross-session leakage tests, including concurrent sessions and cache reuse, and
   try to retrieve another user's content or content at a higher sensitivity level.
 risk_assessment: >
-  High when the asset mixes tenants or sensitivity levels that include confidential-or-higher data,
-  without per-tenant, per-level isolation. Otherwise, the finding is Medium.
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the highest
+  confidentiality rating across the asset and the data it stores or receives, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is High when the asset mixes tenants or sensitivity levels that include
+  confidential-or-higher data, without per-tenant, per-level isolation. Otherwise, the finding is
+  Medium.
 false_positives: >
   This rule fires on an in-scope ai-llm-endpoint, ai-rag-pipeline, or ai-agent-orchestrator that is
   multi_tenant, or whose context mixes sensitivity levels. Specifically, it fires when, among the

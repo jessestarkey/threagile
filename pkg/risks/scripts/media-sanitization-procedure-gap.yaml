@@ -29,9 +29,13 @@ detection_logic: >
   exercised for the most recent decommissioning, repurposing, or hardware-return event involving
   this asset's storage.
 risk_assessment: >
-  Medium where the disk is already encrypted with organization-controlled keys, since destroying the
-  key is an effective sanitization on its own. However, the finding is High where the disk is
-  unencrypted, or the encryption key is not organization-controlled.
+  Likelihood starts at Possible, and impact starts at Low. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Medium where the disk
+  is already encrypted with organization-controlled keys, since destroying the key is an effective
+  sanitization on its own. However, the finding is High where the disk is unencrypted, or the
+  encryption key is not organization-controlled.
 false_positives: >
   This rule fires on every in-scope virtual machine asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

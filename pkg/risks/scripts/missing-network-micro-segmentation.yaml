@@ -28,9 +28,13 @@ detection_logic: >
   objects, or that lacks a default-deny baseline. Then, cross-reference the result against the
   cluster's policy-as-code bundle for a cluster-wide enforcement policy.
 risk_assessment: >
-  Medium in isolation. However, it compounds sharply with any single-pod compromise elsewhere in the
-  cluster, since the absence of segmentation is what turns one compromised pod into unrestricted
-  reach across every other workload that shares the cluster.
+  Likelihood starts at Possible, and impact starts at Low. Impact steps on the highest of the
+  asset's confidentiality, integrity, and availability ratings, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is Medium in isolation. However, it compounds sharply with any
+  single-pod compromise elsewhere in the cluster, since the absence of segmentation is what turns
+  one compromised pod into unrestricted reach across every other workload that shares the cluster.
 false_positives: >
   This rule fires on every in-scope container, unless it sits (directly or nested) in a
   network-policy-namespace-isolation trust boundary, which is how the model shows a namespace-level

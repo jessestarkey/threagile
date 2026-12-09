@@ -30,8 +30,12 @@ detection_logic: >
   Audit the package manager's CI configuration for install-script suppression flags, and for an
   enforced cooldown on newly published dependency versions.
 risk_assessment: >
-  Critical for any build pipeline that executes dependency install scripts automatically, with no
-  cooldown on newly published versions.
+  Likelihood starts at Likely, and impact starts at High. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any
+  build pipeline that executes dependency install scripts automatically, with no cooldown on newly
+  published versions.
 false_positives: >
   This rule fires on every in-scope build pipeline asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

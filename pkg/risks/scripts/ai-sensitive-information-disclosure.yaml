@@ -43,8 +43,12 @@ detection_logic: >
   and prompt-injection payloads. Finally, review the output-filtering coverage and the response
   logs.
 risk_assessment: >
-  Critical when a model that answers requesters outside its trust boundary can reach strictly
-  confidential data, with no output filtering. However, the finding is High for confidential data.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's
+  confidentiality rating, counted as at least Confidential, so impact always takes the step up.
+  Additionally, likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once
+  the condition is confirmed, the finding is Critical when a model that answers requesters outside
+  its trust boundary can reach strictly confidential data, with no output filtering. However, the
+  finding is High for confidential data.
 false_positives: >
   This rule fires on an in-scope ai-llm-endpoint, ai-rag-pipeline, or ai-agent-orchestrator that
   processes a data asset rated confidential or higher, and that is internet-facing or has an

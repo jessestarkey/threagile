@@ -39,8 +39,12 @@ detection_logic: >
   CRL source is on the DoD-approved list. Finally, simulate responder unavailability, and confirm
   that authentication is rejected rather than silently permitted.
 risk_assessment: >
-  Critical for any certificate-validation service or relying party that is configured to fail open
-  on an unreachable or unresponsive revocation check.
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any
+  certificate-validation service or relying party that is configured to fail open on an unreachable
+  or unresponsive revocation check.
 false_positives: >
   This rule fires on every in-scope certificate validation service asset by design, so no tag
   suppresses it. Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it

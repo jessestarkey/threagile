@@ -41,8 +41,12 @@ detection_logic: >
   retrieved. Finally, review the per-chunk provenance, and how quickly a poisoned chunk can be
   purged.
 risk_assessment: >
-  High when content from open or broadly writable sources feeds an index that is used for decisions,
-  or that retrieves sensitive data. Otherwise, the finding is Medium.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High when content
+  from open or broadly writable sources feeds an index that is used for decisions, or that retrieves
+  sensitive data. Otherwise, the finding is Medium.
 false_positives: >
   This rule fires on an in-scope ai-rag-ingest-pipeline or ai-rag-pipeline that takes content in
   from outside, in one of two ways. First, an outside caller writes into it through an incoming link

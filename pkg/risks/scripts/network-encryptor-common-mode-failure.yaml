@@ -35,8 +35,12 @@ detection_logic: >
   Additionally, confirm that a recurring re-verification process exists, distinct from the one-time
   initial accreditation.
 risk_assessment: >
-  Critical for any CSfC-architected transport whose two-layer independence has not been verified
-  since the initial accreditation, or where both layers share a vendor or codebase.
+  Likelihood starts at Unlikely, and impact starts at High. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any
+  CSfC-architected transport whose two-layer independence has not been verified since the initial
+  accreditation, or where both layers share a vendor or codebase.
 false_positives: >
   This rule fires on every in-scope network encryptor asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

@@ -41,9 +41,12 @@ detection_logic: >
   test the bulk-download alerting and egress controls. Finally, for physically fielded models,
   confirm execution in an enclave or TEE and device-bound key protection.
 risk_assessment: >
-  Critical for a model trained on confidential-or-higher data whose weights or training code are
-  broadly readable, or are physically fielded without hardware-backed protection. Otherwise, the
-  finding is High.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for a model
+  trained on confidential-or-higher data whose weights or training code are broadly readable, or are
+  physically fielded without hardware-backed protection. Otherwise, the finding is High.
 false_positives: >
   This rule fires on every in-scope ai-model-registry and ai-training-pipeline asset. Additionally,
   it fires on an ai-model-serving or ai-llm-endpoint asset whose machine is physical rather than

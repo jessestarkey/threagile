@@ -38,9 +38,13 @@ detection_logic: >
   inference logs for anomalous input patterns. Finally, periodically run known-malicious test
   scenarios (canary tests) against the security AI to verify its detection.
 risk_assessment: >
-  Critical for any organization where an AI security tool has automated response authority (to
-  block, quarantine, or disable). However, the finding is High for AI-assisted analysis tools with
-  an advisory-only scope.
+  Likelihood starts at Unlikely, and impact starts at High. Impact steps on the highest of the
+  asset's confidentiality, integrity, and availability ratings, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is Critical for any organization where an AI security tool has automated
+  response authority (to block, quarantine, or disable). However, the finding is High for
+  AI-assisted analysis tools with an advisory-only scope.
 false_positives: >
   This rule fires on every in-scope AI security agent asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

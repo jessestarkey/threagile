@@ -35,8 +35,12 @@ detection_logic: >
   which is distinct from the initial vendor accreditation. Additionally, confirm that the receiving
   side applies cryptographic integrity verification to content that arrives through the diode.
 risk_assessment: >
-  Critical for any data diode with no recurring, independent unidirectionality verification, or
-  whose receiving side trusts arriving content with no integrity verification of its own.
+  Likelihood starts at Unlikely, and impact starts at High. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any data
+  diode with no recurring, independent unidirectionality verification, or whose receiving side
+  trusts arriving content with no integrity verification of its own.
 false_positives: >
   This rule fires on every in-scope CDS data diode asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

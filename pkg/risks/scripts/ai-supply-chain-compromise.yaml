@@ -43,9 +43,13 @@ detection_logic: >
   dependencies, and executable model formats. Finally, review the admission scanning results and the
   AI bill of materials.
 risk_assessment: >
-  Critical when components are pulled from a public hub or package index at load time without
-  pinning or verification. However, the finding is High when they are pulled through an internal
-  registry without scanning.
+  Likelihood starts at Possible, and impact starts at High. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure, and one level up when the asset brings in components from outside the
+  organization. Once the condition is confirmed, the finding is Critical when components are pulled
+  from a public hub or package index at load time without pinning or verification. However, the
+  finding is High when they are pulled through an internal registry without scanning.
 false_positives: >
   This rule fires on every in-scope ai-model-registry, ai-model-serving, ai-agent-orchestrator, and
   ai-tool-server asset, because each one loads third-party AI components. However, likelihood steps

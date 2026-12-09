@@ -42,9 +42,12 @@ detection_logic: >
   boundary, run a versioned suite of prompt-extraction techniques against the endpoint, and alert on
   responses that overlap significantly with the hidden context.
 risk_assessment: >
-  Critical if the hidden context embeds a credential or an access-control decision, and High when it
-  contains business logic, internal tool definitions, or guardrail rules. Otherwise, the finding is
-  Medium.
+  Likelihood starts at Very Likely, and impact starts at Low. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical if the
+  hidden context embeds a credential or an access-control decision, and High when it contains
+  business logic, internal tool definitions, or guardrail rules. Otherwise, the finding is Medium.
 false_positives: >
   This rule fires on an in-scope ai-llm-endpoint, ai-rag-pipeline, or ai-agent-orchestrator that is
   internet-facing, or that has an incoming link from an outside caller. An outside caller is an

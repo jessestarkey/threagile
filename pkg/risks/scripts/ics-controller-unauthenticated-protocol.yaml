@@ -36,9 +36,13 @@ detection_logic: >
   the general IT network and protocol-aware filtering at the boundary. Additionally, inventory the
   access-control hardware for Wiegand versus OSDP Secure Channel deployment.
 risk_assessment: >
-  Critical for any ICS or PACS controller that is reachable from the general IT network with no
-  protocol-aware filtering, or for any access-control panel that still uses unauthenticated Wiegand
-  wiring where OSDP Secure Channel hardware is available.
+  Likelihood starts at Likely, and impact starts at High. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any ICS
+  or PACS controller that is reachable from the general IT network with no protocol-aware filtering,
+  or for any access-control panel that still uses unauthenticated Wiegand wiring where OSDP Secure
+  Channel hardware is available.
 false_positives: >
   This rule fires on every in-scope ICS controller asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

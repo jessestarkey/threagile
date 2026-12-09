@@ -47,9 +47,14 @@ detection_logic: >
   AI-aware monitoring stack with out-of-scope alerting. Finally, request evidence of a kill-switch
   drill with a recorded time to halt.
 risk_assessment: >
-  High for a production agent with write-capable tools, or a model that serves consequential output,
-  whose prompts, models, or skills can change without review, canary testing, or rollback, and that
-  has neither behavioral monitoring nor an independent kill switch.
+  Likelihood starts at Possible, and impact starts at Low. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure, and one level down when the asset has a modeled observability link.
+  Once the condition is confirmed, the finding is High for a production agent with write-capable
+  tools, or a model that serves consequential output, whose prompts, models, or skills can change
+  without review, canary testing, or rollback, and that has neither behavioral monitoring nor an
+  independent kill switch.
 false_positives: >
   This rule fires on every in-scope asset with the ai-llm-endpoint, ai-model-serving,
   ai-rag-pipeline, or ai-agent-orchestrator technology, because change control and kill switches are

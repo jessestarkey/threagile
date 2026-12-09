@@ -31,8 +31,12 @@ detection_logic: >
   gate policies outside a repository commit. Then, confirm that such changes are forwarded to the
   SIEM.
 risk_assessment: >
-  High for any pipeline where a non-administrative identity can alter the pipeline definition or
-  gate policies outside the repository's pull-request trail.
+  Likelihood starts at Unlikely, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for any pipeline
+  where a non-administrative identity can alter the pipeline definition or gate policies outside the
+  repository's pull-request trail.
 false_positives: >
   This rule fires on every in-scope build pipeline asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

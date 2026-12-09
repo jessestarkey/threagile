@@ -40,8 +40,12 @@ detection_logic: >
   run membership-inference and extraction tests against a staging copy. Finally, monitor the query
   logs for high-volume, systematic, or boundary-probing patterns from a single identity.
 risk_assessment: >
-  High when the model was trained or fine-tuned on confidential data, and its API is reachable from
-  outside the boundary without per-identity budgets. Otherwise, the finding is Medium.
+  Likelihood starts at Very Likely, and impact starts at Low. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High when the model
+  was trained or fine-tuned on confidential data, and its API is reachable from outside the boundary
+  without per-identity budgets. Otherwise, the finding is Medium.
 false_positives: >
   This rule fires on an in-scope ai-llm-endpoint or ai-model-serving asset that is internet-facing,
   or that has an incoming link from an outside caller. An outside caller is an external entity, an

@@ -24,7 +24,12 @@ detection_logic: >
   Audit the platform's patch-management compliance logs, and run automated STIG compliance scans
   (for example, ACAS or Nessus) against the host.
 risk_assessment: >
-  High, since the gap carries a high risk of compromise through known vulnerabilities.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the highest of the
+  asset's confidentiality, integrity, and availability ratings, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is High, since the gap carries a high risk of compromise through known
+  vulnerabilities.
 false_positives: >
   This rule fires on every in-scope virtual machine asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

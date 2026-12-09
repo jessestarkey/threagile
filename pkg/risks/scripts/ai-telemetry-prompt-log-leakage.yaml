@@ -38,8 +38,12 @@ detection_logic: >
   document, and response content. Then, review the tracing configuration for full-body capture
   defaults, redaction coverage, retention settings, and who can read stored traces.
 risk_assessment: >
-  Critical when strictly confidential data reaches telemetry that is stored outside an environment
-  accredited for it. However, the finding is High for confidential data.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's
+  confidentiality rating, counted as at least Confidential, so impact always takes the step up.
+  Additionally, likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once
+  the condition is confirmed, the finding is Critical when strictly confidential data reaches
+  telemetry that is stored outside an environment accredited for it. However, the finding is High
+  for confidential data.
 false_positives: >
   This rule fires on any in-scope asset that sees prompts and responses (an ai-llm-endpoint,
   ai-model-serving, ai-agent-orchestrator, ai-rag-pipeline, ai-gateway, ai-multi-agent-gateway, or

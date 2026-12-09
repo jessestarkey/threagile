@@ -38,8 +38,12 @@ detection_logic: >
   of synthetic records against the source for verbatim or near-duplicate matches. Finally, check how
   synthetic datasets are labeled and where they are shared.
 risk_assessment: >
-  High for any synthetic or anonymized dataset that is generated from confidential-or-higher data
-  and released without leakage and re-identification testing.
+  Likelihood starts at Possible, and impact starts at Low. Impact steps on the asset's
+  confidentiality rating, counted as at least Confidential, so impact always takes the step up.
+  Additionally, likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once
+  the condition is confirmed, the finding is High for any synthetic or anonymized dataset that is
+  generated from confidential-or-higher data and released without leakage and re-identification
+  testing.
 false_positives: >
   This rule fires on an in-scope ai-synthetic-data-pipeline asset that processes a data asset rated
   confidential or higher. A pipeline that generates only from lower-sensitivity data does not fire.

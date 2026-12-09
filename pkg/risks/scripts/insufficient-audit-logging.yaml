@@ -42,10 +42,14 @@ detection_logic: >
   threshold of authentication failures, authorization denials, or input-validation rejections within
   a rolling window.
 risk_assessment: >
-  Medium, which corresponds to a CAT II finding. However, the finding rises to High if no
-  application-layer security event logging exists at all, or if security events are logged but never
-  forwarded to the SIEM, since infrastructure logs alone do not satisfy AU-2 for application-level
-  access control events.
+  Likelihood starts at Possible, and impact starts at Low. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Medium, which
+  corresponds to a CAT II finding. However, the finding rises to High if no application-layer
+  security event logging exists at all, or if security events are logged but never forwarded to the
+  SIEM, since infrastructure logs alone do not satisfy AU-2 for application-level access control
+  events.
 false_positives: >
   This rule fires on every in-scope app-tier asset (a frontend, backend, or application logic) by
   design, since the model cannot show whether logging is in place. It also covers the forwarding

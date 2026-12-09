@@ -32,9 +32,13 @@ detection_logic: >
   formats. Additionally, monitor for environment configuration changes that enable debug or verbose
   logging in production.
 risk_assessment: >
-  High if debug logging is enabled, or if request or response body logging is active on any endpoint
-  that processes CUI. However, the finding is Medium with structured logging and redaction controls
-  in place but no periodic DLP validation.
+  Likelihood starts at Likely, and impact starts at Low. Impact steps on the asset's confidentiality
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High if debug logging
+  is enabled, or if request or response body logging is active on any endpoint that processes CUI.
+  However, the finding is Medium with structured logging and redaction controls in place but no
+  periodic DLP validation.
 false_positives: >
   This rule fires on every in-scope app-tier asset that handles confidential or higher data, whether
   through its own rating or through a data asset it processes or stores, since logs can only spill

@@ -36,9 +36,13 @@ detection_logic: >
   Additionally, cross-reference the registry's own pull audit log for images sourced outside the
   approved-registry allowlist.
 risk_assessment: >
-  High for images pulled from an unvetted public registry into an ATO boundary. Even a DoD-approved
-  registry does not fully close the gap without digest pinning and signature verification enforced
-  at deploy time, since an approved image can still be silently swapped after approval.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for images
+  pulled from an unvetted public registry into an ATO boundary. Even a DoD-approved registry does
+  not fully close the gap without digest pinning and signature verification enforced at deploy time,
+  since an approved image can still be silently swapped after approval.
 false_positives: >
   This rule fires on every in-scope container asset by design, so no tag suppresses it. Instead,
   dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated once the

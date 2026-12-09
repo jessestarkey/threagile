@@ -45,6 +45,11 @@ detection_logic: >
   actions that cannot be traced to an explicit user turn, and for invocations of tools outside the
   allowlist.
 risk_assessment: >
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the highest
+  confidentiality, integrity, or availability rating across the asset and the assets its
+  write-capable tools reach, moving one level up at Confidential/Critical or above and one level
+  down at Internal/Operational or below. Additionally, likelihood moves with the asset's
+  attractiveness (RAA) and internet exposure. Once the condition is confirmed, the finding is
   Critical when a write-capable tool reaches an asset that holds restricted-or-higher data, or that
   has important-or-higher integrity or availability, with no human confirmation gate. However, the
   finding is High when every reachable asset is low-value.

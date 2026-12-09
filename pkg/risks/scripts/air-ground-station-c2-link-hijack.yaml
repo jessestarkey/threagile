@@ -35,8 +35,12 @@ detection_logic: >
   downlink is encrypted end to end. Finally, review the documentation and test records for the
   lost-link failsafe behavior.
 risk_assessment: >
-  Critical for any air ground station whose command link is not cryptographically authenticated, or
-  whose sensor or video downlink is unencrypted.
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any air
+  ground station whose command link is not cryptographically authenticated, or whose sensor or video
+  downlink is unencrypted.
 false_positives: >
   This rule fires on every in-scope air ground station asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

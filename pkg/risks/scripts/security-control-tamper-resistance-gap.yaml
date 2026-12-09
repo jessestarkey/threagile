@@ -37,8 +37,12 @@ detection_logic: >
   record. Additionally, run periodic synthetic tests that confirm the control is still actively
   enforcing, rather than silently disabled or running in monitor-only mode.
 risk_assessment: >
-  High for any security control whose own administrative and configuration-change events are not
-  logged independently, outside the control itself.
+  Likelihood starts at Unlikely, and impact starts at Low. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for any security
+  control whose own administrative and configuration-change events are not logged independently,
+  outside the control itself.
 false_positives: >
   This rule fires on every in-scope security control asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

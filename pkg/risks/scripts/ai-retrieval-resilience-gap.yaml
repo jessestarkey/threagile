@@ -40,8 +40,12 @@ detection_logic: >
   environment, break retrieval, and confirm that the system reports grounding as unavailable instead
   of answering.
 risk_assessment: >
-  High for a mission-critical retrieval capability with no tested rebuild, no retrieval-health
-  monitoring, or a fallback that answers without grounding.
+  Likelihood starts at Unlikely, and impact starts at Low. Impact steps on the asset's availability
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for a
+  mission-critical retrieval capability with no tested rebuild, no retrieval-health monitoring, or a
+  fallback that answers without grounding.
 false_positives: >
   This rule fires on an in-scope ai-vector-store, ai-feature-store, or ai-rag-pipeline whose
   availability is rated critical or mission-critical, since those are the retrieval capabilities

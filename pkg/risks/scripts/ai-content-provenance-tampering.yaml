@@ -38,8 +38,12 @@ detection_logic: >
   spot-check content that has passed through a known re-encoding step for continuity of the
   provenance chain.
 risk_assessment: >
-  High for any provenance or watermarking service whose issued credentials are not cryptographically
-  signed, or whose consumers do not verify them against a trusted issuer list.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for any
+  provenance or watermarking service whose issued credentials are not cryptographically signed, or
+  whose consumers do not verify them against a trusted issuer list.
 false_positives: >
   This rule fires on every in-scope AI content provenance service asset by design, so no tag
   suppresses it. Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it

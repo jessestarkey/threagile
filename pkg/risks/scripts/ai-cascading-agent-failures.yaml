@@ -40,8 +40,12 @@ detection_logic: >
   the downstream agents contain it. Finally, monitor the workflow traces for runaway delegation
   depth or fan-out.
 risk_assessment: >
-  High when the chain reaches agents with critical-or-higher availability and has no circuit
-  breakers or delegation limits. Otherwise, the finding is Medium.
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the highest
+  availability rating across the agent and the agents it calls, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is High when the chain reaches agents with critical-or-higher
+  availability and has no circuit breakers or delegation limits. Otherwise, the finding is Medium.
 false_positives: >
   This rule fires on an in-scope ai-agent-orchestrator or ai-multi-agent-gateway that has an
   outgoing link to another ai-agent-orchestrator or ai-multi-agent-gateway. A single agent that only

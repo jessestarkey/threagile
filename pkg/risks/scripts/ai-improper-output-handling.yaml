@@ -38,8 +38,13 @@ detection_logic: >
   link, and confirm sink-specific encoding, parameterization, sandboxing, or schema validation.
   Then, in a test environment, send injection payloads through the model, and watch each sink.
 risk_assessment: >
-  Critical when the output reaches an unsandboxed interpreter or a broadly privileged API.
-  Otherwise, the finding is High for any sink without sink-specific encoding or validation.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the highest integrity
+  rating across the asset, the callers that consume its output, and the assets it sends output to,
+  moving one level up at Confidential/Critical or above and one level down at Internal/Operational
+  or below. Additionally, likelihood moves with the asset's attractiveness (RAA) and internet
+  exposure. Once the condition is confirmed, the finding is Critical when the output reaches an
+  unsandboxed interpreter or a broadly privileged API. Otherwise, the finding is High for any sink
+  without sink-specific encoding or validation.
 false_positives: >
   This rule fires on an in-scope ai-llm-endpoint, ai-model-serving, ai-agent-orchestrator, or
   ai-rag-pipeline whose output something consumes. A consumer is any asset that calls it, since the

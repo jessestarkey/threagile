@@ -37,9 +37,13 @@ detection_logic: >
   capability, and the test records for protecting the onboard cryptographic material and mission
   data.
 risk_assessment: >
-  Critical for any air vehicle that relies solely on unauthenticated civilian GPS with no
-  independent navigation cross-check, or that carries cryptographic material or mission data with no
-  anti-tamper or zeroization protection against physical capture.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any air
+  vehicle that relies solely on unauthenticated civilian GPS with no independent navigation
+  cross-check, or that carries cryptographic material or mission data with no anti-tamper or
+  zeroization protection against physical capture.
 false_positives: >
   This rule fires on every in-scope air vehicle asset by design. It covers two linked threats in one
   finding, namely (1) navigation spoofing, and (2) onboard keys and data exposed when a vehicle that

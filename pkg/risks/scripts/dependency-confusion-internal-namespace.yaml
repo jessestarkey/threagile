@@ -32,8 +32,12 @@ detection_logic: >
   Audit the package manager's scoped registry or upstream source configuration for every internally
   named package namespace, and confirm that no fallback to a public index is configured.
 risk_assessment: >
-  Critical for any build pipeline that resolves internally named packages through a resolver
-  configuration that permits a public-index fallback.
+  Likelihood starts at Likely, and impact starts at High. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any
+  build pipeline that resolves internally named packages through a resolver configuration that
+  permits a public-index fallback.
 false_positives: >
   This rule fires on every in-scope build pipeline asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

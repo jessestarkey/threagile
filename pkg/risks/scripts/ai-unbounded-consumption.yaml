@@ -43,8 +43,12 @@ detection_logic: >
   as the provider's spend limits and alerts. Then, load-test from a single identity to confirm that
   the limits engage. Finally, monitor usage for spikes, repetitive requests, and unexpected callers.
 risk_assessment: >
-  High for an internet-facing AI endpoint with no per-caller limits or spend alerting, or for one
-  that supports availability-critical work. Otherwise, the finding is Medium.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's availability
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for an
+  internet-facing AI endpoint with no per-caller limits or spend alerting, or for one that supports
+  availability-critical work. Otherwise, the finding is Medium.
 false_positives: >
   This rule fires on an in-scope ai-llm-endpoint or ai-gateway that is internet-facing, or that has
   an incoming link from an outside caller. An outside caller is an external entity, an

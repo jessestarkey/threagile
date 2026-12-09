@@ -34,9 +34,12 @@ detection_logic: >
   owned by user B. Additionally, run DAST tools configured for IDOR detection. Finally, monitor the
   API access logs for sequential or enumeration-pattern ID probing.
 risk_assessment: >
-  High for any multi-tenant API that operates on CUI records by identifier. However, the finding is
-  Medium for a single-tenant deployment where every authenticated user is authorized to access every
-  record.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for any
+  multi-tenant API that operates on CUI records by identifier. However, the finding is Medium for a
+  single-tenant deployment where every authenticated user is authorized to access every record.
 false_positives: >
   This rule fires on every in-scope request-serving API asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

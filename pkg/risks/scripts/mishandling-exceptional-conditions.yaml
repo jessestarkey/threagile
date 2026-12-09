@@ -36,9 +36,14 @@ detection_logic: >
   application logs and error-tracking tooling for stack traces or internal paths in client-facing
   responses.
 risk_assessment: >
-  High for any asset whose exception paths have not been explicitly tested for fail-closed behavior
-  on authorization- or validation-critical logic. However, the finding rises to Critical if a known
-  unhandled-exception path has been confirmed to bypass an authentication or authorization check.
+  Likelihood starts at Possible, and impact starts at Low. Impact steps on the highest of the
+  asset's confidentiality, integrity, and availability ratings, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is High for any asset whose exception paths have not been explicitly
+  tested for fail-closed behavior on authorization- or validation-critical logic. However, the
+  finding rises to Critical if a known unhandled-exception path has been confirmed to bypass an
+  authentication or authorization check.
 false_positives: >
   This rule fires on every in-scope app-tier asset by design, so no tag suppresses it. Instead,
   dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated once (1)

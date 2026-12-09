@@ -37,9 +37,13 @@ detection_logic: >
   as opposed to implicit inheritance. Additionally, audit the onboard bus architecture for
   segmentation between command-and-data-handling and the other critical subsystems.
 risk_assessment: >
-  Critical for any space vehicle whose onboard command authentication is not independently verified
-  at the vehicle itself, or whose command-and-data-handling subsystem has no segmentation from the
-  other onboard buses.
+  Likelihood starts at Unlikely, and impact starts at High. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any
+  space vehicle whose onboard command authentication is not independently verified at the vehicle
+  itself, or whose command-and-data-handling subsystem has no segmentation from the other onboard
+  buses.
 false_positives: >
   This rule fires on every in-scope space vehicle asset by design, so no tag suppresses it. Instead,
   dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated once

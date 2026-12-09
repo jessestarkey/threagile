@@ -40,8 +40,12 @@ detection_logic: >
   cross-tenant and above-clearance similarity queries. Finally, check that bulk export and
   raw-vector reads are restricted and logged.
 risk_assessment: >
-  High for an unencrypted or multi-tenant store that holds embeddings of confidential-or-higher
-  data. Otherwise, the finding is Medium.
+  Likelihood starts at Unlikely, and impact starts at Medium. Impact steps on the asset's
+  confidentiality rating, counted as Confidential when the store holds confidential data, moving one
+  level up at Confidential/Critical or above and one level down at Internal/Operational or below.
+  Additionally, likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once
+  the condition is confirmed, the finding is High for an unencrypted or multi-tenant store that
+  holds embeddings of confidential-or-higher data. Otherwise, the finding is Medium.
 false_positives: >
   This rule fires on an in-scope ai-vector-store asset that meets any of three conditions: (1) it
   has no encryption at rest (encryption: none), (2) it is multi_tenant, or (3) it stores or

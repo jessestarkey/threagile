@@ -36,8 +36,12 @@ detection_logic: >
   &&, $(), and backticks) against every input field, and monitor for the side effects of command
   execution, such as timing differences, DNS or network callbacks, and unexpected process spawns.
 risk_assessment: >
-  Critical for any custom-developed component that shells out using input influenced by an external
-  caller or an upstream system.
+  Likelihood starts at Likely, and impact starts at High. Impact steps on the highest of the asset's
+  confidentiality, integrity, and availability ratings, moving one level up at Confidential/Critical
+  or above and one level down at Internal/Operational or below. Additionally, likelihood moves with
+  the asset's attractiveness (RAA) and internet exposure. Once the condition is confirmed, the
+  finding is Critical for any custom-developed component that shells out using input influenced by
+  an external caller or an upstream system.
 false_positives: >
   This rule fires on every in-scope asset that owns custom-developed request- or job-processing
   logic by design, so no tag suppresses it. Instead, dispose of a confirmed-compliant asset through

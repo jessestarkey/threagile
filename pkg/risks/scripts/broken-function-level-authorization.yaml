@@ -31,8 +31,12 @@ detection_logic: >
   Finally, monitor the API access logs for low-privilege tokens that access endpoints in
   administrative URL namespaces.
 risk_assessment: >
-  High for an API with administrative endpoints. However, the finding rises to Critical if the
-  administrative endpoints are unauthenticated, or accessible without any privilege check.
+  Likelihood starts at Likely, and impact starts at High. Impact steps on the highest of the asset's
+  confidentiality, integrity, and availability ratings, moving one level up at Confidential/Critical
+  or above and one level down at Internal/Operational or below. Additionally, likelihood moves with
+  the asset's attractiveness (RAA) and internet exposure. Once the condition is confirmed, the
+  finding is High for an API with administrative endpoints. However, the finding rises to Critical
+  if the administrative endpoints are unauthenticated, or accessible without any privilege check.
 false_positives: >
   This rule fires on every in-scope request-serving API asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

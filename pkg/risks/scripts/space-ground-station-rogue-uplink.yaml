@@ -36,8 +36,12 @@ detection_logic: >
   obscurity, frequency coordination, or physical access alone. Additionally, review the monitoring
   coverage for uplink attempts that fail authentication or come from an unrecognized origin.
 risk_assessment: >
-  Critical for any ground station whose command uplink relies on link obscurity rather than
-  cryptographic authentication, or where no monitoring exists for unauthorized uplink attempts.
+  Likelihood starts at Unlikely, and impact starts at High. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for any
+  ground station whose command uplink relies on link obscurity rather than cryptographic
+  authentication, or where no monitoring exists for unauthorized uplink attempts.
 false_positives: >
   This rule fires on every in-scope space ground station asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

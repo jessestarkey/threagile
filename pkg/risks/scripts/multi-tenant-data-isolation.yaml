@@ -34,8 +34,12 @@ detection_logic: >
   tenant B owns. Additionally, verify that the tenant ID appears in the generated database query
   logs. Finally, test the cache isolation.
 risk_assessment: >
-  Critical for multi-tenant systems that handle CUI. Furthermore, the severity of an individual
-  isolation failure is at least one level higher than that of an equivalent single-tenant finding.
+  Likelihood starts at Possible, and impact starts at High. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical for
+  multi-tenant systems that handle CUI. Furthermore, the severity of an individual isolation failure
+  is at least one level higher than that of an equivalent single-tenant finding.
 false_positives: >
   This rule fires only on an asset that is both multi_tenant and custom_developed_parts, since
   tenant isolation in queries, caching, and jobs is code that the application team writes. A

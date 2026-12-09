@@ -36,9 +36,13 @@ detection_logic: >
   cross-reference the dependency manifest or lockfile against a recent SCA scan timestamp, to flag
   drift between what is actually deployed and what was last scanned.
 risk_assessment: >
-  High for any custom-developed asset with no SCA tooling integrated into its build pipeline.
-  However, the finding rises to Critical if a dependency with a known, actively exploited CVE is
-  confirmed present in a production deployment.
+  Likelihood starts at Likely, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for any
+  custom-developed asset with no SCA tooling integrated into its build pipeline. However, the
+  finding rises to Critical if a dependency with a known, actively exploited CVE is confirmed
+  present in a production deployment.
 false_positives: >
   This rule fires on every in-scope asset with custom-developed parts by design, so no tag
   suppresses it. Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it

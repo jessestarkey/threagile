@@ -32,9 +32,13 @@ detection_logic: >
   them. Additionally, compare each endpoint's actual JSON response against its documented response
   schema in CI.
 risk_assessment: >
-  High for any API that binds request bodies directly to internal models without an explicit
-  per-field allow-list. However, the finding rises to Critical if a privilege-bearing field is
-  client-writable without server-side filtering.
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High for any API that
+  binds request bodies directly to internal models without an explicit per-field allow-list.
+  However, the finding rises to Critical if a privilege-bearing field is client-writable without
+  server-side filtering.
 false_positives: >
   This rule fires on every in-scope request-serving API asset by design, so no tag suppresses it.
   Instead, dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated

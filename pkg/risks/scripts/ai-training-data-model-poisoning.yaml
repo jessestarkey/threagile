@@ -43,9 +43,15 @@ detection_logic: >
   runs. Finally, test the evaluation for backdoor canaries, and look for training inputs that have
   no recorded source.
 risk_assessment: >
-  High for a model that gates important decisions, whose training or evaluation inputs accept writes
-  from outside its trust boundary without provenance and validation. However, the finding is Medium
-  for curated internal inputs.
+  Likelihood starts at Unlikely, and impact starts at Medium. Impact steps on the asset's integrity
+  rating, moving one level up at Confidential/Critical or above and one level down at
+  Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure, and one level up when parties outside its trust boundary can write
+  its training data, unless the asset is already internet-exposed, so the same exposure is not
+  counted twice. Once the condition is confirmed, the finding is High for a model that gates
+  important decisions, whose training or evaluation inputs accept writes from outside its trust
+  boundary without provenance and validation. However, the finding is Medium for curated internal
+  inputs.
 false_positives: >
   This rule fires on every in-scope ai-training-pipeline, ai-dataset-store, ai-feature-store, and
   ai-eval-pipeline asset, because poisoning by an insider or a compromised account needs nothing
