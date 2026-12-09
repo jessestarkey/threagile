@@ -11,7 +11,7 @@ description: >
 impact: >
   If this risk remains unmitigated, an authenticated user can access or modify records outside their
   own, including other users' or tenants' data, without needing any additional privilege escalation.
-asvs: "V4 - Access Control"
+asvs: "V8 - Authorization"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
 action: 'Implement and test server-side verification of object ownership on every API endpoint that operates on a resource by identifier.'
 mitigation: >-

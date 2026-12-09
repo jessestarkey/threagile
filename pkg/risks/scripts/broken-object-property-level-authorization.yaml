@@ -11,7 +11,7 @@ description: >
 impact: >
   If this risk remains unmitigated, a client can escalate privilege by setting a field that the
   framework silently accepts, or harvest sensitive fields that an endpoint returns unintentionally.
-asvs: "V4 - Access Control"
+asvs: "V8 - Authorization"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html"
 action: 'Enforce an explicit allow-list of client-writable and client-readable properties on every API endpoint, rather than binding request and response bodies directly to internal models.'
 mitigation: >-

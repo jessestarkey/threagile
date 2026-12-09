@@ -10,7 +10,7 @@ description: >
 impact: >
   If this risk remains unmitigated, a low-privilege authenticated user who discovers an admin
   endpoint can invoke privileged functions without triggering an authorization error.
-asvs: "V4 - Access Control"
+asvs: "V8 - Authorization"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
 action: 'Enforce server-side role verification on every API endpoint, including administrative and internal endpoints, regardless of whether they are documented or discoverable.'
 mitigation: >-
