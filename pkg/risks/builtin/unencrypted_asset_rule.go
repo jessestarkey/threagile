@@ -61,7 +61,9 @@ func (r *UnencryptedAssetRule) GenerateRisks(input *types.Model) ([]*types.Risk,
 		if len(technicalAsset.DataAssetsStored) == 0 {
 			continue
 		}
-		if highestStoredConfidentiality < types.Confidential || highestStoredIntegrity < types.Critical {
+		// The rule fires when either rating reaches its threshold, as its detection logic states, so
+		// the asset is skipped only when both fall below.
+		if highestStoredConfidentiality < types.Confidential && highestStoredIntegrity < types.Critical {
 			continue
 		}
 

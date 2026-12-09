@@ -84,6 +84,28 @@ func TestUnencryptedAssetRuleGenerateRisks(t *testing.T) {
 
 			riskCreated: false,
 		},
+		"confidentiality confidential and integrity operational": {
+			outOfScope:          false,
+			isNoStorageAtRest:   false,
+			isEmbeddedComponent: false,
+			storedAnyData:       true,
+			dataConfidentiality: types.Confidential,
+			dataIntegrity:       types.Operational,
+
+			riskCreated:    true,
+			expectedImpact: types.MediumImpact,
+		},
+		"confidentiality restricted and integrity critical": {
+			outOfScope:          false,
+			isNoStorageAtRest:   false,
+			isEmbeddedComponent: false,
+			storedAnyData:       true,
+			dataConfidentiality: types.Restricted,
+			dataIntegrity:       types.Critical,
+
+			riskCreated:    true,
+			expectedImpact: types.LowImpact,
+		},
 		"encrypted not very sensitive": {
 			outOfScope:          false,
 			isNoStorageAtRest:   false,
