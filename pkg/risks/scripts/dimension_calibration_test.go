@@ -57,7 +57,7 @@ var approvedImpactByRule = map[string]approvedImpact{
 	"path-traversal":                                {types.MediumImpact, dimC},
 	"push-instead-of-pull-deployment":               {types.LowImpact, dimI},
 	"search-query-injection":                        {types.MediumImpact, dimCI},
-	"server-side-request-forgery":                   {types.LowImpact, dimC},
+	"server-side-request-forgery":                   {types.MediumImpact, dimC},
 	"service-registry-poisoning":                    {types.MediumImpact, dimI},
 	"sql-nosql-injection":                           {types.HighImpact, dimCI},
 	"unchecked-deployment":                          {types.LowImpact, dimI},

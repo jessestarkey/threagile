@@ -31,7 +31,7 @@ func TestHiddenContextExposureFiresOnlyWhenRequestsComeFromOutside(t *testing.T)
 			exposed.TechnicalAssets["llm"].Confidentiality = types.Confidential
 			risks := generateScriptRisks(t, aiHiddenContextExposure, exposed)
 			require.Len(t, risks, 1)
-			assert.Equal(t, types.VeryLikely, risks[0].ExploitationLikelihood)
+			assert.Equal(t, types.Likely, risks[0].ExploitationLikelihood)
 			assert.Equal(t, types.MediumImpact, risks[0].ExploitationImpact)
 
 			assert.Empty(t, generateScriptRisks(t, aiHiddenContextExposure, exposureModel(technology, "core", "core")))

@@ -32,7 +32,7 @@ func (*MissingVaultIsolationRule) Category() *types.RiskCategory {
 		DetectionLogic: "In-scope vault assets " +
 			"when surrounded by other (not vault-related) assets (without a network trust-boundary in-between). " +
 			"This risk is especially prevalent when other non-vault related assets are within the same execution environment (i.e. same database or same application server).",
-		RiskAssessment: "Likelihood starts at " + types.Unlikely.String() + ", one level higher when another asset shares the vault's execution " +
+		RiskAssessment: "Likelihood starts at " + types.PossibleLikelihood.String() + ", one level higher when another asset shares the vault's execution " +
 			"environment. Impact starts at " + types.MediumImpact.String() + ", " + "one level higher for an asset rated " + types.Confidential.String() + "/" + types.Critical.String() + " or above, one level lower " +
 			"for " + types.Internal.String() + "/" + types.Operational.String() + " or below.",
 		FalsePositives: "When all assets within the network segmentation trust-boundary are hardened and protected to the same extend as if all were " +
@@ -89,7 +89,7 @@ func (r *MissingVaultIsolationRule) createRisk(techAsset *types.TechnicalAsset, 
 		others = "<b>in the same execution environment</b>"
 	}
 	// One level more likely when sharing an execution environment rather than only a network segment.
-	likelihood := computeLikelihood(types.Unlikely, techAsset, stepIf(sameExecutionEnv, 1))
+	likelihood := computeLikelihood(types.PossibleLikelihood, techAsset, stepIf(sameExecutionEnv, 1))
 	risk := &types.Risk{
 		CategoryId:             r.Category().ID,
 		Severity:               types.CalculateSeverity(likelihood, impact),

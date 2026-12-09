@@ -42,7 +42,7 @@ detection_logic: >
   boundary, run a versioned suite of prompt-extraction techniques against the endpoint, and alert on
   responses that overlap significantly with the hidden context.
 risk_assessment: >
-  Likelihood starts at Very Likely, and impact starts at Low. Impact steps on the asset's
+  Likelihood starts at Likely, and impact starts at Low. Impact steps on the asset's
   confidentiality rating, moving one level up at Confidential/Critical or above and one level down
   at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
   (RAA) and internet exposure. Once the condition is confirmed, the finding is Critical if the
@@ -233,12 +233,12 @@ risk:
               - return: true
         - return: false
 
-    # Likelihood: very-likely baseline plus the RAA and internet steps.
+    # Likelihood: likely baseline plus the RAA and internet steps.
     get_likelihood:
       parameters:
         - tech_asset
       do:
-        - return: "adjust_likelihood(very-likely, {tech_asset})"
+        - return: "adjust_likelihood(likely, {tech_asset})"
 
     # Impact: low baseline plus the CIA step on C (STRIDE information-disclosure).
     get_impact:

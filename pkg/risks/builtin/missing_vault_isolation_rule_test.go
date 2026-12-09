@@ -213,7 +213,7 @@ func TestMissingVaultIsolationRuleGenerateRisksRiskCreated(t *testing.T) {
 			availability:       types.Critical,
 			tbType:             types.NetworkCloudProvider,
 			expectedImpact:     types.HighImpact,
-			expectedLikelihood: types.Unlikely,
+			expectedLikelihood: types.PossibleLikelihood,
 			expectedMessage:    "network segment",
 		},
 		"strictly confidential high impact": {
@@ -222,7 +222,7 @@ func TestMissingVaultIsolationRuleGenerateRisksRiskCreated(t *testing.T) {
 			availability:       types.Critical,
 			tbType:             types.NetworkCloudProvider,
 			expectedImpact:     types.HighImpact,
-			expectedLikelihood: types.Unlikely,
+			expectedLikelihood: types.PossibleLikelihood,
 			expectedMessage:    "network segment",
 		},
 		"mission critical integrity high impact": {
@@ -231,7 +231,7 @@ func TestMissingVaultIsolationRuleGenerateRisksRiskCreated(t *testing.T) {
 			availability:       types.Critical,
 			tbType:             types.NetworkCloudProvider,
 			expectedImpact:     types.HighImpact,
-			expectedLikelihood: types.Unlikely,
+			expectedLikelihood: types.PossibleLikelihood,
 			expectedMessage:    "network segment",
 		},
 		"mission critical availability high impact": {
@@ -240,7 +240,7 @@ func TestMissingVaultIsolationRuleGenerateRisksRiskCreated(t *testing.T) {
 			availability:       types.MissionCritical,
 			tbType:             types.NetworkCloudProvider,
 			expectedImpact:     types.HighImpact,
-			expectedLikelihood: types.Unlikely,
+			expectedLikelihood: types.PossibleLikelihood,
 			expectedMessage:    "network segment",
 		},
 		"same execution environment": {
@@ -249,7 +249,7 @@ func TestMissingVaultIsolationRuleGenerateRisksRiskCreated(t *testing.T) {
 			availability:       types.Critical,
 			tbType:             types.ExecutionEnvironment,
 			expectedImpact:     types.HighImpact,
-			expectedLikelihood: types.PossibleLikelihood,
+			expectedLikelihood: types.Likely,
 			expectedMessage:    "execution environment",
 		},
 	}

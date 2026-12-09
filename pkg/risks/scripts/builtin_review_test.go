@@ -45,7 +45,12 @@ func TestWholeModelChecksKeepAFlatLikelihood(t *testing.T) {
 		risks, err := rule.GenerateRisks(model)
 		require.NoError(t, err, name)
 		require.Len(t, risks, 1, name)
-		assert.Equal(t, types.Unlikely, risks[0].ExploitationLikelihood,
+		// Missing vault sits one level below the hardcoded secrets it would enable.
+		flat := types.Unlikely
+		if name == "missing-vault" {
+			flat = types.PossibleLikelihood
+		}
+		assert.Equal(t, flat, risks[0].ExploitationLikelihood,
 			"%s: no asset's RAA or exposure says anything about a gap in the whole model", name)
 		assert.Empty(t, risks[0].MostRelevantTechnicalAssetId, "%s: the system's finding, not an example asset's", name)
 		assert.Equal(t, name, risks[0].SyntheticId, "%s: the risk_tracking key is the category id alone", name)

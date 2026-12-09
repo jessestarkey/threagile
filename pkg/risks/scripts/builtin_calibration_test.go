@@ -35,14 +35,14 @@ var builtinCalibratedOnProfileT = map[string]calibratedRating{
 	"missing-identity-provider-isolation":    {types.PossibleLikelihood, types.HighImpact},
 	"missing-identity-store":                 {types.Unlikely, types.LowImpact},
 	"missing-network-segmentation":           {types.PossibleLikelihood, types.MediumImpact},
-	"missing-vault":                          {types.Unlikely, types.MediumImpact},
-	"missing-vault-isolation":                {types.Unlikely, types.HighImpact},
+	"missing-vault":                          {types.PossibleLikelihood, types.MediumImpact},
+	"missing-vault-isolation":                {types.PossibleLikelihood, types.HighImpact},
 	"missing-waf":                            {types.PossibleLikelihood, types.MediumImpact},
 	"mixed-targets-on-shared-runtime":        {types.Unlikely, types.MediumImpact},
 	"path-traversal":                         {types.Likely, types.HighImpact},
 	"push-instead-of-pull-deployment":        {types.Unlikely, types.MediumImpact},
 	"search-query-injection":                 {types.PossibleLikelihood, types.HighImpact},
-	"server-side-request-forgery":            {types.PossibleLikelihood, types.MediumImpact},
+	"server-side-request-forgery":            {types.PossibleLikelihood, types.HighImpact},
 	"service-registry-poisoning":             {types.Unlikely, types.HighImpact},
 	"sql-nosql-injection":                    {types.Likely, types.VeryHighImpact},
 	"unchecked-deployment":                   {types.Likely, types.MediumImpact},
@@ -62,7 +62,7 @@ var builtinCalibratedOnProfileT = map[string]calibratedRating{
 var builtinBranchOnKitchenSink = map[string]calibratedRating{
 	"unchecked-deployment":                {types.Likely, types.LowImpact},
 	"missing-identity-provider-isolation": {types.Likely, types.HighImpact},
-	"missing-vault-isolation":             {types.PossibleLikelihood, types.HighImpact},
+	"missing-vault-isolation":             {types.Likely, types.HighImpact},
 }
 
 func builtinProfileTModel(t *testing.T) *types.Model {

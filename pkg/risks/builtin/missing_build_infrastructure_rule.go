@@ -58,7 +58,7 @@ func (r *MissingBuildInfrastructureRule) GenerateRisks(input *types.Model) ([]*t
 	}
 	// A gap in the whole model, so the finding belongs to the system and stays flat at Low, exempt
 	// from the CIA step (docs/risk-methodology.md).
-	return []*types.Risk{wholeModelRisk(r.Category().ID, "<b>Missing Build Infrastructure</b> in the threat model",
+	return []*types.Risk{wholeModelRisk(r.Category().ID, "<b>Missing Build Infrastructure</b> in the threat model", types.Unlikely,
 		types.LowImpact)}, nil
 }
 

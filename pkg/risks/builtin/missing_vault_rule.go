@@ -33,7 +33,7 @@ func (*MissingVaultRule) Category() *types.RiskCategory {
 		STRIDE:         types.InformationDisclosure,
 		FindingClass:   types.FindingClassControlNotEvidenced,
 		DetectionLogic: "Models without a Vault (Secret Storage).",
-		RiskAssessment: "The risk rating depends on the sensitivity of the technical asset itself and of the data assets processed.",
+		RiskAssessment: "Likelihood is fixed at Possible, since the finding is raised once for the system. Impact starts at Low and steps on the confidentiality of the most confidential data in the model: one level up for confidential/critical or above, one level down for internal/operational or below.",
 		FalsePositives: "Models where no technical assets have any kind of sensitive config data to protect " +
 			"can be considered as false positives after individual review.",
 		ModelFailurePossibleReason: true,
@@ -55,8 +55,10 @@ func (r *MissingVaultRule) GenerateRisks(input *types.Model) ([]*types.Risk, err
 		highestRank = max(highestRank, processedRank(input, r.Category().STRIDE, techAsset))
 	}
 	// A gap in the whole model, so the finding belongs to the system rather than to an example
-	// asset, and its likelihood stays flat. Impact takes the CIA step for the most sensitive data
+	// asset, and its likelihood stays flat at Possible, one level below the hardcoded secrets it
+	// would enable. Impact takes the CIA step for the most sensitive data
 	// that some component must then keep its secrets beside.
 	return []*types.Risk{wholeModelRisk(r.Category().ID, "<b>Missing Vault (Secret Storage)</b> in the threat model",
+		types.PossibleLikelihood,
 		types.AdjustImpactForRank(types.LowImpact, highestRank))}, nil
 }

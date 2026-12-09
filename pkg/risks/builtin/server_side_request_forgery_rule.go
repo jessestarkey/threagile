@@ -32,7 +32,7 @@ func (*ServerSideRequestForgeryRule) Category() *types.RiskCategory {
 		STRIDE:         types.InformationDisclosure,
 		FindingClass:   types.FindingClassControlNotEvidenced,
 		DetectionLogic: "In-scope non-client systems accessing (using outgoing communication links) targets with either HTTP or HTTPS protocol.",
-		RiskAssessment: "Likelihood starts at Possible (fixed at Unlikely for DevOps links). Impact starts at Low and steps on the confidentiality of the most confidential target reachable over web protocols, and is at least Medium inside a cloud trust boundary, where the metadata endpoint is always reachable. Each step is one level: impact up for a rating of confidential/critical or above, down for internal/operational or below; likelihood also moves with the asset's attractiveness (RAA) and internet exposure.",
+		RiskAssessment: "Likelihood starts at Possible (fixed at Unlikely for DevOps links). Impact starts at Medium and steps on the confidentiality of the most confidential target reachable over web protocols, and is at least Medium inside a cloud trust boundary, where the metadata endpoint is always reachable. Each step is one level: impact up for a rating of confidential/critical or above, down for internal/operational or below; likelihood also moves with the asset's attractiveness (RAA) and internet exposure.",
 		FalsePositives: "Servers not sending outgoing web requests can be considered " +
 			"as false positives after review.",
 		ModelFailurePossibleReason: false,
@@ -83,9 +83,10 @@ func (r *ServerSideRequestForgeryRule) createRisk(input *types.Model, technicalA
 	}
 	// adjust for cloud-based special risks
 	trustBoundaryId := input.GetTechnicalAssetTrustBoundaryId(technicalAsset)
-	// Low baseline plus the confidentiality step for the most confidential reachable target; at
-	// least Medium inside a cloud boundary, where the metadata endpoint is always a target.
-	impact := types.AdjustImpactForRank(types.LowImpact, rank)
+	// Medium baseline, since a steered request reaches internal services and, in the cloud, the
+	// credential-bearing metadata endpoint. The confidentiality step follows the most confidential
+	// reachable target, and the floor stays Medium inside a cloud boundary.
+	impact := types.AdjustImpactForRank(types.MediumImpact, rank)
 	if impact == types.LowImpact && len(trustBoundaryId) > 0 && input.TrustBoundaries[input.GetTechnicalAssetTrustBoundaryId(technicalAsset)].Type.IsWithinCloud() {
 		impact = types.MediumImpact
 	}

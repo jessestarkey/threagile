@@ -55,7 +55,7 @@ func (r *MissingIdentityStoreRule) GenerateRisks(input *types.Model) ([]*types.R
 			if commLink.Authorization == types.EndUserIdentityPropagation {
 				// A gap in the whole model, so the finding belongs to the system and stays flat at
 				// Low, exempt from the CIA step (docs/risk-methodology.md).
-				return []*types.Risk{wholeModelRisk(r.Category().ID, "<b>Missing Identity Store</b> in the threat model",
+				return []*types.Risk{wholeModelRisk(r.Category().ID, "<b>Missing Identity Store</b> in the threat model", types.Unlikely,
 					types.LowImpact)}, nil
 			}
 		}

@@ -163,7 +163,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksLowImpactRisksCreated(t *testi
 	assert.Equal(t, "<b>Server-Side Request Forgery (SSRF)</b> risk at <b>Test Technical Asset</b> server-side web-requesting the target <b>Test Target Asset</b> via <b>Test Communication Link</b>", risks[0].Title)
 }
 
-func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialMediumImpactRisksCreated(t *testing.T) {
+func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialHighImpactRisksCreated(t *testing.T) {
 	rule := NewServerSideRequestForgeryRule()
 	risks, err := rule.GenerateRisks(&types.Model{
 		TechnicalAssets: map[string]*types.TechnicalAsset{
@@ -200,7 +200,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialMediumImpa
 
 	assert.Nil(t, err)
 	assert.Len(t, risks, 1)
-	assert.Equal(t, types.MediumImpact, risks[0].ExploitationImpact)
+	assert.Equal(t, types.HighImpact, risks[0].ExploitationImpact)
 	assert.Equal(t, types.PossibleLikelihood, risks[0].ExploitationLikelihood)
 	assert.Equal(t, "<b>Server-Side Request Forgery (SSRF)</b> risk at <b>Test Technical Asset</b> server-side web-requesting the target <b>Test Target Asset</b> via <b>Test Communication Link</b>", risks[0].Title)
 }
@@ -260,7 +260,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksTrustBoundaryWithinCloudMedium
 	assert.Equal(t, "<b>Server-Side Request Forgery (SSRF)</b> risk at <b>Test Technical Asset</b> server-side web-requesting the target <b>Test Target Asset</b> via <b>Test Communication Link</b>", risks[0].Title)
 }
 
-func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialTrustBoundaryNotCloudMediumImpactRisksCreated(t *testing.T) {
+func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialTrustBoundaryNotCloudHighImpactRisksCreated(t *testing.T) {
 	rule := NewServerSideRequestForgeryRule()
 	tb1 := &types.TrustBoundary{
 		Id:                    "tb1",
@@ -311,12 +311,12 @@ func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialTrustBound
 
 	assert.Nil(t, err)
 	assert.Len(t, risks, 1)
-	assert.Equal(t, types.MediumImpact, risks[0].ExploitationImpact)
+	assert.Equal(t, types.HighImpact, risks[0].ExploitationImpact)
 	assert.Equal(t, types.PossibleLikelihood, risks[0].ExploitationLikelihood)
 	assert.Equal(t, "<b>Server-Side Request Forgery (SSRF)</b> risk at <b>Test Technical Asset</b> server-side web-requesting the target <b>Test Target Asset</b> via <b>Test Communication Link</b>", risks[0].Title)
 }
 
-func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialDifferentTrustBoundaryNotCloudLowImpactRisksCreated(t *testing.T) {
+func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialDifferentTrustBoundaryNotCloudHighImpactRisksCreated(t *testing.T) {
 	rule := NewServerSideRequestForgeryRule()
 	tb1 := &types.TrustBoundary{
 		Id:                    "tb1",
@@ -373,7 +373,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialDifferentT
 
 	assert.Nil(t, err)
 	assert.Len(t, risks, 1)
-	assert.Equal(t, types.MediumImpact, risks[0].ExploitationImpact)
+	assert.Equal(t, types.HighImpact, risks[0].ExploitationImpact)
 	assert.Equal(t, types.PossibleLikelihood, risks[0].ExploitationLikelihood)
 	assert.Equal(t, "<b>Server-Side Request Forgery (SSRF)</b> risk at <b>Test Technical Asset</b> server-side web-requesting the target <b>Test Target Asset</b> via <b>Test Communication Link</b>", risks[0].Title)
 }
@@ -420,7 +420,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksWithinDevopsUnlikelyLikelihood
 	assert.Equal(t, "<b>Server-Side Request Forgery (SSRF)</b> risk at <b>Test Technical Asset</b> server-side web-requesting the target <b>Test Target Asset</b> via <b>Test Communication Link</b>", risks[0].Title)
 }
 
-func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialNotHttpAccessDifferentTrustBoundaryNotCloudLowImpactRisksCreated(t *testing.T) {
+func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialNotHttpAccessDifferentTrustBoundaryNotCloudHighImpactRisksCreated(t *testing.T) {
 	rule := NewServerSideRequestForgeryRule()
 	tb1 := &types.TrustBoundary{
 		Id:                    "tb1",
@@ -490,7 +490,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialNotHttpAcc
 
 	assert.Nil(t, err)
 	assert.Len(t, risks, 1)
-	assert.Equal(t, types.MediumImpact, risks[0].ExploitationImpact)
+	assert.Equal(t, types.HighImpact, risks[0].ExploitationImpact)
 	assert.Equal(t, types.PossibleLikelihood, risks[0].ExploitationLikelihood)
 	assert.Equal(t, "<b>Server-Side Request Forgery (SSRF)</b> risk at <b>Test Technical Asset</b> server-side web-requesting the target <b>Test Target Asset</b> via <b>Test Communication Link</b>", risks[0].Title)
 }
