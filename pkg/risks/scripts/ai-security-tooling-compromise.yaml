@@ -11,7 +11,6 @@ impact: >
   If this risk remains unmitigated, a compromised security AI can suppress alerts for the attacker's
   own activity, generate false incidents to overwhelm analysts, or pivot to other systems from a
   trusted context.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html"
 action: 'Apply the same adversarial threat modeling to AI security tools as to the systems they protect.'
 mitigation: >-

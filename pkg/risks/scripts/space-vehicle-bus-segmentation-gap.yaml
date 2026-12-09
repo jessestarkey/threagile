@@ -13,7 +13,6 @@ impact: >
   If this risk remains unmitigated, a command that reaches the spacecraft through any path other
   than the intended ground station is accepted, and it can reach attitude control, the payload, or
   other critical subsystems.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html"
 action: 'Authenticate commands at the spacecraft''s own receiver, independent of ground-segment controls, and segment the command-and-data-handling subsystem from the other onboard buses and payloads.'
 mitigation: >-

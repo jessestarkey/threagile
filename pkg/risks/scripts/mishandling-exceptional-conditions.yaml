@@ -12,7 +12,7 @@ impact: >
   If this risk remains unmitigated, an attacker can trigger an exception to bypass a control that
   runs only on the success path, and harvest stack traces, paths, or library versions from error
   responses.
-asvs: "V7 - Error Handling and Logging"
+asvs: "V16 - Security Logging and Error Handling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html"
 action: 'Ensure that every authorization- or validation-critical code path fails closed on an unhandled exception, and that client-facing error responses never include internal implementation detail.'
 mitigation: >-

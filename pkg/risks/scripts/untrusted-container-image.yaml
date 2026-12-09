@@ -12,7 +12,6 @@ impact: >
   If this risk remains unmitigated, the image can bring known CVEs or supply-chain malware into the
   ATO boundary. An attacker-controlled image runs with the workload's privileges, so it is rated
   like a compromised CI/CD dependency.
-asvs: "V14 - Configuration"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
 action: 'Migrate image sourcing to a trusted, DoD-approved registry, and enforce cryptographic verification at deploy time.'
 mitigation: >-

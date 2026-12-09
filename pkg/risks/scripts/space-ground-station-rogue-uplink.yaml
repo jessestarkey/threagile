@@ -12,7 +12,6 @@ impact: >
   If this risk remains unmitigated, an adversary with an unauthorized ground station can command the
   spacecraft directly, bypassing every control of this organization's ground segment, with no
   cryptographic check onboard.
-asvs: "V9 - Communications"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html"
 action: 'Authenticate every command uplink cryptographically, and monitor for command or telemetry sessions that originate from an unrecognized ground station.'
 mitigation: >-

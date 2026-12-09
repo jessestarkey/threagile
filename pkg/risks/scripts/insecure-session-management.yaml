@@ -10,7 +10,7 @@ description: >
 impact: >
   If this risk remains unmitigated, a stolen or fixated session token grants an attacker
   authenticated access to the application for as long as the token remains valid.
-asvs: "V3 - Session Management"
+asvs: "V7 - Session Management"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
 action: 'Enforce the Secure and HttpOnly cookie flags, implement absolute and idle session timeouts, and rotate session tokens on authentication events.'
 mitigation: >-

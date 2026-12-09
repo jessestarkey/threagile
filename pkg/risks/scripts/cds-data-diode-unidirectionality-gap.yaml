@@ -12,7 +12,6 @@ impact: >
   If this risk remains unmitigated, an unverified diode could carry an undetected return channel.
   Because the diode inspects nothing, malicious content on the forward feed also reaches the
   receiving side unfiltered.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html"
 action: 'Independently verify the diode''s unidirectionality on a recurring schedule, and verify content integrity on the receiving side, rather than relying on the diode for any inspection.'
 mitigation: >-

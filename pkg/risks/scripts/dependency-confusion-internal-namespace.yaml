@@ -11,7 +11,7 @@ impact: >
   If this risk remains unmitigated, an attacker who publishes a higher-versioned package under the
   internal name on the public index causes the build to pull and execute the attacker's code
   instead.
-asvs: "V14 - Configuration"
+asvs: "V15 - Secure Coding and Architecture"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
 action: 'Configure the dependency resolver to treat the internal package namespace as authoritative, refusing to fall back to a public index for internally named packages.'
 mitigation: >-

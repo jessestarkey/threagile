@@ -72,8 +72,25 @@ func TestEveryScriptRuleLoadsWithCompleteMetadata(t *testing.T) {
 			assert.NotEmpty(t, category.RiskAssessment, "risk_assessment")
 			assert.NotEmpty(t, category.FalsePositives, "false_positives")
 			assert.Greater(t, category.CWE, 0, "cwe")
+			// The asvs line is optional, since ASVS 5.0 has no application requirement for
+			// infrastructure or process risks. When present, it names ASVS 5.0 chapters.
+			if category.ASVS != "" {
+				for _, chapter := range strings.Split(category.ASVS, " / ") {
+					assert.Contains(t, asvs5Chapters, chapter, "asvs must name an ASVS 5.0 chapter")
+				}
+			}
 		})
 	}
+}
+
+var asvs5Chapters = []string{
+	"V1 - Encoding and Sanitization", "V2 - Validation and Business Logic",
+	"V3 - Web Frontend Security", "V4 - API and Web Service", "V5 - File Handling",
+	"V6 - Authentication", "V7 - Session Management", "V8 - Authorization",
+	"V9 - Self-contained Tokens", "V10 - OAuth and OIDC", "V11 - Cryptography",
+	"V12 - Secure Communication", "V13 - Configuration", "V14 - Data Protection",
+	"V15 - Secure Coding and Architecture", "V16 - Security Logging and Error Handling",
+	"V17 - WebRTC",
 }
 
 // kitchenSinkModel holds, for every technology in the catalogue, one in-scope process on a

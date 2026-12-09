@@ -13,7 +13,7 @@ impact: >
   If this risk remains unmitigated, an attacker with a revoked or compromised certificate
   authenticates whenever the revocation check cannot complete, which is exactly when an attacker who
   caused the outage needs it.
-asvs: "V9 - Communications"
+asvs: "V12 - Secure Communication"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
 action: 'Configure revocation checking to fail closed, and confirm that every relying system uses a DoD-approved OCSP or CRL source, consistent with the CAC and PIV authentication requirements.'
 mitigation: >-

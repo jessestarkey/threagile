@@ -10,7 +10,7 @@ description: >
 impact: >
   If this risk remains unmitigated, CUI that reaches a log or telemetry pipeline constitutes a
   formal data spill. Furthermore, it may expose sensitive data to personnel without a need to know.
-asvs: "V7 - Error Handling and Logging"
+asvs: "V16 - Security Logging and Error Handling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
 action: 'Audit every log emission point for CUI content, and redact it before emission.'
 mitigation: >-

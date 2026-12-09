@@ -11,7 +11,7 @@ description: >
 impact: >
   If this risk remains unmitigated, a compromised host that generated a software-only key yields the
   key material directly, with no hardware boundary to cross.
-asvs: "V6 - Cryptography"
+asvs: "V11 - Cryptography"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
 action: 'Generate and store consequential keys in an HSM-backed service rather than in software, and confirm that the key ownership tier (customer-managed or platform-managed) matches this asset''s data classification requirement.'
 mitigation: >-

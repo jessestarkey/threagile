@@ -10,7 +10,6 @@ description: >
 impact: >
   If this risk remains unmitigated, an attacker can use these capabilities to escape the container,
   manipulate network traffic, or extract credentials from other processes that share the node.
-asvs: "V14 - Configuration"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
 action: 'Drop all capabilities, and add back only the specific capabilities that the workload''s function requires.'
 mitigation: >-

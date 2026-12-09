@@ -12,7 +12,7 @@ impact: >
   If this risk remains unmitigated, the SOC cannot detect probing, credential stuffing, or
   authorization-bypass attempts as they build, or reconstruct an attack afterward. The gap also
   blocks the ATO under the DoD RMF.
-asvs: "V7 - Error Handling and Logging"
+asvs: "V16 - Security Logging and Error Handling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html"
 action: 'Log every AU-2 event type, including each authentication failure, authorization denial, and input-validation rejection, with the calling identity. Then, forward the events to a centralized, tamper-evident SIEM with correlation rules.'
 mitigation: >-

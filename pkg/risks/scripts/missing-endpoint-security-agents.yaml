@@ -10,7 +10,6 @@ description: >
 impact: >
   If this risk remains unmitigated, an attacker can establish persistence and move laterally from
   this host without triggering any host-level SOC alert.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html"
 action: 'Deploy EDR and centralized logging agents.'
 mitigation: >-

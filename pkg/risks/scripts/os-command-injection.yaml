@@ -11,7 +11,7 @@ description: >
 impact: >
   If this risk remains unmitigated, an adversary can execute arbitrary commands with the privileges
   of the hosting process, which typically leads to a full compromise of the host.
-asvs: "V5 - Validation, Sanitization and Encoding"
+asvs: "V1 - Encoding and Sanitization"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html"
 action: 'Eliminate direct OS shell invocation built from unsanitized input, and use safe, parameterized APIs instead.'
 mitigation: >-

@@ -10,7 +10,7 @@ description: >
 impact: >
   If this risk remains unmitigated, a single compromised or malicious identity can both misuse a key
   and erase the trace of that misuse, with no independent party positioned to notice.
-asvs: "V6 - Cryptography"
+asvs: "V11 - Cryptography"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
 action: 'Ensure that no single identity holds both key-operation permissions and the ability to modify this key vault''s own access policy or audit configuration.'
 mitigation: >-

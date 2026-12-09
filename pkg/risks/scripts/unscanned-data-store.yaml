@@ -11,7 +11,6 @@ impact: >
   If this risk remains unmitigated, the downstream controls that depend on that label, namely the
   encryption tier, access policy, DLP, and retention, apply a default posture that may not match the
   data's true sensitivity.
-asvs: "V8 - Data Protection"
 cheat_sheet: "https://csrc.nist.gov/pubs/sp/800/60/v1/r1/final"
 action: 'Enroll the data store in an automated discovery and classification scan, and apply the resulting sensitivity labels before any classification-driven control is configured.'
 mitigation: >-

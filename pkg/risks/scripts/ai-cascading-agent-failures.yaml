@@ -13,7 +13,6 @@ impact: >
   If this risk remains unmitigated, one failing or overloaded agent can exhaust the resources,
   budgets, and rate limits of every agent downstream, taking out the whole workflow rather than one
   step.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Contain faults at every agent-to-agent hand-off with validation, bounded retries and recursion, timeouts, and circuit breakers.'
 mitigation: >-

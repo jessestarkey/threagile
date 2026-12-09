@@ -13,7 +13,6 @@ impact: >
   If this risk remains unmitigated, an adversary who influences the agent inherits every write
   action its tools can perform, against every asset they reach, with the agent's credentials and no
   human in the loop.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Reduce each agent''s write-capable tools to the minimum, scope their permissions narrowly, and require human confirmation for consequential actions.'
 mitigation: >-

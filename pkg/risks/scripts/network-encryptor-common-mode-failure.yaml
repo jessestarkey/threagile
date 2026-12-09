@@ -12,7 +12,6 @@ impact: >
   If this risk remains unmitigated, one flaw common to both layers, or a deployment silently running
   one layer, lets classified or CUI plaintext cross the red/black boundary with the same apparent
   assurance.
-asvs: "V9 - Communications"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html"
 action: 'Confirm that the two required encryption layers are built from diverse, independently sourced components, with no shared vendor, codebase, or known common vulnerability.'
 mitigation: >-

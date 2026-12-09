@@ -13,7 +13,6 @@ impact: >
   If this risk remains unmitigated, an unreviewed prompt edit, a swapped model, an updated skill, or
   a hijacked agent can widen what the AI does or remove a safety constraint with no runtime signal,
   and keep acting for a full redeployment cycle.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Version, review, and canary-test every prompt, model, and skill change with a tested rollback. Additionally, monitor the asset''s behavior against its intended scope, and provide a tested kill switch.'
 mitigation: >-

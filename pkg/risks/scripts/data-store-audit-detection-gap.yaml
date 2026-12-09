@@ -10,7 +10,7 @@ description: >
 impact: >
   If this risk remains unmitigated, bulk exfiltration by a compromised or malicious authorized
   identity produces no anomalous signal and no forensic record.
-asvs: "V7 - Error Handling and Logging"
+asvs: "V16 - Security Logging and Error Handling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html"
 action: 'Enable operation-level (read, write, delete, and list) audit logging on the data store, with the requesting identity attached, and apply anomaly detection tuned to bulk-read and abnormal-export patterns.'
 mitigation: >-

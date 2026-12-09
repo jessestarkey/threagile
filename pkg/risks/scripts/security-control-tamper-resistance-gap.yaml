@@ -12,7 +12,6 @@ impact: >
   If this risk remains unmitigated, an adversary with a foothold can blind or disable the exact
   control that would otherwise detect or block their next step, and nothing outside that control
   notices that it happened.
-asvs: "V7 - Error Handling and Logging"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
 action: 'Forward this control''s own configuration-change and administrative-access events to a destination that it cannot itself modify or delete, and alert on any change to its own protective configuration.'
 mitigation: >-

@@ -12,7 +12,6 @@ impact: >
   If this risk remains unmitigated, an adversary can redirect or down the vehicle with a GPS
   spoofing or jamming signal. A recovered vehicle can also hand the adversary the keys and mission
   data needed to compromise the broader system.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html"
 action: 'Cross-check GPS and PNT against an independent navigation source to detect spoofing. Additionally, ensure that anti-tamper or zeroization protects the onboard cryptographic material and mission data in the event of physical capture.'
 mitigation: >-

@@ -12,7 +12,6 @@ impact: >
   If this risk remains unmitigated, an attacker who reaches the controller's segment or wiring can
   inject commands or rewrite its logic exactly as the legitimate control system or badge reader
   would.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html"
 action: 'Segment ICS and PACS controller traffic from the general IT network, and apply the strongest authentication that the protocol supports, such as OSDP Secure Channel for access control and protocol-aware filtering for industrial protocols.'
 mitigation: >-

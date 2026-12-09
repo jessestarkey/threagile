@@ -11,7 +11,6 @@ description: >
 impact: >
   If this risk remains unmitigated, an adversary within radio range can hijack the vehicle or
   intercept its full sensor and video feed, with nothing more than commodity RF equipment.
-asvs: "V9 - Communications"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html"
 action: 'Authenticate the command-and-control link cryptographically, and encrypt the telemetry, sensor, and video downlink, rather than relying on frequency-hopping or protocol obscurity alone.'
 mitigation: >-

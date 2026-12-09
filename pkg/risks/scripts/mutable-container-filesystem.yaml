@@ -10,7 +10,6 @@ description: >
 impact: >
   If this risk remains unmitigated, a compromised container gives an attacker a durable foothold for
   lateral movement, rather than resetting on restart.
-asvs: "V14 - Configuration"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
 action: 'Enforce readOnlyRootFilesystem.'
 mitigation: >-

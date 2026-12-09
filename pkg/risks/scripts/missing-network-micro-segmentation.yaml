@@ -10,7 +10,6 @@ description: >
 impact: >
   If this risk remains unmitigated, the compromise of a single pod gives an attacker unrestricted
   network reach to every other workload in the cluster.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Microservices_Security_Cheat_Sheet.html"
 action: 'Implement strict Kubernetes NetworkPolicies.'
 mitigation: >-

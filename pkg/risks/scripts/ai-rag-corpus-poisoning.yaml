@@ -13,7 +13,6 @@ impact: >
   If this risk remains unmitigated, answers can be silently redirected for every user who asks a
   targeted question, and a planted entry can make the model exfiltrate other retrieved data until
   the content is removed.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Treat content from outside the trust boundary as untrusted when indexing it. Specifically, verify its source, keep provenance for each chunk, and keep untrusted content out of indexes that serve high-trust answers.'
 mitigation: >-

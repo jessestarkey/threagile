@@ -10,7 +10,7 @@ description: >
 impact: >
   If this risk remains unmitigated, a malicious dependency's install script executes arbitrary code
   on the CI runner before any downstream scan has a chance to catch it.
-asvs: "V14 - Configuration"
+asvs: "V15 - Secure Coding and Architecture"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
 action: 'Suppress the automatic execution of dependency install and post-install scripts in the CI environment. Additionally, apply a cooldown between a dependency version''s publication and its adoption.'
 mitigation: >-

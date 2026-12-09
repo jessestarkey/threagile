@@ -12,7 +12,6 @@ impact: >
   If this risk remains unmitigated, content the rules were never updated to catch, or content pushed
   through a bypass, crosses the classification boundary with the same apparent assurance as properly
   inspected content.
-asvs: "V1 - Architecture, Design and Threat Modeling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html"
 action: 'Keep the guard''s inspection rule set on a documented review and update cadence, and confirm that no administrative override path releases content without passing through it.'
 mitigation: >-

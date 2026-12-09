@@ -10,7 +10,6 @@ description: >
 impact: >
   If this risk remains unmitigated, the operating system accumulates known, unpatched CVEs and
   configuration drift, which make privilege escalation substantially easier.
-asvs: "V14 - Configuration"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
 action: 'Enforce STIG baselines and automated patching.'
 mitigation: >-
