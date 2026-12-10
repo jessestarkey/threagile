@@ -42,6 +42,7 @@ const (
 	MessageQueue           = "message-queue"
 	MobileApp              = "mobile-app"
 	Monitoring             = "monitoring"
+	PrivateEndpoint        = "private-endpoint"
 	ReportEngine           = "report-engine"
 	ReverseProxy           = "reverse-proxy"
 	Scheduler              = "scheduler"

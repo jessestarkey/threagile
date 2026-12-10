@@ -123,7 +123,8 @@ func calculateAttackerAttractiveness(input *types.Model, techAsset *types.Techni
 		}
 	}
 
-	if techAsset.Technologies.GetAttribute(types.LoadBalancer, types.ReverseProxy) {
+	// A private endpoint is a conduit like a load balancer or reverse proxy, so it scales down the same way.
+	if techAsset.Technologies.GetAttribute(types.LoadBalancer, types.ReverseProxy, types.PrivateEndpoint) {
 		score = score / 5.5
 	} else if techAsset.Technologies.GetAttribute(types.Monitoring) {
 		score = score / 5
