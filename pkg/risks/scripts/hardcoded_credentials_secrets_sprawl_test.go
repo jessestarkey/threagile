@@ -157,3 +157,19 @@ func TestHardcodedCredentialsSkipsForwardingAssets(t *testing.T) {
 
 	assert.Empty(t, generateSecretsSprawlRisks(t, model))
 }
+
+func TestHardcodedCredentialsSkipsPlatformIssuedLinksOnly(t *testing.T) {
+	issued := secretsSprawlLink("app>api-server", "api-server", types.ClientCertificate)
+	issued.Tags = []string{"auth:platform-issued"}
+
+	quiet := secretsSprawlModel(secretsSprawlApp(50, issued), secretsSprawlTarget("api-server", "container-platform", map[string]bool{}))
+	assert.Empty(t, generateSecretsSprawlRisks(t, quiet))
+
+	written := secretsSprawlLink("app>db", "db", types.Credentials)
+	loud := secretsSprawlModel(
+		secretsSprawlApp(50, issued, written),
+		secretsSprawlTarget("api-server", "container-platform", map[string]bool{}),
+		secretsSprawlTarget("db", "database", map[string]bool{}),
+	)
+	assert.Len(t, generateSecretsSprawlRisks(t, loud), 1)
+}
