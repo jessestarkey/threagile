@@ -149,3 +149,11 @@ func TestHardcodedCredentialsLikelihoodStepsDownForVaultLinkAndLowRAA(t *testing
 		})
 	}
 }
+
+func TestHardcodedCredentialsSkipsForwardingAssets(t *testing.T) {
+	hop := secretsSprawlTarget("pe", "private-endpoint", map[string]bool{types.IsTrafficForwarding: true})
+	hop.CommunicationLinks = []*types.CommunicationLink{{Id: "pe>db", SourceId: "pe", TargetId: "db", Authentication: types.Credentials}}
+	model := secretsSprawlModel(hop, secretsSprawlTarget("db", "database", map[string]bool{}))
+
+	assert.Empty(t, generateSecretsSprawlRisks(t, model))
+}

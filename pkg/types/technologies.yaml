@@ -624,6 +624,7 @@ ips:
         no_network_segmentation_required: true
         no_storage_at_rest: true
         security_control_related: true
+        traffic_forwarding: true
         unnecessary_data_tolerated: true
         unprotected_communications_tolerated: true
 ldap-server:
@@ -729,6 +730,17 @@ report-engine:
         web_application: true
         request_serving_api: true
         application_logic: true
+private-endpoint:
+    aliases:
+        - private-link
+    description: A cloud provider's private endpoint, a network interface that carries traffic to one managed service over the provider's backbone
+    attributes:
+        private-endpoint: true
+        close_to_high_value_targets_tolerated: true
+        no_authentication_required: true
+        no_storage_at_rest: true
+        propagate_identity_to_outgoing_targets: true
+        traffic_forwarding: true
 reverse-proxy:
     description: A proxy hiding internal infrastructure from caller making requests. Can also reduce load
     attributes:

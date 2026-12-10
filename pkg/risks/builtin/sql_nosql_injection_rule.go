@@ -61,9 +61,21 @@ func (r *SqlNoSqlInjectionRule) GenerateRisks(input *types.Model) ([]*types.Risk
 			// HTTP and binary links count too, for REST-based NoSQL databases, but only into a
 			// technology with a query language to inject into. Without that check, every HTTPS link
 			// into a vault, file store, or log sink would fire.
-			if (potentialDatabaseAccessProtocol || potentialLaxDatabaseAccessProtocol) && isVulnerableToQueryInjection {
-				risks = append(risks, r.createRisk(input, technicalAsset, incomingFlow))
+			if !(potentialDatabaseAccessProtocol || potentialLaxDatabaseAccessProtocol) || !isVulnerableToQueryInjection {
+				continue
 			}
+			// A forwarding asset such as a private endpoint builds no query, so the finding goes
+			// to each caller whose queries it carries. With no such caller in the model, the
+			// finding stays on the hop so the database is not left unexamined.
+			if source := input.TechnicalAssets[incomingFlow.SourceId]; isForwarding(source) {
+				if callers := originatingLinks(input, source); len(callers) > 0 {
+					for _, callerLink := range callers {
+						risks = append(risks, r.createRisk(input, technicalAsset, callerLink))
+					}
+					continue
+				}
+			}
+			risks = append(risks, r.createRisk(input, technicalAsset, incomingFlow))
 		}
 	}
 	return risks, nil

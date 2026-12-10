@@ -57,7 +57,7 @@ func (r *MissingWafRule) GenerateRisks(input *types.Model) ([]*types.Risk, error
 		for _, incomingAccess := range input.IncomingTechnicalCommunicationLinksMappedByTargetId[technicalAsset.Id] {
 			if isAcrossTrustBoundaryNetworkOnly(input, incomingAccess) &&
 				incomingAccess.Protocol.IsPotentialWebAccessProtocol() &&
-				!input.TechnicalAssets[incomingAccess.SourceId].Technologies.GetAttribute(types.WAF) {
+				!shieldedByWaf(input, input.TechnicalAssets[incomingAccess.SourceId], 0) {
 				risks = append(risks, r.createRisk(input, technicalAsset))
 				break
 			}

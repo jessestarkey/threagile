@@ -41,18 +41,20 @@ func (*ServerSideRequestForgeryRule) Category() *types.RiskCategory {
 }
 
 func (*ServerSideRequestForgeryRule) SupportedTags() []string {
-	return []string{}
+	return []string{PlatformDeliveredTag}
 }
 
 func (r *ServerSideRequestForgeryRule) GenerateRisks(input *types.Model) ([]*types.Risk, error) {
 	risks := make([]*types.Risk, 0)
 	for _, id := range input.SortedTechnicalAssetIDs() {
 		technicalAsset := input.TechnicalAssets[id]
-		if technicalAsset.OutOfScope || technicalAsset.Technologies.GetAttribute(types.IsClient) || technicalAsset.Technologies.GetAttribute(types.LoadBalancer) {
+		// A forwarding asset passes on a request its caller built, and a platform-delivered link
+		// is sent by the cloud platform, so neither lets an attacker choose the destination.
+		if technicalAsset.OutOfScope || technicalAsset.Technologies.GetAttribute(types.IsClient) || isForwarding(technicalAsset) {
 			continue
 		}
 		for _, outgoingFlow := range technicalAsset.CommunicationLinks {
-			if outgoingFlow.Protocol.IsPotentialWebAccessProtocol() {
+			if outgoingFlow.Protocol.IsPotentialWebAccessProtocol() && !outgoingFlow.IsTaggedWithAny(PlatformDeliveredTag) {
 				risks = append(risks, r.createRisk(input, technicalAsset, outgoingFlow))
 			}
 		}

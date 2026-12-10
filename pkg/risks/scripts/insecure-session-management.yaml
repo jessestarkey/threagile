@@ -56,6 +56,14 @@ risk:
   match:
     parameter: tech_asset
     do:
+      # A forwarding asset (a load balancer, firewall, reverse proxy, or private endpoint)
+      # passes traffic on without keeping a session of its own, so the finding belongs to the asset behind it.
+      - if:
+          any:
+            in: "{tech_asset.technologies}"
+            true: "{.attributes.traffic_forwarding}"
+          then:
+            return: false
       - if:
           and:
             - false: "{tech_asset.out_of_scope}"
