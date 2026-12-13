@@ -12,6 +12,7 @@ impact: >
   If this risk remains unmitigated, consumers that trust a provenance or watermark signal can be
   made to accept tampered or synthetic content as genuine, or to discard authentic content whose
   signal was silently stripped.
+aisvs: "C7.4 - Source Attribution & Citation Integrity"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html"
 action: 'Sign provenance credentials cryptographically, so that stripping is detectable as a missing signature rather than a silent absence. Additionally, verify signatures against a trusted issuer list before any content is treated as authenticated.'
 mitigation: >-

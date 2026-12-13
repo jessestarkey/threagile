@@ -14,6 +14,7 @@ impact: >
   and the internal tools to target directly, along with any business logic or credential placed in
   the hidden context.
 asvs: "V8 - Authorization"
+aisvs: "C7.3 - Output Safety"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Treat all hidden context as eventually disclosable. Specifically, keep secrets and access-control decisions out of it, and filter responses for hidden-context echoes before they leave the boundary.'
 mitigation: >-

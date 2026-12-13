@@ -13,6 +13,7 @@ impact: >
   leave their boundary inside a dataset everyone believes is safe, and reach every consumer of the
   synthetic set undetected.
 asvs: "V14 - Data Protection"
+aisvs: "C11.2 - Membership-Inference and Model-Inversion Mitigation"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Before release, measure whether each synthetic or anonymized dataset leaks or re-identifies its source, and handle it at the source''s classification until it passes.'
 mitigation: >-

@@ -13,6 +13,7 @@ impact: >
   retrieved data, or a lower-sensitivity request can get higher-sensitivity material, with nothing
   marking it as out of place.
 asvs: "V8 - Authorization"
+aisvs: "C5.3 - Multi-Tenant Isolation / C8.1 - Access Controls on Memory & RAG Indices"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Isolate every session, cache, memory store, and retrieval index per tenant and per sensitivity level, and build each context from only what the requesting user is entitled to.'
 mitigation: >-

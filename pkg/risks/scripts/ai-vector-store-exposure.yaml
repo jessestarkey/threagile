@@ -14,6 +14,7 @@ impact: >
   recover sensitive source content, or another tenant's records, that was never directly retrievable
   as plaintext.
 asvs: "V14 - Data Protection"
+aisvs: "C8.1 - Access Controls on Memory & RAG Indices / C8.2 - Embedding Sanitization & Validation"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Treat embeddings as the data they encode. Specifically, encrypt the store, partition it per tenant and per sensitivity level, and enforce authorization on every similarity query.'
 mitigation: >-

@@ -72,14 +72,31 @@ func TestEveryScriptRuleLoadsWithCompleteMetadata(t *testing.T) {
 			assert.NotEmpty(t, category.RiskAssessment, "risk_assessment")
 			assert.NotEmpty(t, category.FalsePositives, "false_positives")
 			assert.Greater(t, category.CWE, 0, "cwe")
-			// The asvs line is optional, since ASVS 5.0 has no application requirement for
-			// infrastructure or process risks. When present, it names ASVS 5.0 chapters.
+			// The asvs and aisvs lines are optional, since neither standard has a requirement for
+			// infrastructure or process risks. When present, asvs names ASVS 5.0 chapters, and
+			// aisvs names AISVS sections.
 			if category.ASVS != "" {
 				for _, chapter := range strings.Split(category.ASVS, " / ") {
 					assert.Contains(t, asvs5Chapters, chapter, "asvs must name an ASVS 5.0 chapter")
 				}
 			}
+			if category.AISVS != "" {
+				for _, section := range strings.Split(category.AISVS, " / ") {
+					assert.Contains(t, aisvsSections, section, "aisvs must name an AISVS section")
+				}
+			}
 		})
+	}
+}
+
+// Every AI script rule but ai-retrieval-resilience-gap cites AISVS, since AISVS has no section on
+// the availability of retrieval indexes. This also confirms the aisvs key reaches the category.
+func TestAiScriptRulesCiteAisvs(t *testing.T) {
+	for id, rule := range loadAllScriptRules(t) {
+		if !strings.HasPrefix(id, "ai-") || id == "ai-retrieval-resilience-gap" {
+			continue
+		}
+		assert.NotEmpty(t, rule.Category().AISVS, id)
 	}
 }
 
@@ -91,6 +108,55 @@ var asvs5Chapters = []string{
 	"V12 - Secure Communication", "V13 - Configuration", "V14 - Data Protection",
 	"V15 - Secure Coding and Architecture", "V16 - Security Logging and Error Handling",
 	"V17 - WebRTC",
+}
+
+// The AISVS 1.01 sections, matching the requirement keys in threat-modeling-2's library 02 (which
+// this repository cannot read). Update both together when AISVS changes.
+var aisvsSections = []string{
+	"C1.1 - Training Data Origin & Data Security",
+	"C1.2 - Data Labeling and Annotation Security",
+	"C1.3 - Training Data Quality and Security Assurance",
+	"C2.1 - Prompt Injection Defenses",
+	"C2.2 - Content & Policy Screening",
+	"C3.1 - Model Authorization & Integrity",
+	"C3.2 - Model Validation & Testing",
+	"C3.3 - Controlled Deployment & Rollback",
+	"C3.4 - Secure Development Practices",
+	"C3.5 - Pipeline Fine-Tuning",
+	"C4.1 - AI Workload Sandboxing & Validation",
+	"C4.2 - AI Hardware Security",
+	"C4.3 - Edge & Distributed AI Security",
+	"C5.1 - Authentication",
+	"C5.2 - AI Resource Authorization & Classification",
+	"C5.3 - Multi-Tenant Isolation",
+	"C6.1 - Model Artifact Integrity",
+	"C6.2 - AI BOM & Supply Chain Monitoring",
+	"C7.1 - Output Format Enforcement",
+	"C7.2 - Hallucination Detection & Mitigation",
+	"C7.3 - Output Safety",
+	"C7.4 - Source Attribution & Citation Integrity",
+	"C8.1 - Access Controls on Memory & RAG Indices",
+	"C8.2 - Embedding Sanitization & Validation",
+	"C8.3 - Memory Expiry & Revocation",
+	"C9.1 - Execution Budgets, Loop Control, and Circuit Breakers",
+	"C9.2 - High-Impact Action Approval and Irreversibility Controls",
+	"C9.3 - Component Isolation and Tool Authorization",
+	"C9.4 - Agent and Orchestrator Identity",
+	"C9.5 - Agent Authorization, Delegation, and Continuous Enforcement",
+	"C9.6 - Shutdown and Graceful Degradation",
+	"C10.1 - Component Integrity",
+	"C10.2 - Authentication & Authorization",
+	"C10.3 - Secure Transport",
+	"C10.4 - Schema, Message, and Input Validation",
+	"C11.1 - Model Alignment, Safety, and Robustness Testing and Training",
+	"C11.2 - Membership-Inference and Model-Inversion Mitigation",
+	"C11.3 - Model-Extraction Defense",
+	"C11.4 - Model Runtime Anomaly Detection",
+	"C12.1 - Request & Response Logging",
+	"C12.2 - Detection and Alerting",
+	"C12.3 - Model, Data, and Performance Drift Detection",
+	"C12.4 - Proactive Security Behavior Monitoring",
+	"C12.5 - Training Data & Model Lifecycle Audit",
 }
 
 // The built-in rules follow the same convention as the scripts: an optional asvs value that names
@@ -109,7 +175,7 @@ func TestEveryBuiltInRuleCitesAsvs5ChaptersOnly(t *testing.T) {
 	}
 }
 
-// kitchenSinkModel holds, for every technology in the catalogue, one in-scope process on a
+// kitchenSinkModel holds, for every technology in the catalog, one in-scope process on a
 // container and one in-scope datastore on physical hardware, plus a few assets for rules gated on
 // machine, multi-tenancy or link facts. Everything is rated at the top of every CIA scale, so a
 // rule that matches anything here should fire.

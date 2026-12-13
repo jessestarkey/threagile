@@ -11,6 +11,7 @@ impact: >
   If this risk remains unmitigated, a compromised security AI can suppress alerts for the attacker's
   own activity, generate false incidents to overwhelm analysts, or pivot to other systems from a
   trusted context.
+aisvs: "C12.4 - Proactive Security Behavior Monitoring / C9.2 - High-Impact Action Approval and Irreversibility Controls"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html"
 action: 'Apply the same adversarial threat modeling to AI security tools as to the systems they protect.'
 mitigation: >-

@@ -14,6 +14,7 @@ impact: >
   boundary inside ordinary-looking responses. As a result, it bypasses the access controls that
   protect the same data everywhere else.
 asvs: "V8 - Authorization"
+aisvs: "C5.2 - AI Resource Authorization & Classification / C7.3 - Output Safety"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Keep sensitive data out of what the model can reach unless the requester is authorized for it, and filter outputs for sensitive content before they leave the boundary.'
 mitigation: >-

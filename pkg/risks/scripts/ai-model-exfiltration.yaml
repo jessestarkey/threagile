@@ -14,6 +14,7 @@ impact: >
   study, fine-tune, or attack the model offline, including searching it for memorized sensitive
   data, with no detection or revocation possible.
 asvs: "V14 - Data Protection"
+aisvs: "C5.2 - AI Resource Authorization & Classification / C4.3 - Edge & Distributed AI Security"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Restrict and monitor access to model weights and training code as tightly as the most sensitive data they were trained on, and protect fielded models with hardware-backed isolation.'
 mitigation: >-

@@ -12,6 +12,7 @@ impact: >
   If this risk remains unmitigated, a model can ship with a backdoor or bias that passes its own
   evaluation, persists until it is retrained from clean inputs, and steers every production
   decision.
+aisvs: "C1.3 - Training Data Quality and Security Assurance / C1.1 - Training Data Origin & Data Security / C3.2 - Model Validation & Testing"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Control and verify everything that feeds training and evaluation, namely the data, features, configuration, and scoring, and compare each training run against an approved baseline.'
 mitigation: >-

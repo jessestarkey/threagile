@@ -13,6 +13,7 @@ impact: >
   records, which can itself be a data breach, and can replicate the model's capability from its
   outputs.
 asvs: "V8 - Authorization"
+aisvs: "C11.2 - Membership-Inference and Model-Inversion Mitigation / C11.3 - Model-Extraction Defense"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Limit what the inference API reveals and how fast it can be queried, and train sensitive models with privacy protections that resist reconstruction.'
 mitigation: >-

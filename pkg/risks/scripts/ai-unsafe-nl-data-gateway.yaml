@@ -14,6 +14,7 @@ impact: >
   authorized for, often the whole database the connection reaches, and change or delete data where
   the connection allows it.
 asvs: "V8 - Authorization"
+aisvs: "C9.5 - Agent Authorization, Delegation, and Continuous Enforcement / C5.2 - AI Resource Authorization & Classification"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html"
 action: 'Run every model-generated query under the requesting user''s own permissions, through a constrained, parameterized query layer rather than a broad service connection.'
 mitigation: >-

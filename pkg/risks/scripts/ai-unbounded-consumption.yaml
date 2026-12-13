@@ -14,6 +14,7 @@ impact: >
   legitimate users, spend can reach thousands of dollars a day before anyone notices, and review
   queues drown in noise.
 asvs: "V2 - Validation and Business Logic"
+aisvs: "C9.1 - Execution Budgets, Loop Control, and Circuit Breakers / C12.2 - Detection and Alerting"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html"
 action: 'Put per-caller rate limits, token and cost budgets, and input-size limits in front of every AI endpoint that is reachable from outside its boundary, with spend alerting.'
 mitigation: >-

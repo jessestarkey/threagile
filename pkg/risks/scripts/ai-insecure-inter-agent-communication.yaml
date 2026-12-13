@@ -14,6 +14,7 @@ impact: >
   delegated tasks, or replay earlier instructions. The receiving agent then acts on them inside the
   system's own trusted context.
 asvs: "V12 - Secure Communication"
+aisvs: "C9.4 - Agent and Orchestrator Identity"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Mutually authenticate every agent-to-agent link with a per-agent identity, encrypt it, and sign or bind messages so that they cannot be altered or replayed.'
 mitigation: >-

@@ -13,6 +13,7 @@ impact: >
   reach any data or action the agent's identity allows, including other users' data. A stolen agent
   credential gives an attacker the same reach directly.
 asvs: "V8 - Authorization"
+aisvs: "C9.5 - Agent Authorization, Delegation, and Continuous Enforcement / C9.4 - Agent and Orchestrator Identity"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Propagate the end user''s identity through the agent to every downstream call where the target supports it, and scope each agent credential to the minimum that the agent''s task needs.'
 mitigation: >-

@@ -14,6 +14,7 @@ impact: >
   vendors, and integrations can read them without a need to know, and one compromise exposes them
   all. For CUI or classified data, the copy is itself a spill.
 asvs: "V16 - Security Logging and Error Handling"
+aisvs: "C12.1 - Request & Response Logging / C5.2 - AI Resource Authorization & Classification"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
 action: 'Redact or exclude sensitive content from AI telemetry before it leaves the asset, and protect and retain the observability stack at the classification of what it still holds.'
 mitigation: >-

@@ -14,6 +14,7 @@ impact: >
   every host that loads it, or a model whose behavior the attacker controls, across every system
   built on the same component.
 asvs: "V15 - Secure Coding and Architecture"
+aisvs: "C6.1 - Model Artifact Integrity / C6.2 - AI BOM & Supply Chain Monitoring / C10.1 - Component Integrity"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
 action: 'Admit AI components only from approved sources, pin and verify each one by hash or signature, and scan them before they are loaded.'
 mitigation: >-

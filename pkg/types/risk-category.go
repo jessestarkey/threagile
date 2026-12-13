@@ -25,6 +25,9 @@ type RiskCategory struct {
 	// References lists the standards behind the mitigation, separated by "; ". Only the script rules
 	// set it, since central-security-repo's library 10 holds the references for the built-in rules.
 	References string `json:"references,omitempty" yaml:"references,omitempty"`
+	// AISVS names the OWASP AISVS sections an AI rule maps to, such as "C2.1 - Prompt Injection
+	// Defenses", joined by " / ". Only the script rules set it.
+	AISVS string `json:"aisvs,omitempty" yaml:"aisvs,omitempty"`
 }
 
 const (

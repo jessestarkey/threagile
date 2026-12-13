@@ -12,6 +12,7 @@ impact: >
   If this risk remains unmitigated, an adversary can make the model produce a wrong classification
   or decision on demand. Any security or safety control that trusts the model's output is then
   defeated, with no anomalous-looking input.
+aisvs: "C11.1 - Model Alignment, Safety, and Robustness Testing and Training / C11.4 - Model Runtime Anomaly Detection"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html"
 action: 'Apply adversarial training and input-space defenses, and require independent confirmation before acting on any model decision with a security or safety consequence.'
 mitigation: >-

@@ -13,6 +13,7 @@ impact: >
   command injection, SSRF, or unauthorized API calls on the consumer, and insecure generated code
   ships into the systems that run it.
 asvs: "V1 - Encoding and Sanitization"
+aisvs: "C7.1 - Output Format Enforcement / C7.3 - Output Safety"
 cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
 action: 'Treat model output as untrusted input at every place it is consumed, with the encoding, validation, or sandboxing that the specific sink needs.'
 mitigation: >-

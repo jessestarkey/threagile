@@ -271,7 +271,7 @@ func TestTelemetryLeakageFiresOnSensitiveTelemetryLinksAndStores(t *testing.T) {
 		"internal": types.Internal, "secret": types.Confidential, "topsecret": types.StrictlyConfidential,
 	})
 	model.TechnicalAssets["siem"].Technologies[0].Attributes["monitoring"] = true
-	// The real catalogue gives every AI technology the ai attribute; agencyAsset doesn't.
+	// The real catalog gives every AI technology the ai attribute; agencyAsset doesn't.
 	for _, id := range []string{"llm", "agent", "rag", "obs"} {
 		model.TechnicalAssets[id].Technologies[0].Attributes["ai"] = true
 	}
