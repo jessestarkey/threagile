@@ -275,6 +275,24 @@ func kitchenSinkModel(t *testing.T) *types.Model {
 		Readonly: true,
 	})
 
+	// A tool server that another party operates, called by the agent, and a coding agent that can
+	// write to a source repository, for the rules that read those two links. The agent's link is
+	// writable, since a readonly link to an outside asset is what the supply-chain rule reads.
+	vendorTools := add("vendor-tool-server", "ai-tool-server", types.Virtual, types.Process)
+	vendorTools.OutOfScope = true
+	agent.CommunicationLinks = append(agent.CommunicationLinks, &types.CommunicationLink{
+		Id:       "agent>vendor-tool-server",
+		SourceId: agent.Id,
+		TargetId: vendorTools.Id,
+	})
+	codingAgent := model.TechnicalAssets["ai-coding-agent-container"]
+	require.NotNil(t, codingAgent)
+	codingAgent.CommunicationLinks = append(codingAgent.CommunicationLinks, &types.CommunicationLink{
+		Id:       "coding-agent>repository",
+		SourceId: codingAgent.Id,
+		TargetId: "sourcecode-repository-physical",
+	})
+
 	return model
 }
 

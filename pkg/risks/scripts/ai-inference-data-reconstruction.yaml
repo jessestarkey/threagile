@@ -30,11 +30,11 @@ mitigation: >-
 
   Watermark outputs where model extraction is a concern.
 references: >-
-  OWASP GenAI Data Security 2026 DSGAI18 (Inference and Data Reconstruction); MITRE ATLAS
-  AML.T0024 (Exfiltration via AI Inference API, covering Infer Training Data Membership, Invert AI
-  Model, and Extract AI Model); MAESTRO layers 1, 2, and 5; CWE-200; CWE-327; NIST SP 800-53 AC-3,
-  SI-4, and RA-3; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
-  (https://github.com/GenAI-Security-Project/crosswalk)
+  OWASP GenAI Data Security 2026 DSGAI18 (Inference and Data Reconstruction); MITRE ATLAS AML.T0024
+  (Exfiltration via AI Inference API) and AML.T0137 (Training Data Information from AI Models,
+  covering Infer Membership, Infer Properties, Invert AI Model, and Extract Memorized Data);
+  MAESTRO layers 1, 2, and 5; CWE-200; CWE-327; NIST SP 800-53 AC-3, SI-4, and RA-3; Mappings from
+  the OWASP GenAI Security Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Are inference callers authenticated and rate-limited with per-identity budgets and extraction monitoring, are outputs limited to what the use case needs, and were sensitive models trained with privacy protections and memorization testing?'
 detection_logic: >
   Review the inference API's authentication and rate limits, and what each response returns. Then,

@@ -1,0 +1,127 @@
+id: ai-third-party-tool-server-trust
+title: "Third-Party Tool Server Trust"
+function: architecture
+stride: elevation-of-privilege
+finding_class: control-not-evidenced
+cwe: 829
+description: >
+  This agent calls a tool server that another party operates. The agent's model reads that
+  server's tool names, descriptions, and results as trusted context, and the operator can change
+  them at any time. Thus, a compromised or dishonest server can instruct the agent through its tool
+  definitions, with no change to anything this organization deploys.
+impact: >
+  If this risk remains unmitigated, whoever controls the tool server can steer the agent to misuse
+  its other tools, disclose the data in its context, or act on a user's behalf, and a definition
+  that was reviewed once can be replaced later without notice.
+aisvs: "C10.1 - Component Integrity / C10.4 - Schema, Message, and Input Validation"
+cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+action: 'Pin and review the tool definitions of every third-party tool server, and treat its definitions and results as untrusted input.'
+mitigation: >-
+  Record a hash of each third-party tool's full definition (name, description, and schema) at
+  review, and refuse or re-review the tool when the definition changes.
+
+  Connect only to tool servers on an approved list, and authenticate each one.
+
+  Treat tool descriptions and tool results as untrusted content: keep them out of the instruction
+  channel, and screen them like any retrieved document.
+
+  Keep a third-party tool server in its own session or agent, apart from tools that reach
+  confidential data or write to other systems.
+
+  Show the user the full tool definition and each call's arguments, since a description the model
+  reads is otherwise invisible to the person approving it.
+references: >-
+  OWASP MCP Top 10 MCP03:2025 (Tool Poisoning); OWASP Top 10 for Agentic Applications 2026 ASI04
+  (Agentic Supply Chain); OWASP LLM Top 10 2026 LLM01 (Prompt Injection) and LLM04 (Supply Chain);
+  MITRE ATLAS AML.T0110 (AI Agent Tool Poisoning), AML.T0109 (AI Supply Chain Rug Pull), and
+  AML.T0053 (AI Agent Tool Invocation); Invariant Labs, "MCP Security Notification: Tool Poisoning
+  Attacks" (April 2025); CVE-2025-54136; CWE-829; NIST SP 800-53 SA-9 and SR-3
+check: 'Is every tool definition from this third-party tool server pinned by hash, re-reviewed on change, and kept apart from tools that reach confidential data or write to other systems?'
+detection_logic: >
+  List the tool servers each agent connects to and who operates each one. Then, compare each
+  tool's current definition with the reviewed one, and review the agent's logs for tool calls that
+  followed a change in a definition or that no user turn requested.
+risk_assessment: >
+  Likelihood starts at Possible, and impact starts at Medium. Impact steps on the highest of the
+  agent's confidentiality, integrity, and availability ratings, moving one level up at
+  Confidential/Critical or above and one level down at Internal/Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is High when the agent also holds tools that reach confidential data or
+  write to other systems. However, it is Medium when the third-party server is the agent's only
+  tool and the agent holds no sensitive data.
+false_positives: >
+  This rule fires on an in-scope ai-agent-orchestrator or ai-coding-agent that has an outgoing
+  communication link to an ai-tool-server marked out_of_scope, which is how a tool server that
+  another party operates is modeled. A tool server that this organization runs is in scope and
+  does not fire. Dispose of a confirmed-compliant asset through risk_tracking, logging it as
+  mitigated once it is confirmed that the server's tool definitions are pinned, re-reviewed on
+  change, and isolated from sensitive tools.
+
+risk:
+  id:
+    parameter: tech_asset
+    id: "{$risk.id}@{tech_asset.id}"
+
+  match:
+    parameter: tech_asset
+    do:
+      - assign:
+          - uses_outside: "uses_outside_tool_server({tech_asset})"
+      - if:
+          and:
+            - false: "{tech_asset.out_of_scope}"
+            - true: "{uses_outside}"
+            - any:
+                in: "{tech_asset.technologies}"
+                or:
+                  - true: "{.attributes.ai-agent-orchestrator}"
+                  - true: "{.attributes.ai-coding-agent}"
+          then:
+            return: true
+
+  data:
+    parameter: tech_asset
+    title: "<b>Third-Party Tool Server Trust</b> risk at <b>{tech_asset.title}</b>"
+    severity: "calculate_severity(get_likelihood({tech_asset}), get_impact({tech_asset}))"
+    exploitation_likelihood: "get_likelihood({tech_asset})"
+    exploitation_impact: "get_impact({tech_asset})"
+    data_breach_probability: possible
+    data_breach_technical_assets:
+      - "{tech_asset.id}"
+    most_relevant_technical_asset: "{tech_asset.id}"
+
+  utils:
+    # True when the asset links to a tool server that is out of scope, that is, one that another
+    # party operates.
+    uses_outside_tool_server:
+      parameters:
+        - tech_asset
+      do:
+        - loop:
+            in: "{tech_asset.communication_links}"
+            item: link
+            do:
+              - if:
+                  and:
+                    - true: "{$model.technical_assets.{link.target_id}.out_of_scope}"
+                    - any:
+                        in: "{$model.technical_assets.{link.target_id}.technologies}"
+                        true: "{.attributes.ai-tool-server}"
+                  then:
+                    - return: true
+        - return: false
+
+    # Likelihood: possible baseline plus the RAA and internet steps.
+    get_likelihood:
+      parameters:
+        - tech_asset
+      do:
+        - return: "adjust_likelihood(possible, {tech_asset})"
+
+    # Impact: medium baseline plus the CIA step on the highest of the agent's ratings (STRIDE
+    # elevation of privilege), since the server steers whatever the agent can do.
+    get_impact:
+      parameters:
+        - tech_asset
+      do:
+        - return: "adjust_impact(medium, {tech_asset.confidentiality}, {tech_asset.integrity}, {tech_asset.availability})"

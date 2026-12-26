@@ -33,10 +33,11 @@ mitigation: >-
 references: >-
   OWASP LLM Top 10 2026 LLM05 (Data and Model Poisoning); OWASP GenAI Data Security 2026 DSGAI04
   (Data, Model and Artifact Poisoning), DSGAI05 (Data Integrity and Validation Failures), and
-  DSGAI21 (Disinformation via Data Poisoning); MITRE ATLAS AML.T0020 (Poison Training Data),
-  AML.T0018.000 (Poison AI Model), and AML.T0043.004 (Insert Backdoor Trigger); MAESTRO layers 1,
-  2, and 5; CWE-345; CWE-346; CWE-20; NIST SP 800-53 SI-7, SR-3, and CM-3; Mappings from the OWASP
-  GenAI Security Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
+  DSGAI21 (Disinformation via Data Poisoning); MITRE ATLAS AML.T0020 (Training Data Poisoning),
+  AML.T0147 (Poison AI Model), AML.T0145 (Poison AI Agent Learning Environment), and AML.T0043.004
+  (Craft Backdoor-Trigger Inputs); MAESTRO layers 1, 2, and 5; CWE-345; CWE-346; CWE-20; NIST SP
+  800-53 SI-7, SR-3, and CM-3; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
+  (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Is write access to training and evaluation data, features, and configuration restricted and logged, with provenance recorded, outside data quarantined, every run compared against an approved baseline, and evaluation kept separate from training?'
 detection_logic: >
   Review who can write to the training data, feature stores, training configuration, and evaluation

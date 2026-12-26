@@ -29,10 +29,11 @@ mitigation: >-
   input the model received, including an indirect injection.
 references: >-
   OWASP LLM Top 10 2026 LLM10 (Improper Output Handling, widened to cover generated code); OWASP
-  GenAI Data Security 2026 DSGAI05 (Data Integrity and Validation Failures); MITRE ATLAS
-  AML.T0037, AML.T0040, and AML.T0077 (LLM Response Rendering); MAESTRO layers 1, 3, and 4;
-  CWE-74; CWE-79; CWE-89; CWE-78; CWE-94; NIST SP 800-53 SI-10 and SI-15; Mappings from the OWASP
-  GenAI Security Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
+  GenAI Data Security 2026 DSGAI05 (Data Integrity and Validation Failures); MITRE ATLAS AML.T0037,
+  AML.T0040, AML.T0077 (LLM Response Rendering), and AML.T0136 (Exfiltration via AI User
+  Interface); MAESTRO layers 1, 3, and 4; CWE-74; CWE-79; CWE-89; CWE-78; CWE-94; NIST SP 800-53
+  SI-10 and SI-15; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
+  (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Is context-appropriate encoding, validation, or sandboxing applied at every place this asset''s model output is consumed, and is generated code reviewed and scanned before it runs?'
 detection_logic: >
   Trace every consumer of this asset's output, namely the callers that render it and every outgoing

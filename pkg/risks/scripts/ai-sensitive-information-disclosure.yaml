@@ -34,8 +34,9 @@ mitigation: >-
 references: >-
   OWASP LLM Top 10 2026 LLM02 (Sensitive Information Disclosure); OWASP GenAI Data Security 2026
   DSGAI01 (Sensitive Data Leakage) and DSGAI09 (Multimodal Cross-Channel Leakage); MITRE ATLAS
-  AML.T0057 and AML.T0024; MAESTRO layers 1, 2, and 5; CWE-200; CWE-201; CWE-359; NIST SP 800-53
-  AC-3, AC-4, SC-28, and SI-4; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
+  AML.T0136 (Exfiltration via AI User Interface), AML.T0137.003 (Extract Memorized Data), and
+  AML.T0024; MAESTRO layers 1, 2, and 5; CWE-200; CWE-201; CWE-359; NIST SP 800-53 AC-3, AC-4,
+  SC-28, and SI-4; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
   (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Is the model limited to the data each requester is authorized for, with authorization at retrieval and tool time, sensitive fields minimized before they enter the context, and outputs scanned before they leave the boundary?'
 detection_logic: >

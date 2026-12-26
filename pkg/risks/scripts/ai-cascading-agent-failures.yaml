@@ -31,9 +31,10 @@ mitigation: >-
   Trace each workflow end to end, so that a fault can be located and the chain halted.
 references: >-
   OWASP Top 10 for Agentic Applications 2026 ASI08 (Cascading Agent Failures); MITRE ATLAS
-  AML.T0029 (Denial of AI Service) and AML.T0034 (Cost Harvesting); MAESTRO layers 4, 5, and 7;
-  CWE-400; CWE-674; CWE-703; CWE-755; NIST SP 800-53 SC-5, SC-7, SI-4, and IR-4; Mappings from the
-  OWASP GenAI Security Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
+  AML.T0029 (Denial of AI Service), AML.T0034 (Cost Harvesting), AML.T0061 (LLM Prompt
+  Self-Replication), and AML.T0143 (LLM Prompt Propagation); MAESTRO layers 4, 5, and 7; CWE-400;
+  CWE-674; CWE-703; CWE-755; NIST SP 800-53 SC-5, SC-7, SI-4, and IR-4; Mappings from the OWASP
+  GenAI Security Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Is every agent-to-agent hand-off validated and bounded (in depth, fan-out, retries, and timeouts), with circuit breakers and per-agent resource budgets that stop a fault from propagating down the chain?'
 detection_logic: >
   Map every agent-to-agent hand-off, and review its validation, limits, and timeout settings. Then,

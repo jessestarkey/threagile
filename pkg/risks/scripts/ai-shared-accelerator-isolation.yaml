@@ -1,0 +1,106 @@
+id: ai-shared-accelerator-isolation
+title: "Shared AI Accelerator Isolation Gap"
+function: architecture
+stride: information-disclosure
+finding_class: control-not-evidenced
+cwe: 226
+description: >
+  This asset runs model inference or training for more than one tenant on shared compute. Tenants
+  then share accelerator memory, and often a prompt or key-value cache, and neither is cleared or
+  partitioned by default. Thus, one tenant's workload can read what another tenant's workload left
+  behind, or infer it from timing.
+impact: >
+  If this risk remains unmitigated, one tenant can recover another tenant's prompts, responses,
+  intermediate activations, or model parameters from accelerator memory, or learn from cache timing
+  what another tenant submitted.
+aisvs: "C4.2 - AI Hardware Security / C5.3 - Multi-Tenant Isolation"
+cheat_sheet: "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+action: 'Isolate each tenant on the accelerator and in every inference cache, and clear accelerator memory between workloads.'
+mitigation: >-
+  Give each tenant a dedicated accelerator or a hardware-enforced partition, and do not rely on
+  time slicing alone to separate tenants.
+
+  Clear accelerator memory between workloads, and confirm that the driver and firmware versions in
+  use zero memory on allocation.
+
+  Scope every prompt cache, key-value cache, and batch to one tenant, so that neither cached
+  content nor response timing crosses a tenant boundary.
+
+  Run workloads that process the most sensitive data on dedicated hosts or in a trusted execution
+  environment that covers the accelerator.
+
+  Pin and attest accelerator firmware, and restrict accelerator interconnects to approved
+  endpoints.
+references: >-
+  MITRE ATLAS AML.T0153 (Collect Data from Accelerator Memory) and AML.T0150 (Analyze AI Side
+  Channels); OWASP GenAI Data Security 2026 DSGAI11 (Cross-Context Conversation Bleed); Trail of
+  Bits, "LeftoverLocals: Listening to LLM responses through leaked GPU local memory" (January
+  2024), CVE-2023-4969; Gu et al., "Auditing Prompt Caching in Language Model APIs" (2025);
+  CWE-226; CWE-203; CWE-1189; NIST SP 800-53 SC-4 (Information in Shared System Resources) and
+  SC-39 (Process Isolation)
+check: 'Is each tenant isolated on the accelerator by a dedicated device or a hardware-enforced partition, is accelerator memory cleared between workloads, and is every inference cache scoped to one tenant?'
+detection_logic: >
+  List the accelerators that serve more than one tenant and how each one is shared (dedicated,
+  partitioned, or time sliced). Then, confirm that memory is cleared between workloads, and list
+  each prompt cache, key-value cache, and batching layer with the key that scopes it to a tenant.
+risk_assessment: >
+  Likelihood starts at Unlikely, and impact starts at Medium. Impact steps on the asset's
+  confidentiality rating, moving one level up at Confidential/Critical or above and one level down
+  at Internal/Operational or below. Additionally, likelihood moves with the asset's attractiveness
+  (RAA) and internet exposure. Once the condition is confirmed, the finding is High when tenants
+  at different classification levels or from different organizations share an accelerator with no
+  partition. However, it is Medium when tenants share only a cache that is not scoped to a tenant.
+false_positives: >
+  This rule fires on an in-scope ai-model-serving or ai-training-pipeline asset that is
+  multi_tenant, since those are the assets that run on accelerators. A managed model API that the
+  provider shares among its customers is not multi_tenant in this sense. Dispose of a
+  confirmed-compliant asset through risk_tracking, logging it as mitigated once it is confirmed
+  that tenants are isolated on the accelerator, that its memory is cleared between workloads, and
+  that every inference cache is scoped to one tenant.
+
+risk:
+  id:
+    parameter: tech_asset
+    id: "{$risk.id}@{tech_asset.id}"
+
+  match:
+    parameter: tech_asset
+    do:
+      - if:
+          and:
+            - false: "{tech_asset.out_of_scope}"
+            - true: "{tech_asset.multi_tenant}"
+            - any:
+                in: "{tech_asset.technologies}"
+                or:
+                  - true: "{.attributes.ai-model-serving}"
+                  - true: "{.attributes.ai-training-pipeline}"
+          then:
+            return: true
+
+  data:
+    parameter: tech_asset
+    title: "<b>Shared AI Accelerator Isolation Gap</b> risk at <b>{tech_asset.title}</b>"
+    severity: "calculate_severity(get_likelihood({tech_asset}), get_impact({tech_asset}))"
+    exploitation_likelihood: "get_likelihood({tech_asset})"
+    exploitation_impact: "get_impact({tech_asset})"
+    data_breach_probability: possible
+    data_breach_technical_assets:
+      - "{tech_asset.id}"
+    most_relevant_technical_asset: "{tech_asset.id}"
+
+  utils:
+    # Likelihood: unlikely baseline plus the RAA and internet steps, since the attacker must first
+    # hold a workload on the same accelerator.
+    get_likelihood:
+      parameters:
+        - tech_asset
+      do:
+        - return: "adjust_likelihood(unlikely, {tech_asset})"
+
+    # Impact: medium baseline plus the CIA step on confidentiality (STRIDE information disclosure).
+    get_impact:
+      parameters:
+        - tech_asset
+      do:
+        - return: "adjust_impact(medium, {tech_asset.confidentiality})"

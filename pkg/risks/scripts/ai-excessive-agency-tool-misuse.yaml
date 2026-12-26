@@ -35,9 +35,10 @@ references: >-
   OWASP LLM Top 10 2026 LLM03 (Excessive Agency); OWASP Top 10 for Agentic Applications 2026 ASI02
   (Tool Misuse and Exploitation); OWASP Agentic Skills Top 10 2026 AST03 (Over-Privileged Skills);
   OWASP GenAI Data Security 2026 DSGAI06 (Tool, Plugin and Agent Data Exchange); MITRE ATLAS
-  AML.T0053 (AI Agent Tool Invocation) and AML.T0126; MAESTRO layers 3, 6, and 7; CWE-269;
-  CWE-272; CWE-284; CWE-862; NIST SP 800-53 AC-3, AC-6, CM-7, and AU-2; Mappings from the OWASP
-  GenAI Security Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
+  AML.T0053 (AI Agent Tool Invocation), AML.T0101 (Data Destruction via AI Agent Tool Invocation),
+  and AML.T0126 (Automated Collection); MAESTRO layers 3, 6, and 7; CWE-269; CWE-272; CWE-284;
+  CWE-862; NIST SP 800-53 AC-3, AC-6, CM-7, and AU-2; Mappings from the OWASP GenAI Security
+  Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Is every write-capable tool that this agent can call strictly necessary, scoped to minimum permissions, gated by human confirmation for consequential actions, and logged with its originating prompt?'
 detection_logic: >
   Enumerate every tool that the agent can invoke, classify each one as read-only or write-capable,

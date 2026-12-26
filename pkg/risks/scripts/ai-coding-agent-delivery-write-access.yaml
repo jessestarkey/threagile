@@ -1,0 +1,157 @@
+id: ai-coding-agent-delivery-write-access
+title: "AI Coding Agent Write Access to Source and Build"
+function: development
+stride: tampering
+finding_class: control-not-evidenced
+cwe: 269
+description: >
+  An AI coding agent can write to a source repository, a build pipeline, or an artifact registry.
+  The agent reads content it did not write, such as issues, dependencies, and web pages, and any of
+  it can steer what the agent commits or runs. Thus, unless a person reviews each change before it
+  is merged or built, injected instructions can reach the software that this system ships.
+impact: >
+  If this risk remains unmitigated, an adversary who influences the agent can add a backdoor,
+  weaken a check, change a build step, or publish an altered artifact under the agent's identity,
+  and the change then deploys through the organization's own trusted pipeline.
+asvs: "V15 - Secure Coding and Architecture"
+aisvs: "C9.2 - High-Impact Action Approval and Irreversibility Controls / C9.5 - Agent Authorization, Delegation, and Continuous Enforcement"
+cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+action: 'Limit each coding agent to proposing changes, and require human review before anything it writes is merged, built, or published.'
+mitigation: >-
+  Give the agent its own identity with the least access its task needs, so that it can open a
+  pull request and cannot push to a protected branch, change pipeline definitions, or publish
+  artifacts.
+
+  Require review and approval by a person other than the one who started the agent before its
+  change is merged, and enforce this with branch protection.
+
+  Run the agent in an isolated, ephemeral environment without production credentials or
+  long-lived secrets, and restrict its network access to an allowlist.
+
+  Treat issues, pull-request comments, dependency content, and web pages as untrusted input to the
+  agent, and review its instruction and rules files like code.
+
+  Sign commits and artifacts, and record which changes an agent authored, so that its work can be
+  traced and reverted.
+references: >-
+  OWASP Top 10 for Agentic Applications 2026 ASI02 (Tool Misuse and Exploitation) and ASI04
+  (Agentic Supply Chain); OWASP LLM Top 10 2026 LLM01 (Prompt Injection) and LLM03 (Excessive
+  Agency); OWASP Top 10 CI/CD Security Risks CICD-SEC-1 (Insufficient Flow Control Mechanisms) and
+  CICD-SEC-4 (Poisoned Pipeline Execution); MITRE ATLAS AML.T0119 (Exploit Automated Artifact
+  Processing Pipeline) and AML.T0112.000 (Local AI Agent); MITRE ATT&CK T1195.002 (Compromise
+  Software Supply Chain); NIST SP 800-218 PS.1 and PW.7; CWE-269; NIST SP 800-53 CM-3, CM-5, and
+  SA-10
+check: 'Is every change this coding agent makes reviewed and approved by a person before it is merged, built, or published, and is the agent unable to bypass that review?'
+detection_logic: >
+  List the identities that coding agents use and the repositories, pipelines, and registries each
+  can write to. Then, check branch protection and pipeline permissions for a path that lets an
+  agent merge, build, or publish without human approval, and review the history for agent-authored
+  changes that were merged unreviewed.
+risk_assessment: >
+  Likelihood starts at Possible, and impact starts at High. Impact steps on the highest integrity
+  rating across the agent and the repositories, pipelines, and registries it can write to, moving
+  one level up at Critical or above and one level down at Operational or below. Additionally,
+  likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once the condition
+  is confirmed, the finding is Critical when the agent can merge or publish with no human review.
+  However, it is Medium when the agent can only open pull requests that a person must approve.
+false_positives: >
+  This rule fires on an in-scope ai-coding-agent that has an outgoing communication link that is
+  not readonly to a sourcecode-repository, a build-pipeline, or an artifact-registry. A coding
+  agent whose links to those assets are all readonly does not fire. Dispose of a
+  confirmed-compliant asset through risk_tracking, logging it as mitigated once it is confirmed
+  that branch protection and pipeline permissions prevent the agent from merging, building, or
+  publishing without human approval.
+
+risk:
+  id:
+    parameter: tech_asset
+    id: "{$risk.id}@{tech_asset.id}"
+
+  match:
+    parameter: tech_asset
+    do:
+      - assign:
+          - reach: "delivery_write_reach({tech_asset})"
+      - if:
+          and:
+            - false: "{tech_asset.out_of_scope}"
+            - greater:
+                first: "{reach}"
+                second: -1
+            - any:
+                in: "{tech_asset.technologies}"
+                true: "{.attributes.ai-coding-agent}"
+          then:
+            return: true
+
+  data:
+    parameter: tech_asset
+    title: "<b>AI Coding Agent Write Access to Source and Build</b> risk at <b>{tech_asset.title}</b>"
+    severity: "calculate_severity(get_likelihood({tech_asset}), get_impact({tech_asset}))"
+    exploitation_likelihood: "get_likelihood({tech_asset})"
+    exploitation_impact: "get_impact({tech_asset})"
+    data_breach_probability: possible
+    data_breach_technical_assets:
+      - "{tech_asset.id}"
+    most_relevant_technical_asset: "{tech_asset.id}"
+
+  utils:
+    # The highest integrity rank among the delivery assets (source repository, build pipeline,
+    # artifact registry) that the asset can write to, or -1 when it can write to none.
+    delivery_write_reach:
+      parameters:
+        - tech_asset
+      do:
+        - assign:
+            - reach: -1
+        - loop:
+            in: "{tech_asset.communication_links}"
+            item: link
+            do:
+              - if:
+                  and:
+                    - false: "{link.readonly}"
+                    - any:
+                        in: "{$model.technical_assets.{link.target_id}.technologies}"
+                        or:
+                          - true: "{.attributes.sourcecode-repository}"
+                          - true: "{.attributes.build-pipeline}"
+                          - true: "{.attributes.artifact-registry}"
+                  then:
+                    - assign:
+                        - target_integrity: "{$model.technical_assets.{link.target_id}.integrity}"
+                    - assign:
+                        - target_rank: "cia_rank({target_integrity})"
+                    - if:
+                        greater:
+                          first: "{target_rank}"
+                          second: "{reach}"
+                        then:
+                          - assign:
+                              reach: "{target_rank}"
+        - return: "{reach}"
+
+    # Likelihood: possible baseline plus the RAA and internet steps.
+    get_likelihood:
+      parameters:
+        - tech_asset
+      do:
+        - return: "adjust_likelihood(possible, {tech_asset})"
+
+    # Impact: high baseline plus the CIA step on I (STRIDE tampering), for the highest integrity
+    # rank across the agent and the delivery assets it can write to.
+    get_impact:
+      parameters:
+        - tech_asset
+      do:
+        - assign:
+            - best: "cia_rank({tech_asset.integrity})"
+            - reach: "delivery_write_reach({tech_asset})"
+        - if:
+            greater:
+              first: "{reach}"
+              second: "{best}"
+            then:
+              - assign:
+                  best: "{reach}"
+        - return: "adjust_impact_rank(high, {best})"

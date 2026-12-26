@@ -35,12 +35,13 @@ mitigation: >-
   triggers and a defined safe mode, and revokes the asset's credentials. Drill it, and record the
   time to halt.
 references: >-
-  OWASP Agentic Skills Top 10 2026 AST07 (Update Drift); OWASP Top 10 for Agentic Applications
-  2026 ASI10 (Rogue Agents); OWASP LLM Top 10 2026 LLM05 (Data and Model Poisoning, covering
-  fine-tuning subversion) and LLM08 (Hidden Context Exposure); MITRE ATLAS AML.T0053 and
-  AML.T0054; MAESTRO layers 1, 4, 5, and 6; CWE-693; CWE-284; NIST SP 800-53 CM-3, SI-4, SI-6,
-  IR-4, and CP-10; NIST AI RMF GOVERN 1.5, MEASURE 2.4, MANAGE 2.4, and MANAGE 4.1; Mappings from
-  the OWASP GenAI Security Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
+  OWASP Agentic Skills Top 10 2026 AST07 (Update Drift); OWASP Top 10 for Agentic Applications 2026
+  ASI10 (Rogue Agents); OWASP LLM Top 10 2026 LLM05 (Data and Model Poisoning, covering fine-tuning
+  subversion) and LLM08 (Hidden Context Exposure); MITRE ATLAS AML.T0053, AML.T0054, and AML.T0154
+  (Tamper with AI Agent Monitoring); MAESTRO layers 1, 4, 5, and 6; CWE-693; CWE-284; NIST SP
+  800-53 CM-3, SI-4, SI-6, IR-4, and CP-10; NIST AI RMF GOVERN 1.5, MEASURE 2.4, MANAGE 2.4, and
+  MANAGE 4.1; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
+  (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Are prompts, models, and skills version-controlled, reviewed, pinned, canary-gated, and rollback-tested, is the asset''s behavior monitored against its intended scope, and is there a tested, independent kill switch?'
 detection_logic: >
   Trace the production prompt, model, and skill versions back to approved reviews, and review the

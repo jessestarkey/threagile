@@ -25,6 +25,18 @@ ai-agent-orchestrator:
         backend_related: true
         request_serving_api: true
         application_logic: true
+ai-coding-agent:
+    aliases:
+        - coding-agent
+        - ai-coding-assistant
+        - agentic-ide
+        - ai-pull-request-agent
+    description: An AI agent that reads, writes, and runs code in a software delivery workflow, such as a coding assistant, an agentic IDE or command-line tool, or an automated pull-request agent
+    attributes:
+        ai-coding-agent: true
+        ai: true
+        development_relevant: true
+        application_logic: true
 ai-content-provenance-service:
     aliases:
         - content-credentials

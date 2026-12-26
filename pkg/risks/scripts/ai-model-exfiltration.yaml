@@ -33,9 +33,10 @@ mitigation: >-
   Record the model's lineage, so that a leaked copy can be identified.
 references: >-
   OWASP GenAI Data Security 2026 DSGAI20 (Model Exfiltration and IP Replication); MITRE ATLAS
-  AML.T0024.002 (Extract AI Model) and AML.T0025 (Exfiltration via Cyber Means); MAESTRO layers 1,
-  5, and 6; CWE-200; CWE-284; NIST SP 800-53 AC-3, SC-7, SC-28, and CM-3; Mappings from the OWASP
-  GenAI Security Crosswalk 2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
+  AML.T0144 (Recover AI Model Internals), AML.T0135 (Outputs from AI Models), and AML.T0025
+  (Exfiltration via Cyber Means); MAESTRO layers 1, 5, and 6; CWE-200; CWE-284; NIST SP 800-53
+  AC-3, SC-7, SC-28, and CM-3; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
+  (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Are weights, adapters, and training code access-restricted to named identities, encrypted with externally held keys, and monitored for bulk reads and egress, and are physically fielded models protected by a TEE or enclave with device-bound keys?'
 detection_logic: >
   Review who can read the registry and the training pipeline, and how that access is logged. Then,

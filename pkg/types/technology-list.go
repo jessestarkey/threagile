@@ -51,6 +51,7 @@ const (
 	IsAIFeatureStore                                  = "ai-feature-store"
 	IsAIContentProvenanceService                      = "ai-content-provenance-service"
 	IsAIToolServer                                    = "ai-tool-server"
+	IsAICodingAgent                                   = "ai-coding-agent"
 	IsCDSGuard                                        = "cds-guard"
 	IsCDSDataDiode                                    = "cds-data-diode"
 	IsNetworkEncryptor                                = "network-encryptor"

@@ -30,9 +30,9 @@ mitigation: >-
   Keep lineage from each synthetic set back to its source, so that a leak can be scoped.
 references: >-
   OWASP GenAI Data Security 2026 DSGAI10 (Synthetic Data and Anonymization Pitfalls); MITRE ATLAS
-  AML.T0024.000 (Infer Training Data Membership) and AML.T0025; MAESTRO layers 1 and 2; CWE-359;
-  CWE-330; NIST SP 800-53 SI-4, RA-5, and CA-7; Mappings from the OWASP GenAI Security Crosswalk
-  2026-Q3 (https://github.com/GenAI-Security-Project/crosswalk)
+  AML.T0137.000 (Infer Membership) and AML.T0025; MAESTRO layers 1 and 2; CWE-359; CWE-330; NIST SP
+  800-53 SI-4, RA-5, and CA-7; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
+  (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Is every synthetic or anonymized dataset tested for source leakage and re-identification before release, generated with privacy guarantees where the source is sensitive, and handled at the source''s classification until it passes?'
 detection_logic: >
   Review the release records for leakage and re-identification test results. Then, compare a sample

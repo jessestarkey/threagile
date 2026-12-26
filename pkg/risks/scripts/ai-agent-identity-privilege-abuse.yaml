@@ -30,10 +30,11 @@ mitigation: >-
 
   Log every downstream call with both the agent identity and the originating user.
 references: >-
-  OWASP Top 10 for Agentic Applications 2026 ASI03 (Identity and Privilege Abuse); OWASP GenAI
-  Data Security 2026 DSGAI02 (Agent Identity and Credential Exposure); MITRE ATLAS AML.T0012
-  (Valid Accounts); MAESTRO layers 6 and 7; CWE-441; CWE-250; CWE-522; NIST SP 800-53 AC-3, AC-6,
-  IA-2, and IA-9; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
+  OWASP Top 10 for Agentic Applications 2026 ASI03 (Identity and Privilege Abuse); OWASP GenAI Data
+  Security 2026 DSGAI02 (Agent Identity and Credential Exposure); MITRE ATLAS AML.T0012 (Valid
+  Accounts), AML.T0083 (Credentials from AI Agent Configuration), and AML.T0098 (AI Agent Tool
+  Credential Harvesting); MAESTRO layers 6 and 7; CWE-441; CWE-250; CWE-522; NIST SP 800-53 AC-3,
+  AC-6, IA-2, and IA-9; Mappings from the OWASP GenAI Security Crosswalk 2026-Q3
   (https://github.com/GenAI-Security-Project/crosswalk)
 check: 'Does every downstream call this agent makes carry the end user''s identity, or, where it cannot, an agent-specific identity scoped to the minimum resources and operations, with per-user authorization enforced before the call?'
 detection_logic: >
