@@ -61,7 +61,7 @@ func (r *SqlNoSqlInjectionRule) GenerateRisks(input *types.Model) ([]*types.Risk
 			// HTTP and binary links count too, for REST-based NoSQL databases, but only into a
 			// technology with a query language to inject into. Without that check, every HTTPS link
 			// into a vault, file store, or log sink would fire.
-			if !(potentialDatabaseAccessProtocol || potentialLaxDatabaseAccessProtocol) || !isVulnerableToQueryInjection {
+			if (!potentialDatabaseAccessProtocol && !potentialLaxDatabaseAccessProtocol) || !isVulnerableToQueryInjection {
 				continue
 			}
 			// A forwarding asset such as a private endpoint builds no query, so the finding goes
