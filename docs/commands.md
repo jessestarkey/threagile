@@ -5,7 +5,7 @@
 | `help`                   | Print out help                                                                                 |                                              |
 | `server`                 | Run program in [server mode](./mode-server.md) |                                               |                                              |
 | `analyze-model`          | Run program in [analyze mode](./mode-analyze.md)                                               | `analyze`, `analyse`, `run`, `analyse-model` |
-| `analyze-raa`            | Score each technical asset's RAA and internet exposure, and write them to `raa.json`           |                                              |
+| `analyze-raa`            | Score each technical asset's RAA, internet exposure, and ratings, and write them to `raa.json` |                                              |
 | `create-editing-support` | Create yaml [schema file](../support/schema.json) which may be used in file editors            |                                              |
 | `create-example-model`   | Create example Threagile model yaml file to demonstrate the tool                               |                                              |
 | `create-stub-model`      | Create a simple Threagile model yaml file to get started with building model                   |                                              |
