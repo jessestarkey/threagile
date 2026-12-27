@@ -112,6 +112,7 @@ ai-guardrails:
         - bedrock-guardrails
     description: A moderation or safety-filter layer inspecting LLM input/output for policy violations, jailbreak attempts, or harmful content before or after the underlying model call
     attributes:
+        open_path_forwarding: true
         ai-guardrails: true
         ai: true
         less_protected_type: true

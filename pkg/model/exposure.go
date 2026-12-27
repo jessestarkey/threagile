@@ -15,10 +15,9 @@ import (
 // certificate between a proxy and an application authenticates the proxy, not the party whose
 // request the proxy forwards. The grade is derived so that no model can leave it out.
 //
-// A forwarding asset is one whose technology is marked open_path_forwarding, which differs from
-// traffic_forwarding in both directions. It adds the gateways and the service mesh, which act on
-// a request and still hand it on. It leaves out the cross-domain devices and the network
-// encryptor, whose far side is another enclave.
+// A forwarding asset is one whose technology is marked open_path_forwarding, which is a different
+// set from traffic_forwarding: it adds the gateways, the service mesh, and the AI guardrail, and
+// leaves out the cross-domain devices and the network encryptor.
 func applyOpenPath(parsedModel *types.Model) {
 	frontier := make([]string, 0)
 	seen := make(map[string]bool)

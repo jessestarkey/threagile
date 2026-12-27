@@ -34,13 +34,23 @@ func TestApplyOpenPathSeeds(t *testing.T) {
 		"behind":   {Id: "behind", Type: types.Process},
 		"partner":  partner,
 		"api":      {Id: "api", Type: types.Process},
+		// A forwarding hop that is out of scope is still walked through.
+		"portal": exposureAsset("portal", true, true, exposureLink("cdn", types.Business)),
+		"cdn":    hopOutOfScope("cdn", exposureLink("origin", types.Business)),
+		"origin": {Id: "origin", Type: types.Process},
 	}
 	applyOpenPath(&types.Model{TechnicalAssets: assets})
-	for id, want := range map[string]bool{"database": false, "desktop": true, "hop": false, "behind": false, "api": true} {
+	for id, want := range map[string]bool{"database": false, "desktop": true, "hop": false, "behind": false, "api": true, "cdn": true, "origin": true} {
 		if got := assets[id].InternetReachable; got != want {
 			t.Errorf("%s: InternetReachable = %v, want %v", id, got, want)
 		}
 	}
+}
+
+func hopOutOfScope(id string, links ...*types.CommunicationLink) *types.TechnicalAsset {
+	asset := exposureAsset(id, false, true, links...)
+	asset.OutOfScope = true
+	return asset
 }
 
 func exposureLink(target string, usage types.Usage) *types.CommunicationLink {
