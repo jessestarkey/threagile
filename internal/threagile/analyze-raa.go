@@ -54,8 +54,13 @@ func (what *Threagile) initAnalyzeRAA() *Threagile {
 			if err != nil {
 				return fmt.Errorf("unable to write %s: %w", RAAFilename, err)
 			}
+			if err := os.MkdirAll(what.config.GetOutputFolder(), 0750); err != nil {
+				return fmt.Errorf("unable to create %s: %w", what.config.GetOutputFolder(), err)
+			}
+			// The custom engine reads the file as the user that runs the pipeline, who is not
+			// always the user the container runs as.
 			path := filepath.Join(what.config.GetOutputFolder(), RAAFilename)
-			if err := os.WriteFile(path, data, 0600); err != nil {
+			if err := os.WriteFile(path, data, 0644); err != nil { // #nosec G306
 				return fmt.Errorf("unable to write %s: %w", path, err)
 			}
 			progressReporter.Infof("Wrote %s", path)

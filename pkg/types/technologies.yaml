@@ -95,6 +95,7 @@ ai-gateway:
         - kong-ai-gateway
     description: A gateway or proxy that routes, rate-limits, and cost-tracks requests across one or more LLM backends on behalf of calling applications
     attributes:
+        open_path_forwarding: true
         ai-gateway: true
         ai: true
         less_protected_type: true

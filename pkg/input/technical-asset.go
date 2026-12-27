@@ -14,6 +14,7 @@ type TechnicalAsset struct {
 	Technology              string                       `yaml:"technology,omitempty" json:"technology,omitempty"`
 	Technologies            []string                     `yaml:"technologies,omitempty" json:"technologies,omitempty"`
 	Tags                    []string                     `yaml:"tags,omitempty" json:"tags,omitempty"`
+	InternetReachable       *bool                        `yaml:"internet_reachable,omitempty" json:"internet_reachable,omitempty"`
 	Internet                bool                         `yaml:"internet,omitempty" json:"internet,omitempty"`
 	Machine                 string                       `yaml:"machine,omitempty" json:"machine,omitempty"`
 	Encryption              string                       `yaml:"encryption,omitempty" json:"encryption,omitempty"`
@@ -78,6 +79,10 @@ func (what *TechnicalAsset) Merge(other TechnicalAsset) error {
 
 	if !what.Internet {
 		what.Internet = other.Internet
+	}
+
+	if what.InternetReachable == nil {
+		what.InternetReachable = other.InternetReachable
 	}
 
 	what.Machine, mergeError = new(Strings).MergeSingleton(what.Machine, other.Machine)

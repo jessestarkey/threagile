@@ -1,17 +1,46 @@
 package model
 
 import (
+	"strings"
 	"testing"
 
+	"github.com/threagile/threagile/pkg/input"
 	"github.com/threagile/threagile/pkg/types"
 )
 
 func exposureAsset(id string, internet, forwarding bool, links ...*types.CommunicationLink) *types.TechnicalAsset {
-	asset := &types.TechnicalAsset{Id: id, Internet: internet, CommunicationLinks: links}
+	asset := &types.TechnicalAsset{Id: id, Type: types.Process, Internet: internet, CommunicationLinks: links}
 	if forwarding {
 		asset.Technologies = types.TechnologyList{{Name: "reverse-proxy", Attributes: map[string]bool{types.IsOpenPathForwarding: true}}}
 	}
 	return asset
+}
+
+func TestApplyOpenPathSeeds(t *testing.T) {
+	// An in-scope application that sets internet ends its own path. An out-of-scope client and an
+	// external entity are internet-side callers, so the walk starts from each.
+	client := exposureAsset("client", true, false, exposureLink("desktop", types.Business))
+	client.OutOfScope = true
+	partner := exposureAsset("partner", true, false, exposureLink("api", types.Business))
+	partner.Type = types.ExternalEntity
+	hop := exposureAsset("hop", false, true, exposureLink("behind", types.Business))
+	hop.OutOfScope = true
+	assets := map[string]*types.TechnicalAsset{
+		"site":     {Id: "site", Type: types.Process, Internet: true, CommunicationLinks: []*types.CommunicationLink{exposureLink("database", types.Business)}},
+		"database": {Id: "database", Type: types.Datastore},
+		"client":   client,
+		"desktop":  {Id: "desktop", Type: types.Process, CommunicationLinks: []*types.CommunicationLink{exposureLink("hop", types.Business)}},
+		"hop":      hop,
+		"behind":   {Id: "behind", Type: types.Process},
+		"partner":  partner,
+		"api":      {Id: "api", Type: types.Process},
+	}
+	applyOpenPath(&types.Model{TechnicalAssets: assets})
+	for id, want := range map[string]bool{"database": false, "desktop": true, "hop": false, "behind": false, "api": true} {
+		if got := assets[id].InternetReachable; got != want {
+			t.Errorf("%s: InternetReachable = %v, want %v", id, got, want)
+		}
+	}
 }
 
 func exposureLink(target string, usage types.Usage) *types.CommunicationLink {
@@ -58,5 +87,34 @@ func TestApplyOpenPathHandlesCycles(t *testing.T) {
 	if !assets["a"].InternetReachable || !assets["b"].InternetReachable || assets["edge"].InternetReachable {
 		t.Errorf("unexpected grades on a cycle: a=%v b=%v edge=%v",
 			assets["a"].InternetReachable, assets["b"].InternetReachable, assets["edge"].InternetReachable)
+	}
+}
+
+// ParseModel runs the walk with the catalog's own forwarding attribute, and rejects the retired
+// model field.
+func TestParseModelDerivesOpenPath(t *testing.T) {
+	edge := createTechnicalAsset(types.Internal, types.Operational, types.Operational)
+	edge.ID, edge.Technology, edge.Internet = "edge", "gateway", true
+	edge.CommunicationLinks = map[string]input.CommunicationLink{"Forward": {
+		Target: "app", Usage: "business", Protocol: "https", Authentication: "none", Authorization: "none",
+	}}
+	app := createTechnicalAsset(types.Internal, types.Operational, types.Operational)
+	app.ID, app.Technology = "app", "web-application"
+
+	parsed, err := ParseModel(&mockConfig{}, createInputModel(map[string]input.TechnicalAsset{"Edge": edge, "App": app},
+		map[string]input.DataAsset{}), make(types.RiskRules), make(types.RiskRules))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !parsed.TechnicalAssets["app"].InternetReachable || parsed.TechnicalAssets["edge"].InternetReachable {
+		t.Errorf("app = %v, edge = %v", parsed.TechnicalAssets["app"].InternetReachable, parsed.TechnicalAssets["edge"].InternetReachable)
+	}
+
+	retired := false
+	app.InternetReachable = &retired
+	_, err = ParseModel(&mockConfig{}, createInputModel(map[string]input.TechnicalAsset{"Edge": edge, "App": app},
+		map[string]input.DataAsset{}), make(types.RiskRules), make(types.RiskRules))
+	if err == nil || !strings.Contains(err.Error(), "internet_reachable, which is retired") {
+		t.Errorf("a model that sets the retired field should fail, got %v", err)
 	}
 }
