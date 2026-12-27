@@ -12,11 +12,15 @@ import (
 	"github.com/threagile/threagile/pkg/risks"
 )
 
-// raaAsset is one technical asset's entry in raa.json: the two facts that every layer's
-// Likelihood steps read.
+// raaAsset is one technical asset's entry in raa.json: the facts that every layer's Likelihood
+// and Impact steps read. Confidentiality, Integrity, and Availability are the parsed ratings,
+// which the parser raises to the highest rating among the asset's data.
 type raaAsset struct {
 	RAA             float64 `json:"raa"`
 	InternetExposed bool    `json:"internet_exposed"`
+	Confidentiality string  `json:"confidentiality"`
+	Integrity       string  `json:"integrity"`
+	Availability    string  `json:"availability"`
 	OutOfScope      bool    `json:"out_of_scope,omitempty"`
 }
 
@@ -27,7 +31,7 @@ type raaOutput struct {
 func (what *Threagile) initAnalyzeRAA() *Threagile {
 	analyzeRAA := &cobra.Command{
 		Use:   AnalyzeRAACommand,
-		Short: "Score each technical asset's RAA and internet exposure, and write them to " + RAAFilename,
+		Short: "Score each technical asset's RAA, internet exposure, and ratings, and write them to " + RAAFilename,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			what.processArgs(cmd, args)
 			progressReporter := DefaultProgressReporter{Verbose: what.config.GetVerbose()}
@@ -46,6 +50,9 @@ func (what *Threagile) initAnalyzeRAA() *Threagile {
 				output.TechnicalAssets[id] = raaAsset{
 					RAA:             asset.RAA,
 					InternetExposed: asset.IsInternetExposed(),
+					Confidentiality: asset.Confidentiality.String(),
+					Integrity:       asset.Integrity.String(),
+					Availability:    asset.Availability.String(),
 					OutOfScope:      asset.OutOfScope,
 				}
 			}
