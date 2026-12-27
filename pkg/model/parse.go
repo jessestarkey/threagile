@@ -374,7 +374,6 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 			Tags:                    tags,
 			Machine:                 technicalAssetMachine,
 			Internet:                asset.Internet,
-			InternetReachable:       asset.InternetReachable,
 			Encryption:              encryption,
 			MultiTenant:             asset.MultiTenant,
 			Redundant:               asset.Redundant,
@@ -763,6 +762,8 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 	outJsonData, _ := json.MarshalIndent(parsedModel, "", "  ")
 	_ = os.WriteFile(filepath.Join("out.json"), outJsonData, 0644)
 	/**/
+
+	applyOpenPath(&parsedModel)
 
 	return &parsedModel, nil
 }

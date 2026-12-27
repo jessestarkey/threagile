@@ -30,6 +30,7 @@ const (
 	IsRequestServingAPI                               = "request_serving_api"
 	IsDevelopmentRelevant                             = "development_relevant"
 	IsTrafficForwarding                               = "traffic_forwarding"
+	IsOpenPathForwarding                              = "open_path_forwarding"
 	IsEmbeddedComponent                               = "embedded_component"
 	IsLLMEndpoint                                     = "ai-llm-endpoint"
 	IsModelServing                                    = "ai-model-serving"

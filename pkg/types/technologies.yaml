@@ -546,6 +546,7 @@ function:
 gateway:
     description: A gateway connecting two systems or trust boundaries
     attributes:
+        open_path_forwarding: true
         gateway: true
         frontend_related: true
         ftp_internet_access_ok: true
@@ -630,6 +631,7 @@ ips:
         - intrusion-prevention-system
     description: Intrusion Prevention System
     attributes:
+        open_path_forwarding: true
         ips: true
         close_to_high_value_targets_tolerated: true
         no_authentication_required: true
@@ -659,6 +661,7 @@ load-balancer:
         - lb
     description: A load balancer directing incoming requests to available internal infrastructure
     attributes:
+        open_path_forwarding: true
         load-balancer: true
         close_to_high_value_targets_tolerated: true
         frontend_related: true
@@ -747,6 +750,7 @@ private-endpoint:
         - private-link
     description: A cloud provider's private endpoint, a network interface that carries traffic to one managed service over the provider's backbone
     attributes:
+        open_path_forwarding: true
         private-endpoint: true
         close_to_high_value_targets_tolerated: true
         no_authentication_required: true
@@ -756,6 +760,7 @@ private-endpoint:
 reverse-proxy:
     description: A proxy hiding internal infrastructure from caller making requests. Can also reduce load
     attributes:
+        open_path_forwarding: true
         reverse-proxy: true
         close_to_high_value_targets_tolerated: true
         frontend_related: true
@@ -790,6 +795,7 @@ search-index:
 service-mesh:
     description: Infrastructure for service-to-service communication
     attributes:
+        open_path_forwarding: true
         service-mesh: true
         backend_related: true
         propagate_identity_to_outgoing_targets: true
@@ -885,6 +891,7 @@ waf:
         - web-application-firewall
     description: Web Application Firewall
     attributes:
+        open_path_forwarding: true
         waf: true
         frontend_related: true
         http_internet_access_ok: true

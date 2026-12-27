@@ -34,6 +34,8 @@ const (
 
 const (
 	AnalyzeModelCommand         = "analyze-model"
+	AnalyzeRAACommand           = "analyze-raa"
+	RAAFilename                 = "raa.json"
 	CreateExampleModelCommand   = "create-example-model"
 	CreateStubModelCommand      = "create-stub-model"
 	CreateEditingSupportCommand = "create-editing-support"
