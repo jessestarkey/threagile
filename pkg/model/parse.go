@@ -359,6 +359,10 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 		if _, exists := parsedModel.TechnicalAssets[id]; exists {
 			return nil, fmt.Errorf("duplicate id used: %v", id)
 		}
+		// The field is retired. A model that still sets it fails, so that no author believes it counts.
+		if asset.InternetReachable != nil {
+			return nil, fmt.Errorf("technical asset %q sets internet_reachable, which is retired: the open path is derived from the links, so remove the field", title)
+		}
 		tags, err := parsedModel.CheckTags(lowerCaseAndTrim(asset.Tags), fmt.Sprintf("technical asset %q", title))
 		if err != nil {
 			return nil, err
@@ -374,7 +378,6 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 			Tags:                    tags,
 			Machine:                 technicalAssetMachine,
 			Internet:                asset.Internet,
-			InternetReachable:       asset.InternetReachable,
 			Encryption:              encryption,
 			MultiTenant:             asset.MultiTenant,
 			Redundant:               asset.Redundant,
@@ -763,6 +766,8 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 	outJsonData, _ := json.MarshalIndent(parsedModel, "", "  ")
 	_ = os.WriteFile(filepath.Join("out.json"), outJsonData, 0644)
 	/**/
+
+	applyOpenPath(&parsedModel)
 
 	return &parsedModel, nil
 }

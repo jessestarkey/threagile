@@ -42,7 +42,8 @@ type TechnicalAsset struct {
 
 // IsInternetExposed reports whether internet traffic reaches this asset, either directly (Internet,
 // the edge component) or through an edge component in front of it (InternetReachable, such as the
-// application behind a gateway). Likelihood takes one step up for either.
+// application behind a gateway). Likelihood takes one step up for either. The parser derives
+// InternetReachable from the links (see applyOpenPath), and no model field sets it.
 func (what TechnicalAsset) IsInternetExposed() bool {
 	return what.Internet || what.InternetReachable
 }

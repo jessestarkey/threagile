@@ -96,6 +96,18 @@ func ReadAndAnalyzeModel(config configReader, builtinRiskRules types.RiskRules, 
 	return result, analysisError
 }
 
+// AnalyzeRAA parses a model and applies only the RAA step, which depends on the model alone. The
+// analyze-raa command uses it so that the custom engine reads the same RAA and exposure that the
+// rules here read, before its findings are injected.
+func AnalyzeRAA(modelInput *input.Model, config configReader, builtinRiskRules types.RiskRules, progressReporter types.ProgressReporter) (*types.Model, error) {
+	parsedModel, parseError := ParseModel(config, modelInput, builtinRiskRules, types.RiskRules{})
+	if parseError != nil {
+		return nil, fmt.Errorf("unable to parse model yaml: %w", parseError)
+	}
+	applyRAA(parsedModel, progressReporter)
+	return parsedModel, nil
+}
+
 func AnalyzeModel(modelInput *input.Model, config configReader, builtinRiskRules types.RiskRules, customRiskRules types.RiskRules, progressReporter types.ProgressReporter) (*ReadResult, error) {
 
 	parsedModel, parseError := ParseModel(config, modelInput, builtinRiskRules, customRiskRules)

@@ -521,7 +521,7 @@ func Test_computeLikelihood(t *testing.T) {
 		{"mid RAA, no change at upper edge", types.Likely, 39.9, false, false, types.Likely},
 		{"high RAA pushes up a notch", types.Likely, 40, false, false, types.VeryLikely},
 		{"internet field pushes up a notch", types.Likely, 20, true, false, types.VeryLikely},
-		{"internet_reachable field pushes up a notch", types.Likely, 20, false, true, types.VeryLikely},
+		{"an open path pushes up a notch", types.Likely, 20, false, true, types.VeryLikely},
 		{"high RAA and internet together still clamp at VeryLikely", types.Likely, 50, true, false, types.VeryLikely},
 		{"low RAA and internet cancel out", types.Likely, 10, true, false, types.Likely},
 		{"clamps at Unlikely floor", types.Unlikely, 10, false, false, types.Unlikely},
@@ -537,7 +537,7 @@ func Test_computeLikelihood(t *testing.T) {
 	}
 }
 
-// The fork reads its own internet_reachable field, not a program's tag (see IsInternetExposed).
+// The fork derives the open path from the links, and reads no tag for it (see IsInternetExposed).
 func Test_computeLikelihoodIgnoresTheRetiredTag(t *testing.T) {
 	ta := &types.TechnicalAsset{RAA: 20, Tags: []string{"net:internet-reachable"}}
 	assert.Equal(t, types.Likely, computeLikelihood(types.Likely, ta))
