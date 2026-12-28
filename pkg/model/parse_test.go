@@ -149,6 +149,16 @@ func TestInferAvailability_ExpectHighestAvailability(t *testing.T) {
 	assert.Equal(t, types.Operational, parsedModel.TechnicalAssets[taWithArchiveAvailabilityDataAsset.ID].Availability)
 }
 
+func TestUnknownTechnologyInListIsNamedInError(t *testing.T) {
+	asset := createTechnicalAsset(types.Public, types.Archive, types.Archive)
+	asset.Technologies = []string{"databse"}
+	model := createInputModel(map[string]input.TechnicalAsset{"asset": asset}, map[string]input.DataAsset{})
+
+	_, err := ParseModel(&mockConfig{}, model, make(types.RiskRules), make(types.RiskRules))
+
+	assert.ErrorContains(t, err, "databse")
+}
+
 func createInputModel(technicalAssets map[string]input.TechnicalAsset, dataAssets map[string]input.DataAsset) *input.Model {
 	return &input.Model{
 		TechnicalAssets: technicalAssets,

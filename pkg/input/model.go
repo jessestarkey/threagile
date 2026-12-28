@@ -69,6 +69,22 @@ func (model *Model) Defaults() *Model {
 	return model
 }
 
+// UnmarshalYAML also reads individual_risk_categories, the older name for custom_risk_categories, so
+// that a model using it does not lose its risks silently.
+func (model *Model) UnmarshalYAML(node *yaml.Node) error {
+	type plainModel Model
+	if err := node.Decode((*plainModel)(model)); err != nil {
+		return err
+	}
+	var older struct {
+		Categories RiskCategories `yaml:"individual_risk_categories"`
+	}
+	if err := node.Decode(&older); err != nil {
+		return err
+	}
+	return model.CustomRiskCategories.Add(older.Categories...)
+}
+
 func (model *Model) Load(inputFilename string) error {
 	modelYaml, readError := os.ReadFile(filepath.Clean(inputFilename))
 	if readError != nil {
@@ -109,6 +125,7 @@ func (model *Model) Merge(dir string, includeFilename string) error {
 	}
 
 	var mergeError error
+	riskCategoriesMerged := false
 	for item := range fileStructure {
 		switch strings.ToLower(item) {
 		case strings.ToLower("includes"):
@@ -233,7 +250,12 @@ func (model *Model) Merge(dir string, includeFilename string) error {
 				return fmt.Errorf("failed to merge shared runtimes: %w", mergeError)
 			}
 
-		case strings.ToLower("custom_risk_categories"):
+		case strings.ToLower("custom_risk_categories"), strings.ToLower("individual_risk_categories"):
+			// Both names decode into one list, so a file that uses both is merged only once.
+			if riskCategoriesMerged {
+				continue
+			}
+			riskCategoriesMerged = true
 			mergeError = model.CustomRiskCategories.Add(includedModel.CustomRiskCategories...)
 			if mergeError != nil {
 				return fmt.Errorf("failed to merge risk categories: %w", mergeError)

@@ -213,7 +213,7 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 		for _, technologyName := range allTechnologies {
 			technicalAssetTechnology := technologies.Get(technologyName)
 			if technicalAssetTechnology == nil {
-				return nil, fmt.Errorf("unknown 'technology' value of technical asset %q: %v", title, asset.Technology)
+				return nil, fmt.Errorf("unknown 'technology' value of technical asset %q: %v", title, technologyName)
 			}
 
 			technicalAssetTechnologies = append(technicalAssetTechnologies, technicalAssetTechnology)

@@ -3,6 +3,8 @@ package input
 import (
 	"fmt"
 	"strings"
+
+	"gopkg.in/yaml.v3"
 )
 
 type RiskCategory struct {
@@ -27,6 +29,32 @@ type RiskCategory struct {
 }
 
 type RiskCategories []*RiskCategory
+
+// UnmarshalYAML accepts a list, or the older mapping whose keys are the category titles.
+func (what *RiskCategories) UnmarshalYAML(node *yaml.Node) error {
+	if node.Kind != yaml.MappingNode {
+		var list []*RiskCategory
+		if err := node.Decode(&list); err != nil {
+			return err
+		}
+		*what = list
+		return nil
+	}
+
+	categories := make(RiskCategories, 0, len(node.Content)/2)
+	for i := 0; i+1 < len(node.Content); i += 2 {
+		category := new(RiskCategory)
+		if err := node.Content[i+1].Decode(category); err != nil {
+			return err
+		}
+		if category.Title == "" {
+			category.Title = node.Content[i].Value
+		}
+		categories = append(categories, category)
+	}
+	*what = categories
+	return nil
+}
 
 func (what *RiskCategory) Merge(other RiskCategory) error {
 	var mergeError error

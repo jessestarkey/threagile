@@ -11,7 +11,7 @@ type TechnicalAsset struct {
 	OutOfScope              bool                         `yaml:"out_of_scope,omitempty" json:"out_of_scope,omitempty"`
 	JustificationOutOfScope string                       `yaml:"justification_out_of_scope,omitempty" json:"justification_out_of_scope,omitempty"`
 	Size                    string                       `yaml:"size,omitempty" json:"size,omitempty"`
-	Technology              string                       `yaml:"technology,omitempty" json:"technology,omitempty"`
+	Technology              string                       `yaml:"technology,omitempty" json:"technology,omitempty"` // deprecated: use technologies, which the parser combines with this value
 	Technologies            []string                     `yaml:"technologies,omitempty" json:"technologies,omitempty"`
 	Tags                    []string                     `yaml:"tags,omitempty" json:"tags,omitempty"`
 	InternetReachable       *bool                        `yaml:"internet_reachable,omitempty" json:"internet_reachable,omitempty"`

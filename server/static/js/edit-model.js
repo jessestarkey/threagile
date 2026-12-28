@@ -221,7 +221,7 @@ $(document).ready(function() {
 
   function showProjectFields(nodeData) {
     const projectEditor = new EditorGenerator(nodeData, schema.properties, $('#projectInfo'), undefined, generateEnumFields());
-    const hiddenProperties = ['data_assets', 'technical_assets',  'trust_boundaries', 'shared_runtimes', 'risk_tracking'];
+    const hiddenProperties = ['data_assets', 'technical_assets',  'trust_boundaries', 'shared_runtimes', 'risk_tracking', 'custom_risk_categories'];
     const extendableProperties = {
       'questions': {
         addCaption: 'Add question'

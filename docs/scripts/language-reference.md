@@ -110,7 +110,7 @@ Available risk data fields:
 |-------|------|-------------|
 | `title` | string | Risk title (supports HTML: `<b>`, `<u>`, `<i>`) |
 | `severity` | string | Calculated severity (use `calculate_severity()`) |
-| `exploitation_likelihood` | string | One of: `unlikely`, `likely`, `very-likely`, `frequent` |
+| `exploitation_likelihood` | string | One of: `unlikely`, `possible`, `likely`, `very-likely` |
 | `exploitation_impact` | string | One of: `low`, `medium`, `high`, `very-high` |
 | `data_breach_probability` | string | One of: `improbable`, `possible`, `probable` |
 | `data_breach_technical_assets` | list | Technical asset IDs affected by a breach |
@@ -355,7 +355,7 @@ The `as` parameter in comparisons converts string enum values to numeric ordinal
 | `encryption` | Encryption style enum values |
 | `quantity` | Quantity enum values |
 | `impact` | `low` < `medium` < `high` < `very-high` |
-| `likelihood` | `unlikely` < `likely` < `very-likely` < `frequent` |
+| `likelihood` | `unlikely` < `possible` < `likely` < `very-likely` |
 | `size` | Technical asset size enum values |
 
 ### Collection Expressions
@@ -428,6 +428,12 @@ Arguments are comma-separated inside parentheses. Arguments can be:
 | Function | Parameters | Description |
 |----------|-----------|-------------|
 | `calculate_severity(likelihood, impact)` | likelihood (string/enum), impact (string/enum) | Calculates risk severity from likelihood and impact |
+| `adjust_likelihood(baseline, asset, steps...)` | likelihood, technical asset, optional numbers | Moves the baseline by the RAA step, the internet step, and each extra step |
+| `adjust_impact(baseline, ratings...)` | impact, one or more rating names | Moves the baseline by the CIA step for the highest rating |
+| `adjust_impact_rank(baseline, rank)` | impact, number from 0 to 4 | Moves the baseline by the CIA step for a rank |
+| `cia_rank(ratings...)` | one or more rating names | Returns the highest rank, from 0 to 4 |
+
+The steps and thresholds are described in the [risk methodology](../risk-methodology.md).
 
 ## Model Data Access
 

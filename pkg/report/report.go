@@ -834,6 +834,10 @@ func (r *pdfReporter) createManagementSummary(parsedModel *types.Model, tempFold
 		"<br><br>"+
 		"In total <b>"+strconv.Itoa(totalRiskCount(parsedModel))+" initial risks</b> in <b>"+strconv.Itoa(len(parsedModel.GeneratedRisksByCategory))+" categories</b> have "+
 		"been identified during the threat modeling process:<br><br>") // TODO plural singular stuff risk/s category/ies has/have
+	for _, part := range splitByFindingClass(parsedModel, true) {
+		html.Write(5, "<b>"+part.Headline()+"</b>: "+part.SeverityBreakdown()+". "+part.Explanation+"<br>")
+	}
+	html.Write(5, "<br>")
 
 	r.pdf.SetFont("Helvetica", "B", fontSizeBody)
 
@@ -1479,19 +1483,35 @@ func (r *pdfReporter) renderImpactAnalysis(parsedModel *types.Model, initialRisk
 	html.Write(5, "Risk finding paragraphs are clickable and link to the corresponding chapter.")
 	r.pdf.SetFont("Helvetica", "", fontSizeBody)
 
-	r.addCategories(parsedModel, getRiskCategories(parsedModel, reduceToSeverityRisk(parsedModel.GeneratedRisksByCategory, initialRisks, types.CriticalSeverity)),
-		types.CriticalSeverity, false, initialRisks, true, false)
-	r.addCategories(parsedModel, getRiskCategories(parsedModel, reduceToSeverityRisk(parsedModel.GeneratedRisksByCategory, initialRisks, types.HighSeverity)),
-		types.HighSeverity, false, initialRisks, true, false)
-	r.addCategories(parsedModel, getRiskCategories(parsedModel, reduceToSeverityRisk(parsedModel.GeneratedRisksByCategory, initialRisks, types.ElevatedSeverity)),
-		types.ElevatedSeverity, false, initialRisks, true, false)
-	r.addCategories(parsedModel, getRiskCategories(parsedModel, reduceToSeverityRisk(parsedModel.GeneratedRisksByCategory, initialRisks, types.MediumSeverity)),
-		types.MediumSeverity, false, initialRisks, true, false)
-	r.addCategories(parsedModel, getRiskCategories(parsedModel, reduceToSeverityRisk(parsedModel.GeneratedRisksByCategory, initialRisks, types.LowSeverity)),
-		types.LowSeverity, false, initialRisks, true, false)
+	for _, part := range splitByFindingClass(parsedModel, initialRisks) {
+		r.addFindingClassIntro(part)
+		for severity := types.CriticalSeverity; severity >= types.LowSeverity; severity-- {
+			r.addCategories(parsedModel, getRiskCategories(parsedModel, reduceToSeverityRisk(part.RisksByCategory, initialRisks, severity)),
+				severity, false, initialRisks, true, false)
+		}
+	}
 
 	r.pdf.SetDrawColor(0, 0, 0)
 	r.pdf.SetDashPattern([]float64{}, 0)
+}
+
+func (r *pdfReporter) addFindingClassIntro(part findingClassPart) {
+	html := r.pdf.HTMLBasicNew()
+	r.pdfColorBlack()
+	if r.pdf.GetY() > 230 {
+		r.pageBreak()
+		r.pdf.SetY(36)
+	} else {
+		html.Write(5, "<br><br><br>")
+	}
+	r.pdf.SetFont("Helvetica", "B", fontSizeHeadlineSmall)
+	html.Write(5, part.Headline())
+	r.pdf.SetFont("Helvetica", "", fontSizeBody)
+	html.Write(5, "<br><br>"+part.Explanation)
+	if part.Count == 0 {
+		r.pdfColorGray()
+		html.Write(5, "<br><br>No risks in this group.")
+	}
 }
 
 func (r *pdfReporter) createOutOfScopeAssets(parsedModel *types.Model) {
@@ -2598,6 +2618,9 @@ func (r *pdfReporter) createRiskCategories(parsedModel *types.Model) {
 		text.WriteString(category.Impact)
 		text.WriteString("<br><br><br><b>Detection Logic</b><br><br>")
 		text.WriteString(category.DetectionLogic)
+		findingClass := findingClassOf(category)
+		text.WriteString("<br><br><br><b>Finding Class</b><br><br>")
+		text.WriteString(findingClass.Title + ": " + findingClass.Explanation)
 		text.WriteString("<br><br><br><b>Risk Rating</b><br><br>")
 		text.WriteString(category.RiskAssessment)
 		html.Write(5, text.String())

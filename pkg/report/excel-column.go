@@ -29,6 +29,7 @@ func (what *ExcelColumns) GetColumns() ExcelColumns {
 		"R": {Title: "Date", Width: 18},
 		"S": {Title: "Checked by", Width: 20},
 		"T": {Title: "Ticket", Width: 20},
+		"U": {Title: "Finding Class", Width: 22},
 	}
 
 	return *what

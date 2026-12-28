@@ -394,6 +394,10 @@ func (adoc adocReport) writeManagementSummery() error {
 	writeLine(ms, "Additionally, for each risk finding a link towards a matching OWASP Cheat Sheet or similar with technical details about how to implement a mitigation is given.")
 	writeLine(ms, "\n\n")
 	writeLine(ms, "In total *"+strconv.Itoa(totalRiskCount(adoc.model))+" initial risks* in *"+strconv.Itoa(len(adoc.model.GeneratedRisksByCategory))+" categories* have been identified during the threat modeling process:")
+	writeLine(ms, "")
+	for _, part := range splitByFindingClass(adoc.model, true) {
+		writeLine(ms, "* *"+part.Headline()+"*: "+part.SeverityBreakdown()+". "+part.Explanation)
+	}
 	writeLine(ms, "\n\n")
 
 	countCritical := len(filteredBySeverity(adoc.model, types.CriticalSeverity))
@@ -615,11 +619,18 @@ func (adoc adocReport) impactAnalysis(f *os.File, initialRisks bool) int {
 			" (distributed over *"+strconv.Itoa(catCount)+" risk categories*) are "+
 			"(taking the severity ratings into account and using the highest for each category)!{fn-risk-findings}")
 	writeLine(f, "")
-	adoc.addCategories(f, adoc.model.GeneratedRisksByCategoryWithCurrentStatus(), initialRisks, types.CriticalSeverity, false, false)
-	adoc.addCategories(f, adoc.model.GeneratedRisksByCategoryWithCurrentStatus(), initialRisks, types.HighSeverity, false, false)
-	adoc.addCategories(f, adoc.model.GeneratedRisksByCategoryWithCurrentStatus(), initialRisks, types.ElevatedSeverity, false, false)
-	adoc.addCategories(f, adoc.model.GeneratedRisksByCategoryWithCurrentStatus(), initialRisks, types.MediumSeverity, false, false)
-	adoc.addCategories(f, adoc.model.GeneratedRisksByCategoryWithCurrentStatus(), initialRisks, types.LowSeverity, false, false)
+	for _, part := range splitByFindingClass(adoc.model, initialRisks) {
+		writeLine(f, "== "+part.Headline())
+		writeLine(f, part.Explanation)
+		writeLine(f, "")
+		if part.Count == 0 {
+			writeLine(f, "No risks in this group.")
+			writeLine(f, "")
+		}
+		for severity := types.CriticalSeverity; severity >= types.LowSeverity; severity-- {
+			adoc.addCategories(f, part.RisksByCategory, initialRisks, severity, false, false)
+		}
+	}
 
 	return count
 }
@@ -1587,6 +1598,10 @@ func (adoc adocReport) riskCategories(f *os.File) {
 		writeLine(f, "")
 		writeLine(f, "*Detection Logic*::")
 		writeLine(f, fixBasicHtml(category.DetectionLogic))
+		writeLine(f, "")
+		findingClass := findingClassOf(category)
+		writeLine(f, "*Finding Class*::")
+		writeLine(f, findingClass.Title+": "+findingClass.Explanation)
 		writeLine(f, "")
 		writeLine(f, "*Risk Rating*::")
 		writeLine(f, fixBasicHtml(category.RiskAssessment))
