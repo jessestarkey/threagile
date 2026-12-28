@@ -69,6 +69,11 @@ func builtinProfileTModel(t *testing.T) *types.Model {
 	t.Helper()
 	model := profileTModel(t)
 	model.IncomingTechnicalCommunicationLinksMappedByTargetId = map[string][]*types.CommunicationLink{}
+	// The agent needs a caller, since server-side-request-forgery skips an asset that takes in
+	// no data.
+	const app, agent = "web-application-container", "ai-agent-orchestrator-container"
+	model.TechnicalAssets[app].CommunicationLinks = append(model.TechnicalAssets[app].CommunicationLinks,
+		&types.CommunicationLink{Id: "app>agent", SourceId: app, TargetId: agent, Protocol: types.HTTPS, Authentication: types.Token})
 	for _, asset := range model.TechnicalAssets {
 		asset.Internet = false
 		for _, link := range asset.CommunicationLinks {

@@ -31,10 +31,10 @@ func (*ServerSideRequestForgeryRule) Category() *types.RiskCategory {
 		Function:       types.Development,
 		STRIDE:         types.InformationDisclosure,
 		FindingClass:   types.FindingClassControlNotEvidenced,
-		DetectionLogic: "In-scope non-client systems accessing (using outgoing communication links) targets with either HTTP or HTTPS protocol.",
+		DetectionLogic: "In-scope non-client systems that take in data (over an incoming communication link, or as data received over an outgoing one) and access (using outgoing communication links) targets with either HTTP or HTTPS protocol.",
 		RiskAssessment: "Likelihood starts at Possible (fixed at Unlikely for DevOps links). Impact starts at Medium and steps on the confidentiality of the most confidential target reachable over web protocols, and is at least Medium inside a cloud trust boundary, where the metadata endpoint is always reachable. Each step is one level: impact up for a rating of confidential/critical or above, down for internal/operational or below; likelihood also moves with the asset's attractiveness (RAA) and internet exposure.",
-		FalsePositives: "Servers not sending outgoing web requests can be considered " +
-			"as false positives after review.",
+		FalsePositives: "Servers not sending outgoing web requests, and servers whose outgoing destinations are fixed by configuration, can be considered " +
+			"as false positives after review. An asset that takes in no data, with no incoming link and no data received over an outgoing link, is left out, since nothing upstream can steer its fetches.",
 		ModelFailurePossibleReason: false,
 		CWE:                        918,
 	}
@@ -51,6 +51,11 @@ func (r *ServerSideRequestForgeryRule) GenerateRisks(input *types.Model) ([]*typ
 		// A forwarding asset passes on a request its caller built, and a platform-delivered link
 		// is sent by the cloud platform, so neither lets an attacker choose the destination.
 		if technicalAsset.OutOfScope || technicalAsset.Technologies.GetAttribute(types.IsClient) || isForwarding(technicalAsset) {
+			continue
+		}
+		// The weakness needs input from an upstream component to steer the fetch (CWE-918). An
+		// asset that nothing calls and that receives no data over its own links takes in none.
+		if !takesInput(input, technicalAsset) {
 			continue
 		}
 		for _, outgoingFlow := range technicalAsset.CommunicationLinks {
@@ -118,4 +123,18 @@ func (r *ServerSideRequestForgeryRule) createRisk(input *types.Model, technicalA
 	}
 	risk.SyntheticId = risk.CategoryId + "@" + technicalAsset.Id + "@" + target.Id + "@" + outgoingFlow.Id
 	return risk
+}
+
+// takesInput reports whether any data reaches the asset, either over a link another asset opens
+// or as data received over a link the asset opens itself, such as a pull from a document store.
+func takesInput(input *types.Model, technicalAsset *types.TechnicalAsset) bool {
+	if len(input.IncomingTechnicalCommunicationLinksMappedByTargetId[technicalAsset.Id]) > 0 {
+		return true
+	}
+	for _, link := range technicalAsset.CommunicationLinks {
+		if len(link.DataAssetsReceived) > 0 {
+			return true
+		}
+	}
+	return false
 }

@@ -64,6 +64,9 @@ func TestServerSideRequestForgeryRuleSkipsPlatformDeliveredLinksOnly(t *testing.
 			"workspace": {Id: "workspace", Title: "workspace"},
 			"api":       {Id: "api", Title: "api"},
 		},
+		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
+			"app": {{Id: "user>app", SourceId: "user", TargetId: "app"}},
+		},
 	})
 
 	assert.Nil(t, err)

@@ -349,3 +349,19 @@ func TestRetrievalResilienceFiresOnCriticalRetrievalCapabilitiesOnly(t *testing.
 	assert.Equal(t, types.Unlikely, fired["rag"].ExploitationLikelihood)
 	assert.Equal(t, types.MediumImpact, fired["vectors"].ExploitationImpact)
 }
+
+//go:embed insufficient-audit-logging.yaml
+var insufficientAuditLogging string
+
+// A datastore is left to data-store-audit-detection-gap, which raises the same control there.
+func TestInsufficientAuditLoggingLeavesDatastoresToTheDatastoreRule(t *testing.T) {
+	app := agencyAsset("app", "web-application")
+	app.Technologies[0].Attributes["backend_related"] = true
+	database := agencyAsset("database", "database")
+	database.Technologies[0].Attributes["backend_related"] = true
+	database.Type = types.Datastore
+
+	fired := firedOn(generateScriptRisks(t, insufficientAuditLogging, secretsSprawlModel(app, database)))
+
+	assert.ElementsMatch(t, []string{"app"}, keys(fired))
+}

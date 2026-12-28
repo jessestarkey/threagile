@@ -40,12 +40,14 @@ risk_assessment: >
   However, the finding is Medium with structured logging and redaction controls in place but no
   periodic DLP validation.
 false_positives: >
-  This rule fires on every in-scope app-tier asset that handles confidential or higher data, whether
-  through its own rating or through a data asset it processes or stores, since logs can only spill
-  data that the asset handles. However, AI assets (any technology with the ai attribute) are
-  excluded, since ai-telemetry-prompt-log-leakage covers them instead. Dispose of a
-  confirmed-compliant asset through risk_tracking, logging it as mitigated once every log emission
-  point is confirmed to emit only redacted or non-CUI content.
+  This rule fires on every in-scope app-tier asset (a frontend, backend, or application logic) that
+  handles confidential or higher data, whether through its own rating or through a data asset it
+  processes or stores, since logs can only spill data that the asset handles. That includes a
+  datastore with a backend technology, whose statement and audit logs can carry the same content.
+  However, AI assets (any technology with the ai attribute) are excluded, since
+  ai-telemetry-prompt-log-leakage covers them instead. Dispose of a confirmed-compliant asset
+  through risk_tracking, logging it as mitigated once every log emission point is confirmed to emit
+  only redacted or non-CUI content.
 
 risk:
   id:

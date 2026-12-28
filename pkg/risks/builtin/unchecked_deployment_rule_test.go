@@ -389,3 +389,44 @@ func TestUncheckedDeploymentRuleGenerateRisksNonDevOpsLinkWithImportantIntegrity
 	// Non-DevOps usage link skipped, so target is not detected as deployment target -> LowImpact
 	assert.Equal(t, types.LowImpact, risks[0].ExploitationImpact)
 }
+
+func TestUncheckedDeploymentRuleGenerateRisksOutOfScopeNoRisksCreated(t *testing.T) {
+	rule := NewUncheckedDeploymentRule()
+	risks, err := rule.GenerateRisks(&types.Model{
+		TechnicalAssets: map[string]*types.TechnicalAsset{
+			"ta1": {
+				Title:      "Build Pipeline Owned By Another Program",
+				OutOfScope: true,
+				Technologies: types.TechnologyList{
+					{Name: "build-pipeline", Attributes: map[string]bool{types.IsDevelopmentRelevant: true}},
+				},
+			},
+		},
+	})
+
+	assert.Nil(t, err)
+	assert.Empty(t, risks)
+}
+
+func TestUncheckedDeploymentRuleGenerateRisksOutOfScopeDeployingInScopeRisksCreated(t *testing.T) {
+	rule := NewUncheckedDeploymentRule()
+	risks, err := rule.GenerateRisks(&types.Model{
+		TechnicalAssets: map[string]*types.TechnicalAsset{
+			"runner": {
+				Id:         "runner",
+				Title:      "Shared Runner",
+				OutOfScope: true,
+				Technologies: types.TechnologyList{
+					{Name: "build-pipeline", Attributes: map[string]bool{types.IsDevelopmentRelevant: true}},
+				},
+				CommunicationLinks: []*types.CommunicationLink{
+					{Usage: types.Business, TargetId: "app", Title: "Deploy"},
+				},
+			},
+			"app": {Id: "app", Title: "Application"},
+		},
+	})
+
+	assert.Nil(t, err)
+	assert.Len(t, risks, 1, "the program's own builds pass through the shared runner")
+}

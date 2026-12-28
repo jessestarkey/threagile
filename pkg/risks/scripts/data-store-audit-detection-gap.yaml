@@ -12,11 +12,14 @@ impact: >
   identity produces no anomalous signal and no forensic record.
 asvs: "V16 - Security Logging and Error Handling"
 cheat_sheet: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html"
-action: 'Enable operation-level (read, write, delete, and list) audit logging on the data store, with the requesting identity attached, and apply anomaly detection tuned to bulk-read and abnormal-export patterns.'
+action: 'Enable operation-level (read, write, delete, and list) audit logging on the data store, with the requesting identity attached, record failed authentication, denied operations, and administrative and privilege changes, and apply anomaly detection tuned to bulk-read and abnormal-export patterns.'
 mitigation: >-
   Enable data-plane audit logging on the store (for example, Azure SQL Auditing, Storage Analytics
   logging, or Key Vault diagnostic logs) that captures the operation, the requesting identity, and
   the affected object or record, and forward it to the central SIEM.
+
+  Record the security events of the store itself in the same trail: failed authentication, denied
+  operations, and administrative and privilege changes (NIST SP 800-53 AU-2).
 
   Layer native or platform-provided anomaly detection (for example, Microsoft Defender for Storage
   or for SQL) tuned to flag bulk-read volume, access from a principal or location outside the
@@ -27,7 +30,7 @@ mitigation: >-
 references: >-
   NIST SP 800-53 AU-2 (Event Logging), AU-6 (Audit Record Review, Analysis, and Reporting), and
   SI-4 (System Monitoring)
-check: 'Is operation-level, data-plane audit logging enabled and forwarded to the SIEM, with anomaly detection tuned to bulk access patterns confirmed active for this asset?'
+check: 'Is operation-level, data-plane audit logging enabled and forwarded to the SIEM, including failed authentication, denied operations, and administrative and privilege changes, with anomaly detection tuned to bulk access patterns confirmed active for this asset?'
 detection_logic: >
   Alert when the read or export volume from a single identity exceeds a rolling baseline by a
   defined multiple within a one-hour window. Additionally, alert on any data-plane access from a
