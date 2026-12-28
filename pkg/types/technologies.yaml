@@ -144,7 +144,6 @@ ai-model-registry:
         ai: true
         less_protected_type: true
         development_relevant: true
-        may_contain_secrets: true
 ai-model-serving:
     aliases:
         - model-serving
@@ -402,7 +401,6 @@ certificate-validation-service:
         security_control_related: true
         high_value_target: true
         request_serving_api: true
-        may_contain_secrets: true
 client-system:
     aliases:
         - client
@@ -510,7 +508,6 @@ endpoint-security-manager:
         backend_related: true
         security_control_related: true
         high_value_target: true
-        may_contain_secrets: true
 erp:
     aliases:
         - enterprise-resource-planning
@@ -887,7 +884,6 @@ vulnerability-scanner:
         backend_related: true
         security_control_related: true
         high_value_target: true
-        may_contain_secrets: true
 waf:
     aliases:
         - web-application-firewall

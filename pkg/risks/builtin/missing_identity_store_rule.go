@@ -28,7 +28,7 @@ func (*MissingIdentityStoreRule) Category() *types.RiskCategory {
 		Function:       types.Architecture,
 		STRIDE:         types.Spoofing,
 		FindingClass:   types.FindingClassControlNotEvidenced,
-		DetectionLogic: "Models with authenticated data-flows authorized via end user identity missing an in-scope identity store.",
+		DetectionLogic: "Models with authenticated data-flows authorized via end user identity that contain no identity store and no identity provider, in scope or out of scope.",
 		RiskAssessment: "Likelihood starts at a flat Unlikely, and impact starts at a flat Low. This is a whole-model check, so no asset's ratings or attractiveness move the score.",
 		FalsePositives: "Models only offering data/services without any real authentication need " +
 			"can be considered as false positives after individual review.",
@@ -43,8 +43,7 @@ func (*MissingIdentityStoreRule) SupportedTags() []string {
 
 func (r *MissingIdentityStoreRule) GenerateRisks(input *types.Model) ([]*types.Risk, error) {
 	for _, technicalAsset := range input.TechnicalAssets {
-		if r.skipAsset(technicalAsset) {
-			// everything fine, no risk, as we have an in-scope identity store in the model
+		if r.isIdentityService(technicalAsset) {
 			return []*types.Risk{}, nil
 		}
 	}
@@ -62,6 +61,9 @@ func (r *MissingIdentityStoreRule) GenerateRisks(input *types.Model) ([]*types.R
 	return []*types.Risk{}, nil
 }
 
-func (r *MissingIdentityStoreRule) skipAsset(technicalAsset *types.TechnicalAsset) bool {
-	return !technicalAsset.OutOfScope && technicalAsset.Technologies.GetAttribute(types.IsIdentityStore)
+// An identity store or an identity provider shows where the users are authenticated. One that is
+// out of scope counts too, since an application usually inherits an enterprise identity service
+// that another team operates.
+func (r *MissingIdentityStoreRule) isIdentityService(technicalAsset *types.TechnicalAsset) bool {
+	return technicalAsset.Technologies.GetAttribute(types.IsIdentityStore) || technicalAsset.Technologies.GetAttribute(types.IdentityProvider)
 }

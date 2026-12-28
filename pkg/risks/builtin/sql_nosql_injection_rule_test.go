@@ -509,3 +509,37 @@ func TestSqlNoSqlInjectionRuleSkipsOutOfScopeCallers(t *testing.T) {
 	assert.Len(t, risks, 1)
 	assert.Equal(t, "app", risks[0].MostRelevantTechnicalAssetId)
 }
+
+func TestSqlNoSqlInjectionRuleReportsACallerLinkOnceBehindTwoForwarders(t *testing.T) {
+	forwarder := func(id string) *types.TechnicalAsset {
+		return &types.TechnicalAsset{
+			Id: id, Title: id,
+			Technologies: types.TechnologyList{{Name: "load-balancer", Attributes: map[string]bool{types.IsTrafficForwarding: true}}},
+		}
+	}
+	model := &types.Model{
+		TechnicalAssets: map[string]*types.TechnicalAsset{
+			"db": {
+				Id: "db", Title: "db", Type: types.Datastore,
+				Technologies: types.TechnologyList{{Name: "database", Attributes: map[string]bool{types.IsVulnerableToQueryInjection: true}}},
+			},
+			"lb1": forwarder("lb1"),
+			"lb2": forwarder("lb2"),
+			"app": {Id: "app", Title: "app"},
+		},
+		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
+			"db": {
+				{Id: "lb1>db", SourceId: "lb1", TargetId: "db", Protocol: types.JdbcEncrypted},
+				{Id: "lb2>db", SourceId: "lb2", TargetId: "db", Protocol: types.JdbcEncrypted},
+			},
+			"lb1": {{Id: "app>lb1", Title: "app query", SourceId: "app", TargetId: "lb1", Protocol: types.JdbcEncrypted}},
+			"lb2": {{Id: "lb1>lb2", SourceId: "lb1", TargetId: "lb2", Protocol: types.JdbcEncrypted}},
+		},
+	}
+
+	risks, err := NewSqlNoSqlInjectionRule().GenerateRisks(model)
+
+	assert.Nil(t, err)
+	assert.Len(t, risks, 1)
+	assert.Equal(t, "app>lb1", risks[0].MostRelevantCommunicationLinkId)
+}
