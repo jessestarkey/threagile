@@ -7,11 +7,6 @@ import "github.com/threagile/threagile/pkg/types"
 // so four hops reach the originating caller without risking a long walk through a cycle.
 const maxForwardingHops = 4
 
-// PlatformDeliveredTag marks a link that the cloud platform delivers on the resource's
-// behalf, such as a diagnostic setting that sends logs to a workspace. The resource builds
-// no request for such a link, so request-forgery rules leave it out.
-const PlatformDeliveredTag = "flow:platform-delivered"
-
 // isForwarding reports whether an asset only carries traffic onward (a load balancer, a
 // firewall, a reverse proxy, or a private endpoint) rather than acting on its content.
 func isForwarding(asset *types.TechnicalAsset) bool {

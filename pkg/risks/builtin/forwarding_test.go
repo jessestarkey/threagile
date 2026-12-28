@@ -50,11 +50,12 @@ func TestServerSideRequestForgeryRuleSkipsForwardingAssets(t *testing.T) {
 	assert.Empty(t, risks)
 }
 
-func TestServerSideRequestForgeryRuleSkipsPlatformDeliveredLinksOnly(t *testing.T) {
+// No tag stops a finding. A link that the platform sends is disposed of in risk tracking.
+func TestServerSideRequestForgeryRuleReadsNoTag(t *testing.T) {
 	app := webApplication("app")
 	app.RAA = 20
 	app.CommunicationLinks = []*types.CommunicationLink{
-		{Id: "app>logs", Title: "Logs", Protocol: types.HTTPS, SourceId: "app", TargetId: "workspace", Tags: []string{PlatformDeliveredTag}},
+		{Id: "app>logs", Title: "Logs", Protocol: types.HTTPS, SourceId: "app", TargetId: "workspace", Tags: []string{"flow:platform-delivered"}},
 		{Id: "app>api", Title: "API", Protocol: types.HTTPS, SourceId: "app", TargetId: "api"},
 	}
 
@@ -70,8 +71,8 @@ func TestServerSideRequestForgeryRuleSkipsPlatformDeliveredLinksOnly(t *testing.
 	})
 
 	assert.Nil(t, err)
-	assert.Len(t, risks, 1)
-	assert.Equal(t, "app>api", risks[0].MostRelevantCommunicationLinkId)
+	assert.Len(t, risks, 2)
+	assert.Empty(t, NewServerSideRequestForgeryRule().SupportedTags())
 }
 
 func TestSqlNoSqlInjectionRuleChargesTheCallerBehindAPrivateEndpoint(t *testing.T) {
