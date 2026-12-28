@@ -250,3 +250,32 @@ func TestMissingIdentityStoreRule(t *testing.T) {
 		})
 	}
 }
+
+// An application usually inherits an enterprise identity service, so an out-of-scope identity
+// store or an identity provider answers the check as an in-scope store does.
+func TestMissingIdentityStoreRuleAcceptsAnInheritedIdentityService(t *testing.T) {
+	caller := &types.TechnicalAsset{
+		Id: "app", Title: "app",
+		CommunicationLinks: []*types.CommunicationLink{{Id: "app>api", TargetId: "api", Authorization: types.EndUserIdentityPropagation}},
+	}
+	services := map[string]*types.TechnicalAsset{
+		"none":                      nil,
+		"out-of-scope store":        {Id: "ids", OutOfScope: true, Technologies: types.TechnologyList{{Name: "identity-store-ldap", Attributes: map[string]bool{types.IsIdentityStore: true}}}},
+		"in-scope provider":         {Id: "ids", Technologies: types.TechnologyList{{Name: "identity-provider", Attributes: map[string]bool{types.IdentityProvider: true}}}},
+		"out-of-scope provider":     {Id: "ids", OutOfScope: true, Technologies: types.TechnologyList{{Name: "identity-provider", Attributes: map[string]bool{types.IdentityProvider: true}}}},
+		"an unrelated out-of-scope": {Id: "ids", OutOfScope: true, Technologies: types.TechnologyList{{Name: "database", Attributes: map[string]bool{}}}},
+	}
+	for name, service := range services {
+		assets := map[string]*types.TechnicalAsset{"app": caller, "api": {Id: "api", Title: "api"}}
+		if service != nil {
+			assets["ids"] = service
+		}
+		risks, err := NewMissingIdentityStoreRule().GenerateRisks(&types.Model{TechnicalAssets: assets})
+		assert.Nil(t, err)
+		if name == "none" || name == "an unrelated out-of-scope" {
+			assert.Len(t, risks, 1, name)
+		} else {
+			assert.Empty(t, risks, name)
+		}
+	}
+}

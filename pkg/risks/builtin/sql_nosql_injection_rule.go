@@ -52,6 +52,9 @@ func (r *SqlNoSqlInjectionRule) GenerateRisks(input *types.Model) ([]*types.Risk
 		if technicalAsset.OutOfScope || technicalAsset.Type != types.Datastore {
 			continue
 		}
+		// One caller link can lead to this database through several forwarding assets, and it is
+		// reported once.
+		reported := make(map[string]bool)
 
 		incomingFlows := input.IncomingTechnicalCommunicationLinksMappedByTargetId[technicalAsset.Id]
 		for _, incomingFlow := range incomingFlows {
@@ -70,7 +73,8 @@ func (r *SqlNoSqlInjectionRule) GenerateRisks(input *types.Model) ([]*types.Risk
 			if source := input.TechnicalAssets[incomingFlow.SourceId]; isForwarding(source) {
 				if callers := originatingLinks(input, source); len(callers) > 0 {
 					for _, callerLink := range callers {
-						if !input.TechnicalAssets[callerLink.SourceId].OutOfScope {
+						if !input.TechnicalAssets[callerLink.SourceId].OutOfScope && !reported[callerLink.Id] {
+							reported[callerLink.Id] = true
 							risks = append(risks, r.createRisk(input, technicalAsset, callerLink))
 						}
 					}
