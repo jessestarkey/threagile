@@ -2,6 +2,8 @@ package report
 
 import (
 	"fmt"
+	"maps"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -12,22 +14,41 @@ import (
 	"github.com/xuri/excelize/v2"
 )
 
+// sheetNameFor turns a model title into a sheet name. Excel allows at most 31 characters, none
+// of : \ / ? * [ ], and no apostrophe at either end, and it refuses a workbook that breaks this.
+func sheetNameFor(title string) string {
+	name := strings.Map(func(r rune) rune {
+		if strings.ContainsRune(`:\/?*[]`, r) {
+			return ' '
+		}
+		return r
+	}, title)
+	if runes := []rune(name); len(runes) > 31 {
+		name = string(runes[:31])
+	}
+	name = strings.Trim(name, " '")
+	if name == "" {
+		return "Threat Model"
+	}
+	return name
+}
+
 func WriteRisksExcelToFile(parsedModel *types.Model, filename string, config reportConfigReader) error {
 	columns := new(ExcelColumns).GetColumns()
 	excel := excelize.NewFile()
-	sheetName := parsedModel.Title
+	sheetName := sheetNameFor(parsedModel.Title)
 
 	setDocPropsError := excel.SetDocProps(&excelize.DocProperties{
 		Category:       "Threat Model Risks Summary",
 		ContentStatus:  "Final",
 		Creator:        parsedModel.Author.Name,
-		Description:    sheetName + " via Threagile",
+		Description:    parsedModel.Title + " via Threagile",
 		Identifier:     "xlsx",
 		Keywords:       "Threat Model",
 		LastModifiedBy: parsedModel.Author.Name,
 		Revision:       "0",
-		Subject:        sheetName,
-		Title:          sheetName,
+		Subject:        parsedModel.Title,
+		Title:          parsedModel.Title,
 		Language:       "en-US",
 		Version:        "1.0.0",
 	})
@@ -66,7 +87,8 @@ func WriteRisksExcelToFile(parsedModel *types.Model, filename string, config rep
 	}
 
 	// set header row
-	for columnLetter, column := range columns {
+	for _, columnLetter := range slices.Sorted(maps.Keys(columns)) {
+		column := columns[columnLetter]
 		setCellValueError := excel.SetCellValue(sheetName, columnLetter+"1", column.Title)
 		if setCellValueError != nil {
 			return fmt.Errorf("unable to set cell value: %w", setCellValueError)
@@ -216,7 +238,8 @@ func WriteRisksExcelToFile(parsedModel *types.Model, filename string, config rep
 	}
 
 	// hide some columns
-	for columnLetter, column := range columns {
+	for _, columnLetter := range slices.Sorted(maps.Keys(columns)) {
+		column := columns[columnLetter]
 		for _, hiddenColumn := range config.GetRiskExcelConfigHideColumns() {
 			if strings.EqualFold(hiddenColumn, column.Title) {
 				hideColumnError := excel.SetColVisible(sheetName, columnLetter, false)
@@ -262,18 +285,18 @@ func WriteRisksExcelToFile(parsedModel *types.Model, filename string, config rep
 func WriteTagsExcelToFile(parsedModel *types.Model, filename string, config reportConfigReader) error {
 	excelRow := 0
 	excel := excelize.NewFile()
-	sheetName := parsedModel.Title
+	sheetName := sheetNameFor(parsedModel.Title)
 	err := excel.SetDocProps(&excelize.DocProperties{
 		Category:       "Tag Matrix",
 		ContentStatus:  "Final",
 		Creator:        parsedModel.Author.Name,
-		Description:    sheetName + " via Threagile",
+		Description:    parsedModel.Title + " via Threagile",
 		Identifier:     "xlsx",
 		Keywords:       "Tag Matrix",
 		LastModifiedBy: parsedModel.Author.Name,
 		Revision:       "0",
-		Subject:        sheetName,
-		Title:          sheetName,
+		Subject:        parsedModel.Title,
+		Title:          parsedModel.Title,
 		Language:       "en-US",
 		Version:        "1.0.0",
 	})

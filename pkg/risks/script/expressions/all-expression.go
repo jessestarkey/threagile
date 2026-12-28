@@ -2,6 +2,9 @@ package expressions
 
 import (
 	"fmt"
+	"maps"
+	"slices"
+
 	"github.com/shopspring/decimal"
 	"github.com/threagile/threagile/pkg/risks/script/common"
 )
@@ -169,7 +172,8 @@ func (what *AllExpression) evalBool(scope *common.Scope, inValue common.Value) (
 		}
 
 		values := make([]common.Value, 0)
-		for name, item := range castValue {
+		for _, name := range slices.Sorted(maps.Keys(castValue)) {
+			item := castValue[name]
 			if len(what.index) > 0 {
 				scope.Set(what.index, common.SomeStringValue(name, nil))
 			}

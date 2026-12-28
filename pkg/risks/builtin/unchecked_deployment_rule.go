@@ -1,6 +1,8 @@
 package builtin
 
 import (
+	"sort"
+
 	"github.com/threagile/threagile/pkg/types"
 )
 
@@ -86,6 +88,7 @@ func (r *UncheckedDeploymentRule) createRisk(input *types.Model, technicalAsset 
 	for key := range uniqueDataBreachTechnicalAssetIDs {
 		dataBreachTechnicalAssetIDs = append(dataBreachTechnicalAssetIDs, key)
 	}
+	sort.Strings(dataBreachTechnicalAssetIDs)
 	// create risk
 	impact := types.AdjustImpactForRank(types.LowImpact, rank)
 	likelihood := computeLikelihood(types.Likely, technicalAsset)

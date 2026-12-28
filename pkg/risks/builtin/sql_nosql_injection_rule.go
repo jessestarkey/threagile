@@ -70,10 +70,17 @@ func (r *SqlNoSqlInjectionRule) GenerateRisks(input *types.Model) ([]*types.Risk
 			if source := input.TechnicalAssets[incomingFlow.SourceId]; isForwarding(source) {
 				if callers := originatingLinks(input, source); len(callers) > 0 {
 					for _, callerLink := range callers {
-						risks = append(risks, r.createRisk(input, technicalAsset, callerLink))
+						if !input.TechnicalAssets[callerLink.SourceId].OutOfScope {
+							risks = append(risks, r.createRisk(input, technicalAsset, callerLink))
+						}
 					}
 					continue
 				}
+			}
+			// The finding is charged to the caller that builds the query, so an out-of-scope
+			// caller raises none.
+			if input.TechnicalAssets[incomingFlow.SourceId].OutOfScope {
+				continue
 			}
 			risks = append(risks, r.createRisk(input, technicalAsset, incomingFlow))
 		}

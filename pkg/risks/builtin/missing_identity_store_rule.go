@@ -29,8 +29,7 @@ func (*MissingIdentityStoreRule) Category() *types.RiskCategory {
 		STRIDE:         types.Spoofing,
 		FindingClass:   types.FindingClassControlNotEvidenced,
 		DetectionLogic: "Models with authenticated data-flows authorized via end user identity missing an in-scope identity store.",
-		RiskAssessment: "The risk rating depends on the sensitivity of the end user-identity authorized technical assets and " +
-			"their data assets processed.",
+		RiskAssessment: "Likelihood starts at a flat Unlikely, and impact starts at a flat Low. This is a whole-model check, so no asset's ratings or attractiveness move the score.",
 		FalsePositives: "Models only offering data/services without any real authentication need " +
 			"can be considered as false positives after individual review.",
 		ModelFailurePossibleReason: true,

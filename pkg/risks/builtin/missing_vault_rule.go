@@ -28,7 +28,7 @@ func (*MissingVaultRule) Category() *types.RiskCategory {
 			"Have workloads authenticate to the vault with workload identity rather than a bootstrap secret, and retrieve secrets at runtime or through a CSI secrets-store driver.\n" +
 			"Grant each workload read access to its own secrets only, enable soft-delete and purge protection, and send vault access logs to the SIEM.\n" +
 			"Prefer dynamic, short-lived credentials, and automate rotation for any static secret that remains.",
-		Check:          "GetAttribute a Vault (Secret Storage) in place?",
+		Check:          "Is a Vault (Secret Storage) in place?",
 		Function:       types.Architecture,
 		STRIDE:         types.InformationDisclosure,
 		FindingClass:   types.FindingClassControlNotEvidenced,

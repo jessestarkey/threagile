@@ -2,11 +2,13 @@ package model
 
 import (
 	"fmt"
-	"gopkg.in/yaml.v3"
 	"os"
 	"path/filepath"
+	"maps"
+	"slices"
 	"strings"
 
+	"gopkg.in/yaml.v3"
 	"github.com/threagile/threagile/pkg/input"
 	"github.com/threagile/threagile/pkg/types"
 )
@@ -149,7 +151,8 @@ func applyRiskGeneration(parsedModel *types.Model, rules types.RiskRules,
 		}
 	}
 
-	for id, rule := range rules {
+	for _, id := range slices.Sorted(maps.Keys(rules)) {
+		rule := rules[id]
 		_, ok := skippedRules[id]
 		if ok {
 			progressReporter.Infof("Skipping risk rule: %v", id)
@@ -165,6 +168,9 @@ func applyRiskGeneration(parsedModel *types.Model, rules types.RiskRules,
 		}
 
 		if len(newRisks) > 0 {
+			// Several rules range over a map, so their findings are sorted here to come out in the
+			// same order on every run.
+			slices.SortStableFunc(newRisks, func(a, b *types.Risk) int { return strings.Compare(a.SyntheticId, b.SyntheticId) })
 			// Every finding carries its category's class, so a risks.json consumer can tell a
 			// weakness the model shows from a control it cannot evidence.
 			for _, risk := range newRisks {

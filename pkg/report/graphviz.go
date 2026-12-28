@@ -108,7 +108,7 @@ func WriteDataFlowDiagramGraphvizDOT(parsedModel *types.Model,
 	}
 	modelTitle := ""
 	if addModelTitle {
-		modelTitle = `label="` + parsedModel.Title + `"`
+		modelTitle = `label="` + strings.ReplaceAll(encode(parsedModel.Title), `"`, `\"`) + `"`
 	}
 	dotContent.WriteString(`	graph [ ` + modelTitle + `
 		labelloc=t
@@ -177,7 +177,7 @@ func WriteDataFlowDiagramGraphvizDOT(parsedModel *types.Model,
 			}
 			snippet.WriteString(`	graph [
       dpi=` + strconv.Itoa(dpi) + `
-      label=<<table border="0" cellborder="0" cellpadding="0"><tr><td><b>` + trustBoundary.Title + `</b> (` + trustBoundary.Type.String() + `)</td></tr></table>>
+      label=<<table border="0" cellborder="0" cellpadding="0"><tr><td><b>` + encode(trustBoundary.Title) + `</b> (` + trustBoundary.Type.String() + `)</td></tr></table>>
       fontsize="21"
       style="` + style + `"
       color="` + color + `"
@@ -870,6 +870,7 @@ func hash(s string) string {
 	return fmt.Sprintf("%v", h.Sum32())
 }
 
+// encode escapes a title for a Graphviz label, which dot parses as HTML-like markup.
 func encode(value string) string {
-	return strings.ReplaceAll(value, "&", "&amp;")
+	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;").Replace(value)
 }
