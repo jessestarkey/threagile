@@ -51,7 +51,9 @@ Thus, Critical appears only when both axes are at their maximum.
 
 Each rule carries a finding class. A `weakness-shown` finding rests on facts in the model, such as
 an unencrypted link. A `control-not-evidenced` finding means that the model cannot show whether a
-control is in place, so a reviewer confirms it. Baselines are set for an asset rated restricted and
+control is in place, so a reviewer confirms it. The PDF and AsciiDoc reports list the two classes
+separately, as Model Weaknesses and Control Verifications, and the risks spreadsheet has a Finding
+Class column. A custom category that sets no `finding_class` is listed as unclassified. Baselines are set for an asset rated restricted and
 important, and the calibration tests in `pkg/risks/scripts` fail when a rating or a class changes.
 
 A few rules depart from these steps. For example, the checks for mistakes in the model itself, and

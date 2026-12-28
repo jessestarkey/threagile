@@ -125,6 +125,7 @@ func WriteRisksExcelToFile(parsedModel *types.Model, filename string, config rep
 					date,
 					riskTracking.CheckedBy,
 					riskTracking.Ticket,
+					findingClassOf(category).Title,
 				},
 				Status:   riskTracking.Status,
 				Severity: risk.Severity,
@@ -145,7 +146,11 @@ func WriteRisksExcelToFile(parsedModel *types.Model, filename string, config rep
 	}
 
 	// set header style
-	setCellStyleError := excel.SetCellStyle(sheetName, "A1", "T1", cellStyles.headCenterBoldItalic)
+	lastColumn, err := excelize.ColumnNumberToName(len(columns))
+	if err != nil {
+		return fmt.Errorf("failed to get last column name: %w", err)
+	}
+	setCellStyleError := excel.SetCellStyle(sheetName, "A1", lastColumn+"1", cellStyles.headCenterBoldItalic)
 	if setCellStyleError != nil {
 		return fmt.Errorf("unable to set cell style: %w", setCellStyleError)
 	}
@@ -237,10 +242,6 @@ func WriteRisksExcelToFile(parsedModel *types.Model, filename string, config rep
 
 	excel.SetActiveSheet(sheetIndex)
 
-	lastColumn, err := excelize.ColumnNumberToName(len(columns))
-	if err != nil {
-		return fmt.Errorf("failed to get last column name: %w", err)
-	}
 	lastRow := len(riskItems) + 1
 	filterRange := fmt.Sprintf("A1:%s%d", lastColumn, lastRow)
 	err = excel.AutoFilter(sheetName, filterRange, []excelize.AutoFilterOptions{})
