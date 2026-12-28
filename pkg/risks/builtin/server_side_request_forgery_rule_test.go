@@ -154,6 +154,9 @@ func TestServerSideRequestForgeryRuleGenerateRisksLowImpactRisksCreated(t *testi
 				OutOfScope: false,
 			},
 		},
+		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
+			"ta1": {{Id: "caller>ta1", SourceId: "caller", TargetId: "ta1"}},
+		},
 	})
 
 	assert.Nil(t, err)
@@ -195,6 +198,9 @@ func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialHighImpact
 				OutOfScope:      false,
 				Confidentiality: types.StrictlyConfidential,
 			},
+		},
+		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
+			"ta1": {{Id: "caller>ta1", SourceId: "caller", TargetId: "ta1"}},
 		},
 	})
 
@@ -243,6 +249,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksTrustBoundaryWithinCloudMedium
 		},
 		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
 			"ta2": {comm},
+			"ta1": {{Id: "caller>ta1", SourceId: "caller", TargetId: "ta1"}},
 		},
 		TrustBoundaries: map[string]*types.TrustBoundary{
 			"tb1": tb1,
@@ -299,6 +306,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialTrustBound
 		},
 		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
 			"ta2": {comm},
+			"ta1": {{Id: "caller>ta1", SourceId: "caller", TargetId: "ta1"}},
 		},
 		TrustBoundaries: map[string]*types.TrustBoundary{
 			"tb1": tb1,
@@ -360,6 +368,7 @@ func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialDifferentT
 		},
 		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
 			"ta2": {comm},
+			"ta1": {{Id: "caller>ta1", SourceId: "caller", TargetId: "ta1"}},
 		},
 		TrustBoundaries: map[string]*types.TrustBoundary{
 			"tb1": tb1,
@@ -410,6 +419,9 @@ func TestServerSideRequestForgeryRuleGenerateRisksWithinDevopsUnlikelyLikelihood
 				Title:      "Test Target Asset",
 				OutOfScope: false,
 			},
+		},
+		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
+			"ta1": {{Id: "caller>ta1", SourceId: "caller", TargetId: "ta1"}},
 		},
 	})
 
@@ -493,4 +505,42 @@ func TestServerSideRequestForgeryRuleGenerateRisksStrictlyConfidentialNotHttpAcc
 	assert.Equal(t, types.HighImpact, risks[0].ExploitationImpact)
 	assert.Equal(t, types.PossibleLikelihood, risks[0].ExploitationLikelihood)
 	assert.Equal(t, "<b>Server-Side Request Forgery (SSRF)</b> risk at <b>Test Technical Asset</b> server-side web-requesting the target <b>Test Target Asset</b> via <b>Test Communication Link</b>", risks[0].Title)
+}
+
+func TestServerSideRequestForgeryRuleGenerateRisksPullingJobRisksCreated(t *testing.T) {
+	rule := NewServerSideRequestForgeryRule()
+	risks, err := rule.GenerateRisks(&types.Model{
+		TechnicalAssets: map[string]*types.TechnicalAsset{
+			"ingest": {
+				Id:    "ingest",
+				Title: "Ingest Job",
+				CommunicationLinks: []*types.CommunicationLink{
+					{Protocol: types.HTTPS, TargetId: "store", Title: "Pull Documents", DataAssetsReceived: []string{"documents"}},
+				},
+			},
+			"store": {Id: "store", Title: "Store"},
+		},
+	})
+
+	assert.Nil(t, err)
+	assert.Len(t, risks, 1, "nothing calls the job, but the documents it pulls can steer its fetch")
+}
+
+func TestServerSideRequestForgeryRuleGenerateRisksNoInputNoRisksCreated(t *testing.T) {
+	rule := NewServerSideRequestForgeryRule()
+	risks, err := rule.GenerateRisks(&types.Model{
+		TechnicalAssets: map[string]*types.TechnicalAsset{
+			"job": {
+				Id:    "job",
+				Title: "Scheduled Job",
+				CommunicationLinks: []*types.CommunicationLink{
+					{Protocol: types.HTTPS, TargetId: "store", Title: "Upload"},
+				},
+			},
+			"store": {Id: "store", Title: "Store"},
+		},
+	})
+
+	assert.Nil(t, err)
+	assert.Empty(t, risks, "the job takes in no data, so nothing can steer its fetch")
 }

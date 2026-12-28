@@ -31,7 +31,7 @@ func (*UncheckedDeploymentRule) Category() *types.RiskCategory {
 		Function:       types.Architecture,
 		STRIDE:         types.Tampering,
 		FindingClass:   types.FindingClassControlNotEvidenced,
-		DetectionLogic: "All development-relevant technical assets.",
+		DetectionLogic: "All development-relevant technical assets that are in scope or that have an outgoing link into an in-scope asset.",
 		RiskAssessment: "The risk rating depends on the highest rating of the technical assets and data assets processed by deployment-receiving targets.",
 		FalsePositives: "When the build-pipeline does not build any software components it can be considered a false positive " +
 			"after individual review.",
@@ -47,6 +47,11 @@ func (*UncheckedDeploymentRule) SupportedTags() []string {
 func (r *UncheckedDeploymentRule) GenerateRisks(input *types.Model) ([]*types.Risk, error) {
 	risks := make([]*types.Risk, 0)
 	for _, technicalAsset := range input.TechnicalAssets {
+		// An out-of-scope asset stays when it acts on an in-scope one, since the scan gates on a
+		// program's own builds are that program's practice, whoever owns the runner.
+		if technicalAsset.OutOfScope && !reachesInScope(input, technicalAsset) {
+			continue
+		}
 		if technicalAsset.Technologies.GetAttribute(types.IsDevelopmentRelevant) {
 			risks = append(risks, r.createRisk(input, technicalAsset))
 		}
@@ -96,4 +101,15 @@ func (r *UncheckedDeploymentRule) createRisk(input *types.Model, technicalAsset 
 	}
 	risk.SyntheticId = risk.CategoryId + "@" + technicalAsset.Id
 	return risk
+}
+
+// reachesInScope reports whether the asset has an outgoing link into an in-scope asset. The
+// link's usage is not read, so a deployment drawn as business usage still counts.
+func reachesInScope(input *types.Model, technicalAsset *types.TechnicalAsset) bool {
+	for _, link := range technicalAsset.CommunicationLinks {
+		if target, ok := input.TechnicalAssets[link.TargetId]; ok && !target.OutOfScope {
+			return true
+		}
+	}
+	return false
 }
