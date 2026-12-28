@@ -482,3 +482,30 @@ func TestSqlNoSqlInjectionRuleGenerateRisksConfidentialDataStepsImpactUp(t *test
 	// Confidential is not StrictlyConfidential, so impact is MediumImpact (not HighImpact)
 	assert.Equal(t, types.VeryHighImpact, risks[0].ExploitationImpact)
 }
+
+// The finding is charged to the caller that builds the query, so an out-of-scope caller raises none.
+func TestSqlNoSqlInjectionRuleSkipsOutOfScopeCallers(t *testing.T) {
+	database := &types.TechnicalAsset{
+		Id: "db", Title: "db", Type: types.Datastore,
+		Technologies: types.TechnologyList{{Name: "database", Attributes: map[string]bool{types.IsVulnerableToQueryInjection: true}}},
+	}
+	model := &types.Model{
+		TechnicalAssets: map[string]*types.TechnicalAsset{
+			"db":      database,
+			"app":     {Id: "app", Title: "app"},
+			"partner": {Id: "partner", Title: "partner", OutOfScope: true},
+		},
+		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
+			"db": {
+				{Id: "app>db", Title: "app query", SourceId: "app", TargetId: "db", Protocol: types.JdbcEncrypted},
+				{Id: "partner>db", Title: "partner query", SourceId: "partner", TargetId: "db", Protocol: types.JdbcEncrypted},
+			},
+		},
+	}
+
+	risks, err := NewSqlNoSqlInjectionRule().GenerateRisks(model)
+
+	assert.Nil(t, err)
+	assert.Len(t, risks, 1)
+	assert.Equal(t, "app", risks[0].MostRelevantTechnicalAssetId)
+}

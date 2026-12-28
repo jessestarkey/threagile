@@ -6,6 +6,7 @@ package types
 
 import (
 	"fmt"
+	"maps"
 	"regexp"
 	"slices"
 	"sort"
@@ -517,8 +518,8 @@ func (model *Model) GetRiskCategory(categoryID string) *RiskCategory {
 
 func (model *Model) AllRisks() []*Risk {
 	result := make([]*Risk, 0)
-	for _, risks := range model.GeneratedRisksByCategory {
-		result = append(result, risks...)
+	for _, category := range slices.Sorted(maps.Keys(model.GeneratedRisksByCategory)) {
+		result = append(result, model.GeneratedRisksByCategory[category]...)
 	}
 	return result
 }

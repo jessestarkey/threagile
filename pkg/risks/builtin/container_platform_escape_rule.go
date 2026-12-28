@@ -1,6 +1,8 @@
 package builtin
 
 import (
+	"sort"
+
 	"github.com/threagile/threagile/pkg/types"
 )
 
@@ -78,6 +80,7 @@ func (r *ContainerPlatformEscapeRule) createRisk(parsedModel *types.Model, techn
 			dataBreachTechnicalAssetIDs = append(dataBreachTechnicalAssetIDs, id)
 		}
 	}
+	sort.Strings(dataBreachTechnicalAssetIDs)
 	// create risk
 	likelihood := computeLikelihood(types.Unlikely, technicalAsset)
 	risk := &types.Risk{

@@ -2,8 +2,12 @@ package model
 
 import (
 	"fmt"
+	"iter"
+	"maps"
 	"path/filepath"
 	"regexp"
+	"slices"
+	"sort"
 	"strings"
 	"time"
 
@@ -102,7 +106,7 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 
 	// Data Assets ===============================================================================
 	parsedModel.DataAssets = make(map[string]*types.DataAsset)
-	for title, asset := range modelInput.DataAssets {
+	for title, asset := range inKeyOrder(modelInput.DataAssets) {
 		id := fmt.Sprintf("%v", asset.ID)
 
 		usage, err := types.ParseUsage(asset.Usage)
@@ -155,7 +159,7 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 
 	// Technical Assets ===============================================================================
 	parsedModel.TechnicalAssets = make(map[string]*types.TechnicalAsset)
-	for title, asset := range modelInput.TechnicalAssets {
+	for title, asset := range inKeyOrder(modelInput.TechnicalAssets) {
 		id := fmt.Sprintf("%v", asset.ID)
 
 		usage, err := types.ParseUsage(asset.Usage)
@@ -253,7 +257,7 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 
 		communicationLinks := make([]*types.CommunicationLink, 0)
 		if asset.CommunicationLinks != nil {
-			for commLinkTitle, commLink := range asset.CommunicationLinks {
+			for commLinkTitle, commLink := range inKeyOrder(asset.CommunicationLinks) {
 				weight := 1
 				var dataAssetsSent []string
 				var dataAssetsReceived []string
@@ -398,6 +402,12 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 		}
 	}
 
+	// Two rules sort an asset's incoming links in place, and the rules share these lists. They are
+	// sorted here, so that every rule sees the same order whichever rule runs first.
+	for _, incoming := range parsedModel.IncomingTechnicalCommunicationLinksMappedByTargetId {
+		sort.Sort(types.ByTechnicalCommunicationLinkIdSort(incoming))
+	}
+
 	// If CIA is lower than that of its data assets, it is implicitly set to the highest CIA value of its data assets
 	for id, techAsset := range parsedModel.TechnicalAssets {
 		dataAssetConfidentiality := parsedModel.HighestTechnicalAssetConfidentiality(techAsset)
@@ -447,7 +457,7 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 	// Trust Boundaries ===============================================================================
 	checklistToAvoidAssetBeingModeledInMultipleTrustBoundaries := make(map[string]bool)
 	parsedModel.TrustBoundaries = make(map[string]*types.TrustBoundary)
-	for title, boundary := range modelInput.TrustBoundaries {
+	for title, boundary := range inKeyOrder(modelInput.TrustBoundaries) {
 		id := fmt.Sprintf("%v", boundary.ID)
 
 		var technicalAssetsInside = make([]string, 0)
@@ -514,7 +524,7 @@ func ParseModel(config technologyMapConfigReader, modelInput *input.Model, built
 
 	// Shared Runtime ===============================================================================
 	parsedModel.SharedRuntimes = make(map[string]*types.SharedRuntime)
-	for title, inputRuntime := range modelInput.SharedRuntimes {
+	for title, inputRuntime := range inKeyOrder(modelInput.SharedRuntimes) {
 		id := fmt.Sprintf("%v", inputRuntime.ID)
 
 		var technicalAssetsRunning = make([]string, 0)
@@ -863,4 +873,16 @@ func contains(a []string, x string) bool {
 		}
 	}
 	return false
+}
+
+// inKeyOrder ranges over a map by sorted key, so that what is built from it comes out in the same
+// order on every run.
+func inKeyOrder[V any](m map[string]V) iter.Seq2[string, V] {
+	return func(yield func(string, V) bool) {
+		for _, key := range slices.Sorted(maps.Keys(m)) {
+			if !yield(key, m[key]) {
+				return
+			}
+		}
+	}
 }

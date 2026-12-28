@@ -2,11 +2,13 @@ package script
 
 import (
 	"fmt"
+	"maps"
+	"slices"
+	"strings"
+
 	"github.com/threagile/threagile/pkg/risks/script/common"
 	"github.com/threagile/threagile/pkg/risks/script/expressions"
 	"github.com/threagile/threagile/pkg/risks/script/statements"
-	"strings"
-
 	"github.com/threagile/threagile/pkg/types"
 	"gopkg.in/yaml.v3"
 )
@@ -178,7 +180,8 @@ func (what *Script) GetTechnicalAssetsByRiskID(scope *common.Scope, riskID strin
 	}
 
 	matchingTechAssets := make([]any, 0)
-	for techAssetName, techAsset := range techAssets {
+	for _, techAssetName := range slices.Sorted(maps.Keys(techAssets)) {
+		techAsset := techAssets[techAssetName]
 		_ = techAssetName
 
 		isMatch, _, matchError := what.matchRisk(scope, techAsset)
@@ -208,7 +211,8 @@ func (what *Script) GenerateRisks(scope *common.Scope) ([]*types.Risk, string, e
 	}
 
 	risks := make([]*types.Risk, 0)
-	for techAssetName, techAsset := range techAssets {
+	for _, techAssetName := range slices.Sorted(maps.Keys(techAssets)) {
+		techAsset := techAssets[techAssetName]
 		techAssetValue := common.SomeValue(techAsset, common.NewEvent(common.NewValueProperty(techAsset), common.NewPath(fmt.Sprintf("technical asset '%v'", techAssetName))))
 		isMatch, errorMatchLiteral, matchError := what.matchRisk(scope, techAssetValue)
 		if matchError != nil {
@@ -306,7 +310,8 @@ func (what *Script) generateRisk(outerScope *common.Scope, techAssetName string,
 
 	ratingExplanation := make([]string, 0)
 	riskMap := make(map[string]any)
-	for name, value := range what.data {
+	for _, name := range slices.Sorted(maps.Keys(what.data)) {
+		value := what.data[name]
 		expression, errorParseLiteral, parseError := new(expressions.ValueExpression).ParseValue(value)
 		if parseError != nil {
 			return nil, common.ToLiteral(errorParseLiteral), fmt.Errorf("failed to parse field value: %w", parseError)

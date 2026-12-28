@@ -27,7 +27,7 @@ func (*MissingWafRule) Category() *types.RiskCategory {
 			"Use the WAF to virtually patch newly disclosed vulnerabilities while code fixes ship.\n" +
 			"Forward WAF logs to the SIEM, and alert on spikes in blocked requests and on rule hits against sensitive endpoints.\n" +
 			"Treat the WAF as defense in depth only, since it does not replace input validation and output encoding in the application.",
-		Check:          "GetAttribute a Web Application Firewall (WAF) in place?",
+		Check:          "Is a Web Application Firewall (WAF) in place?",
 		Function:       types.Operations,
 		STRIDE:         types.Tampering,
 		FindingClass:   types.FindingClassControlNotEvidenced,

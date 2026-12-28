@@ -1,6 +1,8 @@
 package builtin
 
 import (
+	"sort"
+
 	"github.com/threagile/threagile/pkg/types"
 )
 
@@ -102,6 +104,7 @@ func (r *ServerSideRequestForgeryRule) createRisk(input *types.Model, technicalA
 	for key := range uniqueDataBreachTechnicalAssetIDs {
 		dataBreachTechnicalAssetIDs = append(dataBreachTechnicalAssetIDs, key)
 	}
+	sort.Strings(dataBreachTechnicalAssetIDs)
 	likelihood := types.PossibleLikelihood
 	if outgoingFlow.Usage == types.DevOps {
 		// A DevOps link has a fixed, operator-configured destination that no caller can steer, so

@@ -32,7 +32,7 @@ func (*MissingBuildInfrastructureRule) Category() *types.RiskCategory {
 		FindingClass: types.FindingClassControlNotEvidenced,
 		DetectionLogic: "Models with in-scope custom-developed parts missing in-scope development (code creation) and build infrastructure " +
 			"components (devops-client, sourcecode-repo, build-pipeline, etc.).",
-		RiskAssessment: "The risk rating depends on the highest sensitivity of the in-scope assets running custom-developed parts.",
+		RiskAssessment: "Likelihood starts at a flat Unlikely, and impact starts at a flat Low. This is a whole-model check, so no asset's ratings or attractiveness move the score.",
 		FalsePositives: "Models not having any custom-developed parts " +
 			"can be considered as false positives after individual review.",
 		ModelFailurePossibleReason: true,
