@@ -34,22 +34,23 @@ func (*ServerSideRequestForgeryRule) Category() *types.RiskCategory {
 		DetectionLogic: "In-scope non-client systems that take in data (over an incoming communication link, or as data received over an outgoing one) and access (using outgoing communication links) targets with either HTTP or HTTPS protocol.",
 		RiskAssessment: "Likelihood starts at Possible (fixed at Unlikely for DevOps links). Impact starts at Medium and steps on the confidentiality of the most confidential target reachable over web protocols, and is at least Medium inside a cloud trust boundary, where the metadata endpoint is always reachable. Each step is one level: impact up for a rating of confidential/critical or above, down for internal/operational or below; likelihood also moves with the asset's attractiveness (RAA) and internet exposure.",
 		FalsePositives: "Servers not sending outgoing web requests, and servers whose outgoing destinations are fixed by configuration, can be considered " +
-			"as false positives after review. An asset that takes in no data, with no incoming link and no data received over an outgoing link, is left out, since nothing upstream can steer its fetches.",
+			"as false positives after review. That includes a link that the cloud platform sends on the resource's behalf, such as a diagnostic setting that writes logs to a workspace, since the asset builds no request for it. " +
+			"An asset that takes in no data, with no incoming link and no data received over an outgoing link, is left out, since nothing upstream can steer its fetches.",
 		ModelFailurePossibleReason: false,
 		CWE:                        918,
 	}
 }
 
 func (*ServerSideRequestForgeryRule) SupportedTags() []string {
-	return []string{PlatformDeliveredTag}
+	return []string{}
 }
 
 func (r *ServerSideRequestForgeryRule) GenerateRisks(input *types.Model) ([]*types.Risk, error) {
 	risks := make([]*types.Risk, 0)
 	for _, id := range input.SortedTechnicalAssetIDs() {
 		technicalAsset := input.TechnicalAssets[id]
-		// A forwarding asset passes on a request its caller built, and a platform-delivered link
-		// is sent by the cloud platform, so neither lets an attacker choose the destination.
+		// A forwarding asset passes on a request its caller built, so it does not let an attacker
+		// choose the destination.
 		if technicalAsset.OutOfScope || technicalAsset.Technologies.GetAttribute(types.IsClient) || isForwarding(technicalAsset) {
 			continue
 		}
@@ -59,7 +60,7 @@ func (r *ServerSideRequestForgeryRule) GenerateRisks(input *types.Model) ([]*typ
 			continue
 		}
 		for _, outgoingFlow := range technicalAsset.CommunicationLinks {
-			if outgoingFlow.Protocol.IsPotentialWebAccessProtocol() && !outgoingFlow.IsTaggedWithAny(PlatformDeliveredTag) {
+			if outgoingFlow.Protocol.IsPotentialWebAccessProtocol() {
 				risks = append(risks, r.createRisk(input, technicalAsset, outgoingFlow))
 			}
 		}
