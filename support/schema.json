@@ -1087,8 +1087,22 @@
         ]
       }
     },
+    "custom_risk_categories": {
+      "description": "Manually identified risk categories: a list, or a mapping whose keys are the category titles",
+      "type": [
+        "array",
+        "object",
+        "null"
+      ],
+      "items": {
+        "$ref": "#/properties/individual_risk_categories/additionalProperties"
+      },
+      "additionalProperties": {
+        "$ref": "#/properties/individual_risk_categories/additionalProperties"
+      }
+    },
     "individual_risk_categories": {
-      "description": "Individual risk categories",
+      "description": "Deprecated: older name for custom_risk_categories, still accepted",
       "type": [
         "object",
         "null"
@@ -1099,6 +1113,10 @@
         "properties": {
           "id": {
             "description": "ID",
+            "type": "string"
+          },
+          "title": {
+            "description": "Title",
             "type": "string"
           },
           "description": {

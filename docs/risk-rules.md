@@ -48,3 +48,5 @@ There are a lot of built in rules.
 - Unnecessary Technical Asset.
 
 Also there is available creation of [custom risk rules](./custom-risk-rules.md).
+
+The scoring that every rule shares is described in the [risk methodology](./risk-methodology.md).
