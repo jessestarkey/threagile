@@ -32,7 +32,8 @@ type approvedImpact struct {
 }
 
 // approvedImpactByRule is generated from the approved calibration table, with the decisions of
-// the 2026-11-18 review applied (see docs/risk-methodology.md, "Risk calibration").
+// the 2026-11-18 review applied (see threat-modeling-2's docs/risk-methodology.md, "Risk
+// calibration").
 var approvedImpactByRule = map[string]approvedImpact{
 	"code-backdooring":                              {types.MediumImpact, dimCI},
 	"container-platform-escape":                     {types.HighImpact, dimCIA},
