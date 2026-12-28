@@ -103,7 +103,7 @@ technical_assets:
     out_of_scope: false
     justification_out_of_scope:
     size: component # values: system, service, application, component
-    technology: web-service-rest # values: see help
+    technology: web-service-rest # values: see help (deprecated: prefer the technologies list, which accepts several values)
     tags:
       - some-tag
       - some-other-tag
@@ -149,7 +149,7 @@ technical_assets:
     out_of_scope: false
     justification_out_of_scope:
     size: component # values: system, service, application, component
-    technology: web-service-rest # values: see help
+    technology: web-service-rest # values: see help (deprecated: prefer the technologies list, which accepts several values)
     tags:
       - some-tag
       - some-other-tag
