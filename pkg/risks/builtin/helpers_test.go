@@ -126,13 +126,13 @@ func Test_IsAcrossTrustBoundaryNetworkOnly_Compare(t *testing.T) {
 	assert.True(t, result)
 }
 
-func Test_isSameExecutionEnvironment_EmptyDataReturnTrue(t *testing.T) {
+func Test_isSameExecutionEnvironment_EmptyDataReturnFalse(t *testing.T) {
 	ta := &types.TechnicalAsset{}
 	parsedModel := &types.Model{}
 
 	result := isSameExecutionEnvironment(parsedModel, ta, "other-asset")
 
-	assert.True(t, result)
+	assert.False(t, result)
 }
 
 func Test_isSameExecutionEnvironemnt_NoTrustBoundaryOfMyAssetReturnFalse(t *testing.T) {
@@ -164,7 +164,7 @@ func Test_isSameExecutionEnvironment_NoTrustBoundaryOfOtherAssetReturnFalse(t *t
 	assert.False(t, result)
 }
 
-func Test_isSameExecutionEnvironemnt_NoTrustBoundaryOfEitherAssetReturnTrue(t *testing.T) {
+func Test_isSameExecutionEnvironemnt_NoTrustBoundaryOfEitherAssetReturnFalse(t *testing.T) {
 	ta := &types.TechnicalAsset{
 		Id: "asset",
 	}
@@ -174,7 +174,7 @@ func Test_isSameExecutionEnvironemnt_NoTrustBoundaryOfEitherAssetReturnTrue(t *t
 
 	result := isSameExecutionEnvironment(parsedModel, ta, "other-asset")
 
-	assert.True(t, result)
+	assert.False(t, result)
 }
 
 func Test_isSameExecutionEnvironment_TrustBoundariesAreDifferentReturnFalse(t *testing.T) {
@@ -307,7 +307,7 @@ func Test_isSameExecutionEnvironemntNetworkOnly_NoTrustBoundaryOfEitherAssetRetu
 		DirectContainingTrustBoundaryMappedByTechnicalAssetId: map[string]*types.TrustBoundary{},
 	}
 
-	result := isSameExecutionEnvironment(parsedModel, ta, "other-asset")
+	result := isSameTrustBoundaryNetworkOnly(parsedModel, ta, "other-asset")
 
 	assert.True(t, result)
 }

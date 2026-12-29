@@ -86,13 +86,24 @@ func (r *MissingCloudHardeningRule) GenerateRisks(input *types.Model) ([]*types.
 }
 
 func (r *MissingCloudHardeningRule) collectCloudAssets(input *types.Model, cloudAssets map[string]*CloudAssets, techAssetIDsWithSubtagSpecificCloudRisks map[string]struct{}) {
+	// A boundary or a runtime that holds no in-scope asset is someone else's to harden, and a
+	// runtime with no cloud tag counts only when one of its assets sits in a cloud boundary.
+	inCloudBoundary := make(map[string]struct{})
 	for _, trustBoundary := range input.TrustBoundaries {
 		if !trustBoundary.IsTaggedWithAny(r.SupportedTags()...) && !trustBoundary.Type.IsWithinCloud() {
 			continue
 		}
+		inside := input.RecursivelyAllTechnicalAssetIDsInside(trustBoundary)
+		if !anyInScope(input, inside) {
+			continue
+		}
 		r.addTrustBoundaryAccordingToBaseTag(trustBoundary, cloudAssets)
-		for _, techAssetID := range input.RecursivelyAllTechnicalAssetIDsInside(trustBoundary) {
+		for _, techAssetID := range inside {
 			tA := input.TechnicalAssets[techAssetID]
+			if tA.OutOfScope {
+				continue
+			}
+			inCloudBoundary[techAssetID] = struct{}{}
 			switch {
 			case tA.IsTaggedWithAny(r.SupportedTags()...):
 				addAccordingToBaseTag(tA, tA.Tags, techAssetIDsWithSubtagSpecificCloudRisks, cloudAssets)
@@ -120,12 +131,36 @@ func (r *MissingCloudHardeningRule) collectCloudAssets(input *types.Model, cloud
 	}
 
 	for _, sR := range input.SharedRuntimes {
+		if !anyInScope(input, sR.TechnicalAssetsRunning) {
+			continue
+		}
+		if !sR.IsTaggedWithAny(r.SupportedTags()...) && !anyIn(inCloudBoundary, sR.TechnicalAssetsRunning) {
+			continue
+		}
 		r.addSharedRuntimeAccordingToBaseTag(sR, cloudAssets)
 		for _, techAssetID := range sR.TechnicalAssetsRunning {
 			tA := input.TechnicalAssets[techAssetID]
 			addAccordingToBaseTag(tA, sR.Tags, techAssetIDsWithSubtagSpecificCloudRisks, cloudAssets)
 		}
 	}
+}
+
+func anyInScope(input *types.Model, techAssetIDs []string) bool {
+	for _, id := range techAssetIDs {
+		if tA, ok := input.TechnicalAssets[id]; ok && !tA.OutOfScope {
+			return true
+		}
+	}
+	return false
+}
+
+func anyIn(set map[string]struct{}, ids []string) bool {
+	for _, id := range ids {
+		if _, ok := set[id]; ok {
+			return true
+		}
+	}
+	return false
 }
 
 func (r *MissingCloudHardeningRule) deduplicateUnspecifiedAssets(cloudAssets map[string]*CloudAssets) {
@@ -299,6 +334,9 @@ func addAccordingToBaseTag(
 	techAssetIDsWithTagSpecificCloudRisks map[string]struct{},
 	cloudAssets map[string]*CloudAssets,
 ) {
+	if techAsset.OutOfScope {
+		return
+	}
 	if techAsset.IsTaggedWithAny(specificSubTagsAWS...) {
 		techAssetIDsWithTagSpecificCloudRisks[techAsset.Id] = struct{}{}
 	}

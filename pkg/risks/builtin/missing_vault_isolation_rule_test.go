@@ -318,3 +318,25 @@ func TestMissingVaultIsolationRuleGenerateRisksRiskCreated(t *testing.T) {
 		})
 	}
 }
+
+func TestMissingVaultIsolationRuleTreatsAModelWithNoBoundariesAsOneNetworkSegment(t *testing.T) {
+	rule := NewMissingVaultIsolationRule()
+
+	risks, err := rule.GenerateRisks(&types.Model{
+		TechnicalAssets: map[string]*types.TechnicalAsset{
+			"vault": {
+				Id:    "vault",
+				Title: "Vault",
+				Technologies: types.TechnologyList{
+					{Name: "vault", Attributes: map[string]bool{types.Vault: true}},
+				},
+			},
+			"app": {Id: "app", Title: "Application"},
+		},
+	})
+
+	assert.Nil(t, err)
+	assert.Len(t, risks, 1)
+	assert.Contains(t, risks[0].Title, "in the same network segment",
+		"the model shows no execution environment, so the finding does not claim a shared one")
+}

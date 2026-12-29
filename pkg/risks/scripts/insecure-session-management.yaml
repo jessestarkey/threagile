@@ -3,10 +3,10 @@ title: Insecure Session Management
 function: architecture
 stride: spoofing
 finding_class: control-not-evidenced
-cwe: 613
+cwe: 1462
 description: >
-  The frontend application issues session tokens without enforcing secure handling, such as missing
-  Secure or HttpOnly flags, excessive lifetimes, or no re-authentication before sensitive actions.
+  This web application issues session tokens, whose protection depends on secure handling: the
+  Secure and HttpOnly flags, bounded lifetimes, and re-authentication before sensitive actions.
 impact: >
   If this risk remains unmitigated, a stolen or fixated session token grants an attacker
   authenticated access to the application for as long as the token remains valid.
@@ -40,13 +40,12 @@ risk_assessment: >
   finding rises to High if session tokens have no expiry or are transmitted over HTTP, or if
   administrator sessions are affected.
 false_positives: >
-  This rule fires on every in-scope frontend asset by design, so no tag suppresses it. Instead,
-  dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated once the
-  session management configuration is confirmed to enforce the Secure, HttpOnly, and SameSite flags,
-  idle and absolute timeouts, and token rotation on authentication events. Threagile's built-in
-  session-id-using-shared-secret rule may raise a partially overlapping finding. However, this
-  category is not a duplicate, since it provides broader, STIG-aligned session management coverage,
-  including the timeout and re-authentication requirements.
+  This rule fires on every in-scope asset whose technology serves a web application (a web
+  application, web server, application server, CMS, ERP, report engine, or identity provider), since
+  those are the assets that issue sessions, so no tag suppresses it. Instead, dispose of a
+  confirmed-compliant asset through risk_tracking, logging it as mitigated once the session
+  management configuration is confirmed to enforce the Secure, HttpOnly, and SameSite flags, idle
+  and absolute timeouts, and token rotation on authentication events.
 
 risk:
   id:
@@ -69,7 +68,7 @@ risk:
             - false: "{tech_asset.out_of_scope}"
             - any:
                 in: "{tech_asset.technologies}"
-                true: "{.attributes.frontend_related}"
+                true: "{.attributes.web_application}"
           then:
             return: true
 

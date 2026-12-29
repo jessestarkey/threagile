@@ -3,10 +3,12 @@ title: Key Rotation and Escrow Neglect
 function: operations
 stride: information-disclosure
 finding_class: control-not-evidenced
-cwe: 320
+cwe: 324
 description: >
-  Key rotation for this asset is manual and inconsistently performed, and no tested escrow or
-  recovery procedure exists for a customer-managed key.
+  This secrets or key management asset holds keys, whose protection depends on (1) rotation on a
+  schedule, and (2) a tested escrow or recovery procedure for any customer-managed key. Rotation
+  that is manual and inconsistently performed, or a recovery procedure that has never been
+  exercised, leaves both unproven.
 impact: >
   If this risk remains unmitigated, a key that is never rotated has an ever-growing, undetected
   exposure window, and an untested recovery procedure can mean permanent loss of access when it is

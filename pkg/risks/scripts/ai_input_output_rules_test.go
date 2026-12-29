@@ -40,6 +40,15 @@ func TestHiddenContextExposureFiresOnlyWhenRequestsComeFromOutside(t *testing.T)
 	assert.Empty(t, generateScriptRisks(t, aiHiddenContextExposure, exposureModel("ai-model-serving", "dmz", "core")))
 }
 
+func TestHiddenContextExposureFiresOnAnAssetOnTheOpenPath(t *testing.T) {
+	behindForwarder := exposureModel("ai-llm-endpoint", "core", "core")
+	behindForwarder.TechnicalAssets["llm"].Confidentiality = types.Confidential
+	behindForwarder.TechnicalAssets["llm"].InternetReachable = true
+
+	assert.Len(t, generateScriptRisks(t, aiHiddenContextExposure, behindForwarder), 1,
+		"an asset the open path reaches receives requests from outside, though its direct caller is inside")
+}
+
 // --- #4 Improper Output Handling ---
 
 //go:embed ai-improper-output-handling.yaml
@@ -71,6 +80,31 @@ func TestImproperOutputHandlingFiresWhenOutputIsConsumed(t *testing.T) {
 	assert.Equal(t, types.HighImpact, fired["called"].ExploitationImpact, "consumed by a critical-integrity backend")
 	assert.Equal(t, types.HighImpact, fired["writer"].ExploitationImpact, "output reaches a critical-integrity datastore")
 	assert.Equal(t, types.Likely, fired["writer"].ExploitationLikelihood)
+}
+
+func TestImproperOutputHandlingCountsAGatewayOnlyWhenItRelaysToAConsumer(t *testing.T) {
+	app := agencyAsset("app", "web-service-rest", agencyLink("app>app-gateway", "app-gateway", false))
+	app.Integrity = types.Critical
+	model := boundaryModel(map[string]string{},
+		app,
+		withAttributes(agencyAsset("app-gateway", "ai-gateway", agencyLink("app-gateway>app-model", "app-model", false)), "ai-gateway"),
+		agencyAsset("app-model", "ai-llm-endpoint"),
+		agencyAsset("agent", "ai-agent-orchestrator", agencyLink("agent>guardrail", "guardrail", false)),
+		withAttributes(agencyAsset("guardrail", "ai-guardrails", agencyLink("guardrail>agent-model", "agent-model", false)), "ai-guardrails"),
+		agencyAsset("agent-model", "ai-llm-endpoint"),
+		withAttributes(agencyAsset("lone-gateway", "ai-gateway", agencyLink("lone-gateway>lone-model", "lone-model", false)), "ai-gateway"),
+		agencyAsset("lone-model", "ai-llm-endpoint"),
+	)
+
+	fired := firedOn(generateScriptRisks(t, aiImproperOutputHandling, model))
+
+	assert.ElementsMatch(t, []string{"app-model", "lone-model"}, keys(fired),
+		"app-model reaches an application through its gateway, which is the only path to that sink; "+
+			"lone-model's gateway has no modeled caller, so the model does not show where the output lands; "+
+			"agent-model reaches only an agent through its guardrail, and the agent carries the finding "+
+			"where the output lands")
+	assert.Equal(t, types.HighImpact, fired["app-model"].ExploitationImpact,
+		"the critical-integrity application behind the gateway sets the impact, as it would on a direct call")
 }
 
 // --- #5 Unsafe Natural-Language Data Gateway ---
@@ -121,3 +155,28 @@ func TestUnsafeNLDataGatewayIgnoresPipelinesAndVectorStores(t *testing.T) {
 	assert.ElementsMatch(t, []string{"tools"}, keys(firedOn(generateScriptRisks(t, aiUnsafeNLDataGateway, model))),
 		"training and ingest pipelines do not compose queries; the RAG pipeline only reaches a vector store")
 }
+
+func TestImproperOutputHandlingReadsTheApplicationBehindTwoRelays(t *testing.T) {
+	app := agencyAsset("app", "web-service-rest", agencyLink("app>guardrail", "guardrail", false))
+	app.Integrity = types.Critical
+	gateway := withAttributes(agencyAsset("gateway", "ai-gateway", agencyLink("gateway>model", "model", false)), "ai-gateway")
+	gateway.Integrity = types.MissionCritical
+	model := boundaryModel(map[string]string{},
+		app,
+		withAttributes(agencyAsset("guardrail", "ai-guardrails", agencyLink("guardrail>gateway", "gateway", false)), "ai-guardrails"),
+		gateway,
+		agencyAsset("model", "ai-llm-endpoint"),
+	)
+
+	fired := firedOn(generateScriptRisks(t, aiImproperOutputHandling, model))
+
+	require.Contains(t, fired, "model")
+	assert.Equal(t, types.HighImpact, fired["model"].ExploitationImpact,
+		"the critical-integrity application sets the impact through both relays")
+
+	app.Integrity = types.Operational
+	fired = firedOn(generateScriptRisks(t, aiImproperOutputHandling, model))
+	assert.Equal(t, types.LowImpact, fired["model"].ExploitationImpact,
+		"the gateway's own mission-critical rating is not counted")
+}
+

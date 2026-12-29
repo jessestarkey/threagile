@@ -52,15 +52,15 @@ risk_assessment: >
   internet-facing AI endpoint with no per-caller limits or spend alerting, or for one that supports
   availability-critical work. Otherwise, the finding is Medium.
 false_positives: >
-  This rule fires on an in-scope ai-llm-endpoint or ai-gateway that is internet-facing, or that has
-  an incoming link from an outside caller. An outside caller is an external entity, an
-  internet-facing or out-of-scope asset, or a frontend (a web application, reverse proxy, WAF, load
-  balancer, or client) in a different network boundary, and as in Threagile's own rules,
-  execution-environment boundaries are looked through to the enclosing network boundary. Thus, an
-  LLM endpoint reached only through internal services, such as an ai-gateway that relays outside
-  traffic, does not fire, since the gateway carries the finding. Dispose of a confirmed-compliant
-  asset through risk_tracking, logging it as mitigated once per-caller limits, budgets, input caps,
-  and spend alerting are confirmed.
+  This rule fires on an in-scope ai-llm-endpoint or ai-gateway that is internet-facing or on an
+  open path behind an edge component, or that has an incoming link from an outside caller. An
+  outside caller is an external entity, an internet-facing or out-of-scope asset, or a frontend (a
+  web application, reverse proxy, WAF, load balancer, or client) in a different network boundary,
+  and as in Threagile's own rules, execution-environment boundaries are looked through to the
+  enclosing network boundary. An asset whose every caller, apart from monitoring, is an in-scope
+  ai-gateway does not fire, since the gateway carries the finding. Dispose of a
+  confirmed-compliant asset through risk_tracking, logging it as mitigated once per-caller limits,
+  budgets, input caps, and spend alerting are confirmed.
 
 risk:
   id:
@@ -72,6 +72,7 @@ risk:
     do:
       - assign:
           - exposed: "receives_from_outside({tech_asset})"
+          - shielded: "reached_only_through_gateways({tech_asset})"
       - if:
           and:
             - false: "{tech_asset.out_of_scope}"
@@ -81,6 +82,7 @@ risk:
                   - true: "{.attributes.ai-llm-endpoint}"
                   - true: "{.attributes.ai-gateway}"
             - true: "{exposed}"
+            - false: "{shielded}"
           then:
             return: true
 
@@ -103,7 +105,9 @@ risk:
         - tech_asset
       do:
         - if:
-            true: "{tech_asset.internet}"
+            or:
+              - true: "{tech_asset.internet}"
+              - true: "{tech_asset.internet_reachable}"
             then:
               - return: true
         - assign:
@@ -118,6 +122,68 @@ risk:
                   true: "{outside}"
                   then:
                     - return: true
+        - return: false
+
+    # True when every caller is an in-scope AI gateway and the asset is not itself internet-facing.
+    # The gateway is where the limits are enforced, so it carries the finding for the chain. A
+    # monitoring caller reads metrics and sends no requests to limit, so it is not counted.
+    reached_only_through_gateways:
+      parameters:
+        - tech_asset
+      do:
+        - if:
+            true: "{tech_asset.internet}"
+            then:
+              - return: false
+        - assign:
+            - has_gateway: false
+        - loop:
+            in: "{$model.incoming_technical_communication_links_mapped_by_target_id.{tech_asset.id}}"
+            item: link
+            do:
+              - assign:
+                  - gateway: "is_in_scope_gateway({link.source_id})"
+                  - monitoring: "is_monitoring({link.source_id})"
+              - if:
+                  and:
+                    - false: "{gateway}"
+                    - false: "{monitoring}"
+                  then:
+                    - return: false
+              - if:
+                  true: "{gateway}"
+                  then:
+                    - assign:
+                        has_gateway: true
+        - return: "{has_gateway}"
+
+    is_monitoring:
+      parameters:
+        - asset_id
+      do:
+        - if:
+            any:
+              in: "{$model.technical_assets.{asset_id}.technologies}"
+              or:
+                - true: "{.attributes.monitoring}"
+                - true: "{.attributes.ai-observability-stack}"
+            then:
+              - return: true
+        - return: false
+
+    is_in_scope_gateway:
+      parameters:
+        - asset_id
+      do:
+        - if:
+            and:
+              - false: "{$model.technical_assets.{asset_id}.out_of_scope}"
+              - any:
+                  in: "{$model.technical_assets.{asset_id}.technologies}"
+                  or:
+                    - true: "{.attributes.ai-gateway}"
+            then:
+              - return: true
         - return: false
 
     # --- Exposure helpers (shared text; the DSL has no cross-file helpers) ---

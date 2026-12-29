@@ -110,5 +110,10 @@ func (r *MissingAuthenticationRule) createRisk(input *types.Model, technicalAsse
 		DataBreachTechnicalAssetIDs:     []string{technicalAsset.Id},
 	}
 	risk.SyntheticId = risk.CategoryId + "@" + incomingAccess.Id + "@" + input.TechnicalAssets[incomingAccess.SourceId].Id + "@" + technicalAsset.Id
+	// Several clients behind one forwarding asset share the forwarder's link, so the client's own
+	// link is added to keep each finding's id, which is its risk tracking key, apart.
+	if incomingAccessOrigin.Id != incomingAccess.Id {
+		risk.SyntheticId += "@" + incomingAccessOrigin.Id
+	}
 	return risk
 }

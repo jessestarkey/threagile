@@ -204,3 +204,20 @@ func TestAdversarialEvasionFiresOnModelServingOnly(t *testing.T) {
 
 	assert.ElementsMatch(t, []string{"classifier"}, keys(firedOn(generateScriptRisks(t, aiAdversarialEvasion, model))))
 }
+
+func TestUnboundedConsumptionLeavesAnEndpointBehindAGatewayToTheGateway(t *testing.T) {
+	gateway := withAttributes(agencyAsset("gateway", "ai-gateway", agencyLink("gateway>shielded", "shielded", false)), "ai-gateway")
+	gateway.Internet = true
+	shielded := agencyAsset("shielded", "ai-llm-endpoint")
+	shielded.InternetReachable = true
+	open := agencyAsset("open", "ai-llm-endpoint")
+	open.InternetReachable = true
+	metrics := withAttributes(agencyAsset("metrics", "monitoring", agencyLink("metrics>shielded", "shielded", false)), "monitoring")
+	model := boundaryModel(map[string]string{}, gateway, shielded, open, metrics)
+
+	fired := firedOn(generateScriptRisks(t, aiUnboundedConsumption, model))
+
+	assert.ElementsMatch(t, []string{"gateway", "open"}, keys(fired),
+		"the gateway carries the finding for the endpoint it fronts, while an endpoint on the open "+
+			"path with no gateway in front carries its own")
+}
