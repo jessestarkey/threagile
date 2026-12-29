@@ -104,7 +104,7 @@ func TestUnencryptedAssetRuleGenerateRisks(t *testing.T) {
 			dataIntegrity:       types.Critical,
 
 			riskCreated:    true,
-			expectedImpact: types.LowImpact,
+			expectedImpact: types.MediumImpact,
 		},
 		"encrypted not very sensitive": {
 			outOfScope:          false,

@@ -160,3 +160,9 @@ func TestCompare_AMissingRatingCastsWithoutError(t *testing.T) {
 	assert.NoError(t, err)
 	assert.True(t, IsLess(event.Property))
 }
+
+func TestCompare_AMissingSecondNumberOrdersAsZero(t *testing.T) {
+	event, err := Compare(SomeStringValue("confidential", nil), NilValue(), "confidentiality")
+	assert.NoError(t, err)
+	assert.True(t, IsGreater(event.Property))
+}
