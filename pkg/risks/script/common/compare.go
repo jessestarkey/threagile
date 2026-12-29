@@ -2,6 +2,8 @@ package common
 
 import (
 	"fmt"
+
+	"github.com/shopspring/decimal"
 	"github.com/threagile/threagile/pkg/risks/script/property"
 )
 
@@ -96,11 +98,8 @@ func compare(firstValue Value, secondValue Value) (*Event, error) {
 			return NewEventFrom(NewNotEqualProperty(second), first, second), nil
 
 		case *DecimalValue:
-			if second.DecimalValue().IsZero() {
-				return NewEventFrom(NewEqualProperty(second), first, second), nil
-			}
-
-			return NewEventFrom(NewNotEqualProperty(second), first, second), nil
+			// A zero value is not serialized, so a missing number orders as zero.
+			return compare(SomeDecimalValue(decimal.Zero, nil), second)
 
 		case *StringValue:
 			if len(second.StringValue()) == 0 {

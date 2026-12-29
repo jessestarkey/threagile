@@ -144,3 +144,19 @@ func TestCompare_TwoEmptyValuesAreEqual(t *testing.T) {
 	assert.NoError(t, err)
 	assert.False(t, IsSame(event.Property))
 }
+
+func TestCompare_AMissingNumberOrdersAsZero(t *testing.T) {
+	event, err := Compare(NilValue(), SomeDecimalValue(decimal.NewFromInt(50), nil), "")
+	assert.NoError(t, err)
+	assert.True(t, IsLess(event.Property))
+
+	event, err = Compare(NilValue(), SomeDecimalValue(decimal.Zero, nil), "")
+	assert.NoError(t, err)
+	assert.True(t, IsSame(event.Property))
+}
+
+func TestCompare_AMissingRatingCastsWithoutError(t *testing.T) {
+	event, err := Compare(NilValue(), SomeStringValue("confidential", nil), "confidentiality")
+	assert.NoError(t, err)
+	assert.True(t, IsLess(event.Property))
+}

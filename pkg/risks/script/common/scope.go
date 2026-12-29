@@ -98,7 +98,37 @@ func (what *Scope) Set(name string, value Value) {
 		what.Vars = make(map[string]Value)
 	}
 
-	what.Vars[name] = value
+	what.Vars[strings.ToLower(name)] = value
+}
+
+// Shadow records what each name is bound to and returns a function that restores it, so that an
+// iterator's item and index names do not outlive the iteration.
+func (what *Scope) Shadow(names ...string) func() {
+	type binding struct {
+		value Value
+		set   bool
+	}
+
+	saved := make(map[string]binding)
+	for _, name := range names {
+		if len(name) == 0 {
+			continue
+		}
+
+		key := strings.ToLower(name)
+		value, set := what.Vars[key]
+		saved[key] = binding{value: value, set: set}
+	}
+
+	return func() {
+		for key, previous := range saved {
+			if previous.set {
+				what.Vars[key] = previous.value
+			} else {
+				delete(what.Vars, key)
+			}
+		}
+	}
 }
 
 func (what *Scope) Get(name string) (Value, bool) {
@@ -229,7 +259,7 @@ func (what *Scope) get(path []string, item map[string]any, valuePath *Path) (Val
 		return nil, false
 	}
 
-	field, ok := item[strings.ToLower(path[0])]
+	field, ok := lookup(item, path[0])
 	if !ok {
 		return SomeValue(nil, NewEvent(NewValueProperty(nil), valuePath)), false
 	}
@@ -250,4 +280,25 @@ func (what *Scope) get(path []string, item map[string]any, valuePath *Path) (Val
 	}
 
 	return nil, false
+}
+
+// lookup finds a key as written, then ignoring case. A path usually arrives in lowercase, while a
+// model id may hold capitals, and the first match in sorted order keeps the result deterministic.
+func lookup(item map[string]any, key string) (any, bool) {
+	if field, ok := item[key]; ok {
+		return field, true
+	}
+
+	match, found := "", false
+	for candidate := range item {
+		if strings.EqualFold(candidate, key) && (!found || candidate < match) {
+			match, found = candidate, true
+		}
+	}
+
+	if !found {
+		return nil, false
+	}
+
+	return item[match], true
 }

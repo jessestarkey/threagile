@@ -52,6 +52,7 @@ func (r *MissingFileValidationRule) GenerateRisks(input *types.Model) ([]*types.
 		for _, format := range technicalAsset.DataFormatsAccepted {
 			if format == types.File {
 				risks = append(risks, r.createRisk(input, technicalAsset))
+				break
 			}
 		}
 	}

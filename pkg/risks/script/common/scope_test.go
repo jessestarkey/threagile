@@ -171,3 +171,41 @@ func TestScope_Defer(t *testing.T) {
 	assert.Len(t, scope.Deferred, 1)
 	assert.Same(t, stmt, scope.Deferred[0])
 }
+
+func TestScope_ReadsAVariableWhateverItsCase(t *testing.T) {
+	scope := &Scope{}
+	scope.Set("Flag", SomeBoolValue(true, nil))
+
+	val, ok := scope.Get("flag")
+	assert.True(t, ok)
+	assert.Equal(t, true, val.Value())
+}
+
+func TestScope_FindsAModelIdWithCapitals(t *testing.T) {
+	scope := &Scope{}
+	scope.Model = map[string]any{
+		"trust_boundaries": map[string]any{
+			"NS-Prod": map[string]any{"type": "network-policy-namespace-isolation"},
+		},
+	}
+
+	val, ok := scope.Get("$model.trust_boundaries.ns-prod.type")
+	assert.True(t, ok)
+	assert.Equal(t, "network-policy-namespace-isolation", val.Value())
+}
+
+func TestScope_ShadowRestoresTheEarlierBinding(t *testing.T) {
+	scope := &Scope{}
+	scope.Set("t", SomeStringValue("parameter", nil))
+
+	restore := scope.Shadow("t", "index", "")
+	scope.Set("t", SomeStringValue("element", nil))
+	scope.Set("index", SomeStringValue("0", nil))
+	restore()
+
+	val, ok := scope.Get("t")
+	assert.True(t, ok)
+	assert.Equal(t, "parameter", val.Value())
+	_, ok = scope.Get("index")
+	assert.False(t, ok)
+}

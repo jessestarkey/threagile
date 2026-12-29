@@ -76,6 +76,7 @@ func (what *LoopStatement) Run(scope *common.Scope) (string, error) {
 
 	oldIterator := scope.PopItem()
 	defer scope.SetItem(oldIterator)
+	defer scope.Shadow(what.item, what.index)()
 
 	value, errorEvalLiteral, evalError := what.in.EvalAny(scope)
 	if evalError != nil {

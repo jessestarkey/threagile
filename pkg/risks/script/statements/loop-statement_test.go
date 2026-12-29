@@ -180,3 +180,27 @@ func TestLoopStatement_RunWhenHasReturnedIsNoop(t *testing.T) {
 	_, ok := scope.Get("last")
 	assert.False(t, ok)
 }
+
+func TestLoopStatement_RestoresTheItemNameAfterTheLoop(t *testing.T) {
+	scope := new(common.Scope)
+	assert.NoError(t, scope.Init(nil, nil))
+	scope.Set("my_list", common.SomeValue([]any{"a", "b"}, nil))
+	scope.Set("elem", common.SomeStringValue("parameter", nil))
+
+	stmt := new(LoopStatement)
+	_, _, err := stmt.Parse(map[string]any{
+		"in":   "{my_list}",
+		"item": "elem",
+		"do": map[string]any{
+			"assign": map[string]any{"last": "{elem}"},
+		},
+	})
+	assert.NoError(t, err)
+	_, runErr := stmt.Run(scope)
+	assert.NoError(t, runErr)
+
+	val, _ := scope.Get("elem")
+	assert.Equal(t, "parameter", val.PlainValue())
+	last, _ := scope.Get("last")
+	assert.Equal(t, "b", last.PlainValue())
+}

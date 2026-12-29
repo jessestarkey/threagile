@@ -42,7 +42,8 @@ var (
 type castFunc func(value Value) (Value, error)
 
 func CastValue(value Value, castType string) (Value, error) {
-	if value == nil {
+	// The lowest rating is the zero value, which is not serialized, so a missing rating stays nil.
+	if value == nil || value.Value() == nil {
 		return NilValue(), nil
 	}
 

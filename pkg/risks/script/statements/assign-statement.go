@@ -2,21 +2,27 @@ package statements
 
 import (
 	"fmt"
+	"maps"
+	"slices"
+
 	"github.com/threagile/threagile/pkg/risks/script/common"
 	"github.com/threagile/threagile/pkg/risks/script/expressions"
 )
 
 type AssignStatement struct {
 	literal string
-	items   map[string]common.Expression
+	items   []assignment
+}
+
+// A list of assignments runs in the order written, so that one may read another.
+type assignment struct {
+	name       string
+	expression common.Expression
 }
 
 func (what *AssignStatement) Parse(script any) (common.Statement, any, error) {
-	what.literal = common.ToLiteral(script)
-
-	if what.items == nil {
-		what.items = make(map[string]common.Expression)
-	}
+	literal := common.ToLiteral(script)
+	defer func() { what.literal = literal }()
 
 	switch castScript := script.(type) {
 	case map[string]any:
@@ -38,13 +44,15 @@ func (what *AssignStatement) Parse(script any) (common.Statement, any, error) {
 }
 
 func (what *AssignStatement) parse(script map[string]any) (common.Statement, any, error) {
-	for key, value := range script {
+	// A YAML map has no order to keep, so its keys run sorted.
+	for _, key := range slices.Sorted(maps.Keys(script)) {
+		value := script[key]
 		expression, errorScript, parseError := new(expressions.ExpressionList).ParseAny(value)
 		if parseError != nil {
 			return nil, errorScript, fmt.Errorf("failed to parse %q of assign-statement: %w", key, parseError)
 		}
 
-		what.items[key] = expression
+		what.items = append(what.items, assignment{name: key, expression: expression})
 	}
 
 	return what, nil, nil
@@ -55,13 +63,13 @@ func (what *AssignStatement) Run(scope *common.Scope) (string, error) {
 		return "", nil
 	}
 
-	for name, item := range what.items {
-		value, errorLiteral, evalError := item.EvalAny(scope)
+	for _, item := range what.items {
+		value, errorLiteral, evalError := item.expression.EvalAny(scope)
 		if evalError != nil {
-			return errorLiteral, fmt.Errorf("failed to eval %q of assign-statement: %w", name, evalError)
+			return errorLiteral, fmt.Errorf("failed to eval %q of assign-statement: %w", item.name, evalError)
 		}
 
-		scope.Set(name, value)
+		scope.Set(item.name, value)
 	}
 
 	return "", nil

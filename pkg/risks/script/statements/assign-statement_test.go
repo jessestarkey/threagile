@@ -69,3 +69,23 @@ func TestAssignStatement_RunWhenHasReturnedIsNoop(t *testing.T) {
 	_, ok := scope.Get("x")
 	assert.False(t, ok)
 }
+
+func TestAssignStatement_RunsAListInTheOrderWritten(t *testing.T) {
+	for range 25 {
+		stmt := new(AssignStatement)
+		_, _, err := stmt.Parse([]any{
+			map[string]any{"x": "hello"},
+			map[string]any{"y": "{x}"},
+		})
+		assert.NoError(t, err)
+
+		scope := new(common.Scope)
+		assert.NoError(t, scope.Init(nil, nil))
+		_, runErr := stmt.Run(scope)
+		assert.NoError(t, runErr)
+
+		val, ok := scope.Get("y")
+		assert.True(t, ok)
+		assert.Equal(t, "hello", val.PlainValue())
+	}
+}
