@@ -193,3 +193,19 @@ func TestAnyExpression_EvalBool_MapWithIndex(t *testing.T) {
 	assert.NoError(t, err)
 	assert.True(t, result.BoolValue(), "any over map with match should return true")
 }
+
+func TestAllExpression_EvalBool_AnAbsentListIsVacuouslyTrue(t *testing.T) {
+	scope := new(common.Scope)
+	_ = scope.Init(nil, nil)
+
+	expr := new(AllExpression)
+	_, _, parseErr := expr.ParseBool(map[string]any{
+		"in":   "{$model.missing}",
+		"true": "{.}",
+	})
+	assert.NoError(t, parseErr)
+
+	result, _, err := expr.EvalBool(scope)
+	assert.NoError(t, err)
+	assert.True(t, result.BoolValue())
+}

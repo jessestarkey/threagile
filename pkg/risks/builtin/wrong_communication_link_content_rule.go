@@ -1,6 +1,8 @@
 package builtin
 
 import (
+	"strings"
+
 	"github.com/threagile/threagile/pkg/types"
 )
 
@@ -40,35 +42,40 @@ func (r *WrongCommunicationLinkContentRule) GenerateRisks(input *types.Model) ([
 	risks := make([]*types.Risk, 0)
 	for _, techAsset := range input.TechnicalAssets {
 		for _, commLink := range techAsset.CommunicationLinks {
+			// One finding per link, with every reason, so that its id stays unique.
+			reasons := make([]string, 0)
 			// check readonly consistency
 			if commLink.Readonly {
 				if len(commLink.DataAssetsReceived) == 0 && len(commLink.DataAssetsSent) > 0 {
-					risks = append(risks, r.createRisk(techAsset, commLink,
-						"(data assets sent/received not matching the communication link's readonly flag)"))
+					reasons = append(reasons,
+						"(data assets sent/received not matching the communication link's readonly flag)")
 				}
 			} else {
 				if len(commLink.DataAssetsSent) == 0 && len(commLink.DataAssetsReceived) > 0 {
-					risks = append(risks, r.createRisk(techAsset, commLink,
-						"(data assets sent/received not matching the communication link's readonly flag)"))
+					reasons = append(reasons,
+						"(data assets sent/received not matching the communication link's readonly flag)")
 				}
 			}
 			// check for protocol inconsistencies
 			targetAsset := input.TechnicalAssets[commLink.TargetId]
 			if commLink.Protocol == types.InterProcessCommunication && targetAsset.Type != types.Process {
-				risks = append(risks, r.createRisk(techAsset, commLink,
-					"(protocol type \""+types.InterProcessCommunication.String()+"\" does not match target technology type \""+targetAsset.Technologies.String()+"\": expected \""+types.Process.String()+"\")"))
+				reasons = append(reasons,
+					"(protocol type \""+types.InterProcessCommunication.String()+"\" does not match target technology type \""+targetAsset.Technologies.String()+"\": expected \""+types.Process.String()+"\")")
 			}
 			if commLink.Protocol == types.InProcessLibraryCall && !targetAsset.Technologies.GetAttribute(types.Library) {
-				risks = append(risks, r.createRisk(techAsset, commLink,
-					"(protocol type \""+types.InProcessLibraryCall.String()+"\" does not match target technology type \""+targetAsset.Technologies.String()+"\": expected \""+types.Library+"\")"))
+				reasons = append(reasons,
+					"(protocol type \""+types.InProcessLibraryCall.String()+"\" does not match target technology type \""+targetAsset.Technologies.String()+"\": expected \""+types.Library+"\")")
 			}
 			if commLink.Protocol == types.LocalFileAccess && !targetAsset.Technologies.GetAttribute(types.LocalFileSystem) {
-				risks = append(risks, r.createRisk(techAsset, commLink,
-					"(protocol type \""+types.LocalFileAccess.String()+"\" does not match target technology type \""+targetAsset.Technologies.String()+"\": expected \""+types.LocalFileSystem+"\")"))
+				reasons = append(reasons,
+					"(protocol type \""+types.LocalFileAccess.String()+"\" does not match target technology type \""+targetAsset.Technologies.String()+"\": expected \""+types.LocalFileSystem+"\")")
 			}
 			if commLink.Protocol == types.ContainerSpawning && targetAsset.Machine != types.Container {
-				risks = append(risks, r.createRisk(techAsset, commLink,
-					"(protocol type \""+types.ContainerSpawning.String()+"\" does not match target machine type \""+targetAsset.Machine.String()+"\": expected \""+types.Container.String()+"\")"))
+				reasons = append(reasons,
+					"(protocol type \""+types.ContainerSpawning.String()+"\" does not match target machine type \""+targetAsset.Machine.String()+"\": expected \""+types.Container.String()+"\")")
+			}
+			if len(reasons) > 0 {
+				risks = append(risks, r.createRisk(techAsset, commLink, strings.Join(reasons, " and ")))
 			}
 		}
 	}

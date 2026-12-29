@@ -92,6 +92,7 @@ func (what *AllExpression) ParseAny(script any) (common.Expression, any, error) 
 func (what *AllExpression) EvalBool(scope *common.Scope) (*common.BoolValue, string, error) {
 	oldItem := scope.PopItem()
 	defer scope.SetItem(oldItem)
+	defer scope.Shadow(what.item, what.index)()
 
 	inValue, errorEvalLiteral, evalError := what.in.EvalAny(scope)
 	if evalError != nil {
@@ -104,6 +105,7 @@ func (what *AllExpression) EvalBool(scope *common.Scope) (*common.BoolValue, str
 func (what *AllExpression) evalBool(scope *common.Scope, inValue common.Value) (*common.BoolValue, string, error) {
 	oldItem := scope.PopItem()
 	defer scope.SetItem(oldItem)
+	defer scope.Shadow(what.item, what.index)()
 
 	switch castValue := inValue.Value().(type) {
 	case []any:
@@ -201,7 +203,8 @@ func (what *AllExpression) evalBool(scope *common.Scope, inValue common.Value) (
 		return what.evalBool(scope, common.SomeValue(castValue.Value(), inValue.Event()))
 
 	case nil:
-		return common.SomeBoolValue(false, nil), "", nil
+		// An empty list is not serialized, and every element of an empty list satisfies the test.
+		return common.SomeBoolValue(true, nil), "", nil
 
 	default:
 		return common.EmptyBoolValue(), what.Literal(), fmt.Errorf("failed to eval all-expression: expected iterable type, got %T", inValue)

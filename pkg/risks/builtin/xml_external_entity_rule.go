@@ -55,6 +55,7 @@ func (r *XmlExternalEntityRule) GenerateRisks(input *types.Model) ([]*types.Risk
 		for _, format := range technicalAsset.DataFormatsAccepted {
 			if format == types.XML {
 				risks = append(risks, r.createRisk(input, technicalAsset))
+				break
 			}
 		}
 	}

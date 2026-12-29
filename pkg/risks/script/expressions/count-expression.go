@@ -81,6 +81,7 @@ func (what *CountExpression) ParseAny(script any) (common.Expression, any, error
 func (what *CountExpression) EvalDecimal(scope *common.Scope) (*common.DecimalValue, string, error) {
 	oldItem := scope.PopItem()
 	defer scope.SetItem(oldItem)
+	defer scope.Shadow(what.item, what.index)()
 
 	inValue, errorEvalLiteral, evalError := what.in.EvalAny(scope)
 	if evalError != nil {

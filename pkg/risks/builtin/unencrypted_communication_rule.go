@@ -68,7 +68,8 @@ func (r *UnencryptedCommunicationRule) GenerateRisks(input *types.Model) ([]*typ
 			}
 
 			transferringAuthData := dataFlow.Authentication != types.NoneAuthentication
-			dataAssetIds := append(dataFlow.DataAssetsSent, dataFlow.DataAssetsReceived...)
+			// A copy, since sorting an append into the link's own slice would reorder the model.
+			dataAssetIds := slices.Concat(dataFlow.DataAssetsSent, dataFlow.DataAssetsReceived)
 			slices.Sort(dataAssetIds) // ensure deterministic order
 			for _, sentDataAsset := range dataAssetIds {
 				dataAsset := input.DataAssets[sentDataAsset]
@@ -105,14 +106,20 @@ func (r *UnencryptedCommunicationRule) createRisk(input *types.Model, technicalA
 			"rated " + types.StrictlyConfidential.String() + " or integrity is rated " + types.MissionCritical.String() + ")"
 	}
 	// Impact: as in createRisk, the higher of the link data's confidentiality and integrity.
-	likelihood := computeLikelihood(types.PossibleLikelihood, technicalAsset, stepIf(isAcrossTrustBoundaryNetworkOnly(input, dataFlow), 1))
+	// The finding belongs to the in-scope end of the link, so an out-of-scope source hands it to
+	// the target. The id keeps the source, since the link is what the finding is about.
+	relevant := technicalAsset
+	if technicalAsset.OutOfScope {
+		relevant = target
+	}
+	likelihood := computeLikelihood(types.PossibleLikelihood, relevant, stepIf(isAcrossTrustBoundaryNetworkOnly(input, dataFlow), 1))
 	risk := &types.Risk{
 		CategoryId:                      r.Category().ID,
 		Severity:                        types.CalculateSeverity(likelihood, impact),
 		ExploitationLikelihood:          likelihood,
 		ExploitationImpact:              impact,
 		Title:                           title,
-		MostRelevantTechnicalAssetId:    technicalAsset.Id,
+		MostRelevantTechnicalAssetId:    relevant.Id,
 		MostRelevantCommunicationLinkId: dataFlow.Id,
 		DataBreachProbability:           types.Possible,
 		DataBreachTechnicalAssetIDs:     []string{target.Id},

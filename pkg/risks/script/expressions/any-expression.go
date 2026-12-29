@@ -93,6 +93,7 @@ func (what *AnyExpression) ParseAny(script any) (common.Expression, any, error) 
 func (what *AnyExpression) EvalBool(scope *common.Scope) (*common.BoolValue, string, error) {
 	oldItem := scope.PopItem()
 	defer scope.SetItem(oldItem)
+	defer scope.Shadow(what.item, what.index)()
 
 	inValue, errorEvalLiteral, evalError := what.in.EvalAny(scope)
 	if evalError != nil {

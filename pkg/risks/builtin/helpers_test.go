@@ -34,73 +34,59 @@ func Test_IsAcrossTrustBoundaryNetworkOnly_NoSourceIdReturnFalse(t *testing.T) {
 	assert.False(t, result)
 }
 
-func Test_IsAcrossTrustBoundaryNetworkOnly_SourceIdIsNotNetworkBoundaryReturnFalse(t *testing.T) {
-	cl := &types.CommunicationLink{
-		SourceId: "source",
-		TargetId: "target",
+// nestedModel puts the source in an execution environment nested in sourceNetwork and the target
+// directly in targetNetwork.
+func nestedModel(sourceNetwork string, targetNetwork string) *types.Model {
+	environment := &types.TrustBoundary{Id: "environment", Type: types.ExecutionEnvironment}
+	boundaries := map[string]*types.TrustBoundary{
+		"environment": environment,
+		sourceNetwork: {Id: sourceNetwork, Type: types.NetworkCloudProvider, TrustBoundariesNested: []string{"environment"}},
 	}
-	parsedModel := &types.Model{
-		TrustBoundaries: map[string]*types.TrustBoundary{
-			"trust-boundary": {
-				Id:                    "trust-boundary",
-				TrustBoundariesNested: []string{"trust-boundary-2"},
-			},
-		},
+	if _, ok := boundaries[targetNetwork]; !ok {
+		boundaries[targetNetwork] = &types.TrustBoundary{Id: targetNetwork, Type: types.NetworkCloudProvider}
+	}
+	return &types.Model{
+		TrustBoundaries: boundaries,
 		DirectContainingTrustBoundaryMappedByTechnicalAssetId: map[string]*types.TrustBoundary{
-			"source": {
-				Id:   "trust-boundary",
-				Type: types.ExecutionEnvironment,
-			},
-			"target": {
-				Id:   "trust-boundary-2",
-				Type: types.ExecutionEnvironment,
-			},
+			"source": environment,
+			"target": boundaries[targetNetwork],
 		},
 	}
-
-	result := isAcrossTrustBoundaryNetworkOnly(parsedModel, cl)
-
-	assert.False(t, result)
 }
 
-func Test_IsAcrossTrustBoundaryNetworkOnly_NoTargetIdReturnFalse(t *testing.T) {
-	cl := &types.CommunicationLink{
-		SourceId: "source",
-		TargetId: "target",
-	}
-	parsedModel := &types.Model{
-		DirectContainingTrustBoundaryMappedByTechnicalAssetId: map[string]*types.TrustBoundary{
-			"source": {
-				Id: "trust-boundary",
-			},
-		},
-	}
+func Test_IsAcrossTrustBoundaryNetworkOnly_LooksThroughAnExecutionEnvironment(t *testing.T) {
+	cl := &types.CommunicationLink{SourceId: "source", TargetId: "target"}
 
-	result := isAcrossTrustBoundaryNetworkOnly(parsedModel, cl)
-
-	assert.False(t, result)
+	assert.False(t, isAcrossTrustBoundaryNetworkOnly(nestedModel("network", "network"), cl),
+		"an execution environment inside the target's network is the same zone")
+	assert.True(t, isAcrossTrustBoundaryNetworkOnly(nestedModel("network", "other-network"), cl),
+		"an execution environment inside another network is another zone")
 }
 
-func Test_IsAcrossTrustBoundaryNetworkOnly_TargetIdIsNotNetworkBoundaryReturnFalse(t *testing.T) {
-	cl := &types.CommunicationLink{
-		SourceId: "source",
-		TargetId: "target",
+func Test_IsAcrossTrustBoundaryNetworkOnly_AnAssetOutsideEveryBoundaryCrossesOne(t *testing.T) {
+	network := &types.TrustBoundary{Id: "trust-boundary", Type: types.NetworkCloudProvider}
+	outsideCaller := &types.Model{
+		DirectContainingTrustBoundaryMappedByTechnicalAssetId: map[string]*types.TrustBoundary{"target": network},
 	}
+	outsideTarget := &types.Model{
+		DirectContainingTrustBoundaryMappedByTechnicalAssetId: map[string]*types.TrustBoundary{"source": network},
+	}
+	cl := &types.CommunicationLink{SourceId: "source", TargetId: "target"}
+
+	assert.True(t, isAcrossTrustBoundaryNetworkOnly(outsideCaller, cl))
+	assert.True(t, isAcrossTrustBoundaryNetworkOnly(outsideTarget, cl))
+}
+
+func Test_IsAcrossTrustBoundaryNetworkOnly_AnExecutionEnvironmentAloneIsNoNetworkZone(t *testing.T) {
+	cl := &types.CommunicationLink{SourceId: "source", TargetId: "target"}
 	parsedModel := &types.Model{
 		DirectContainingTrustBoundaryMappedByTechnicalAssetId: map[string]*types.TrustBoundary{
-			"source": {
-				Id: "trust-boundary",
-			},
-			"target": {
-				Id:   "trust-boundary",
-				Type: types.ExecutionEnvironment,
-			},
+			"source": {Id: "environment", Type: types.ExecutionEnvironment},
+			"target": {Id: "other-environment", Type: types.ExecutionEnvironment},
 		},
 	}
 
-	result := isAcrossTrustBoundaryNetworkOnly(parsedModel, cl)
-
-	assert.False(t, result)
+	assert.False(t, isAcrossTrustBoundaryNetworkOnly(parsedModel, cl))
 }
 
 func Test_IsAcrossTrustBoundaryNetworkOnly_Compare(t *testing.T) {

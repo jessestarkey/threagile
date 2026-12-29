@@ -6,39 +6,24 @@ import (
 	"github.com/threagile/threagile/pkg/types"
 )
 
+// isAcrossTrustBoundaryNetworkOnly is true when the two ends of the link sit in different network
+// zones. An asset in no network trust boundary is in the zone outside all of them, so a caller
+// drawn outside every boundary crosses one when it calls an asset inside.
 func isAcrossTrustBoundaryNetworkOnly(parsedModel *types.Model, communicationLink *types.CommunicationLink) bool {
-
-	isAcrossNetworkTrustBoundary := func(
-		trustBoundaryOfSourceAsset *types.TrustBoundary, trustBoundaryOfTargetAsset *types.TrustBoundary) bool {
-		return trustBoundaryOfSourceAsset.Id != trustBoundaryOfTargetAsset.Id && trustBoundaryOfTargetAsset.Type.IsNetworkBoundary()
-	}
-
-	trustBoundaryOfSourceAsset, trustBoundaryOfSourceAssetOk :=
-		parsedModel.DirectContainingTrustBoundaryMappedByTechnicalAssetId[communicationLink.SourceId]
-	if !isNetworkOnly(parsedModel, trustBoundaryOfSourceAssetOk, trustBoundaryOfSourceAsset) {
-		return false
-	}
-
-	trustBoundaryOfTargetAsset, trustBoundaryOfTargetAssetOk :=
-		parsedModel.DirectContainingTrustBoundaryMappedByTechnicalAssetId[communicationLink.TargetId]
-	if !isNetworkOnly(parsedModel, trustBoundaryOfTargetAssetOk, trustBoundaryOfTargetAsset) {
-		return false
-	}
-
-	return isAcrossNetworkTrustBoundary(trustBoundaryOfSourceAsset, trustBoundaryOfTargetAsset)
+	return networkZone(parsedModel, communicationLink.SourceId) != networkZone(parsedModel, communicationLink.TargetId)
 }
 
-func isNetworkOnly(parsedModel *types.Model, trustBoundaryOk bool, trustBoundary *types.TrustBoundary) bool {
-	if !trustBoundaryOk {
-		return false
-	}
-	if !trustBoundary.Type.IsNetworkBoundary() { // find and use the parent boundary then
-		parentTrustBoundary := parsedModel.FindParentTrustBoundary(trustBoundary)
-		if parentTrustBoundary != nil {
-			return false
+// networkZone is the id of the nearest network trust boundary around the asset, looking through
+// execution environments, or empty when there is none.
+func networkZone(parsedModel *types.Model, technicalAssetId string) string {
+	trustBoundary := parsedModel.DirectContainingTrustBoundaryMappedByTechnicalAssetId[technicalAssetId]
+	for depth := 0; trustBoundary != nil && depth < 16; depth++ {
+		if trustBoundary.Type.IsNetworkBoundary() {
+			return trustBoundary.Id
 		}
+		trustBoundary = parsedModel.FindParentTrustBoundary(trustBoundary)
 	}
-	return true
+	return ""
 }
 
 func contains(as []string, b string) bool {
