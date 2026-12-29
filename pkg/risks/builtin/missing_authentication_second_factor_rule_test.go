@@ -715,3 +715,40 @@ func TestMissingAuthenticationSecondFactorRuleCallersCallerProcessConfidentialDa
 	assert.Len(t, risks, 1)
 	assert.Equal(t, "<b>Missing Two-Factor Authentication</b> covering communication link <b>Access confidential data with client certificate from load balancer</b> from <b>Browser</b> forwarded via <b>Load Balancer</b> to <b>Test Technical Asset</b>", risks[0].Title)
 }
+
+func TestMissingAuthenticationSecondFactorRuleGivesEachClientBehindAForwarderItsOwnId(t *testing.T) {
+	rule := NewMissingAuthenticationSecondFactorRule(NewMissingAuthenticationRule())
+	client := func(id string) *types.TechnicalAsset {
+		return &types.TechnicalAsset{Id: id, Title: id, UsedAsClientByHuman: true}
+	}
+
+	risks, err := rule.GenerateRisks(&types.Model{
+		TechnicalAssets: map[string]*types.TechnicalAsset{
+			"app": {Id: "app", Title: "Application", MultiTenant: true},
+			"elb": {
+				Id:    "elb",
+				Title: "Load Balancer",
+				Technologies: types.TechnologyList{
+					{Name: "load-balancer", Attributes: map[string]bool{types.IsTrafficForwarding: true}},
+				},
+			},
+			"browser":  client("browser"),
+			"terminal": client("terminal"),
+		},
+		IncomingTechnicalCommunicationLinksMappedByTargetId: map[string][]*types.CommunicationLink{
+			"app": {{Id: "elb>app", SourceId: "elb", TargetId: "app"}},
+			"elb": {
+				{Id: "browser>elb", SourceId: "browser", TargetId: "elb", DataAssetsSent: []string{"da1"}},
+				{Id: "terminal>elb", SourceId: "terminal", TargetId: "elb", DataAssetsSent: []string{"da1"}},
+			},
+		},
+		DataAssets: map[string]*types.DataAsset{
+			"da1": {Id: "da1", Title: "Test Data Asset", Integrity: types.Critical},
+		},
+	})
+
+	assert.Nil(t, err)
+	assert.Len(t, risks, 2)
+	assert.NotEqual(t, risks[0].SyntheticId, risks[1].SyntheticId,
+		"the id is the risk tracking key, so two clients behind one forwarder must not share it")
+}

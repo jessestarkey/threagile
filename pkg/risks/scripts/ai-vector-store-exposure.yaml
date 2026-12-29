@@ -49,12 +49,11 @@ risk_assessment: >
   holds embeddings of confidential-or-higher data. Otherwise, the finding is Medium.
 false_positives: >
   This rule fires on an in-scope ai-vector-store asset that meets any of three conditions: (1) it
-  has no encryption at rest (encryption: none), (2) it is multi_tenant, or (3) it stores or
-  processes a data asset rated confidential or higher. Thus, an encrypted, single-tenant store of
-  lower-sensitivity data does not fire. Dispose of a confirmed-compliant asset through
-  risk_tracking, logging it as mitigated once encryption, per-tenant partitioning, and per-query
-  authorization are confirmed.
-
+  has no encryption at rest (encryption: none), (2) it is multi_tenant, or (3) its own
+  confidentiality rating is confidential or higher, or it stores or processes a data asset rated
+  so. Thus, an encrypted, single-tenant store of lower-sensitivity data does not fire. Dispose of
+  a confirmed-compliant asset through risk_tracking, logging it as mitigated once encryption,
+  per-tenant partitioning, and per-query authorization are confirmed.
 risk:
   id:
     parameter: tech_asset

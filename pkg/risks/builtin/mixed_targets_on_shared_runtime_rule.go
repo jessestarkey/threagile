@@ -56,9 +56,10 @@ func (r *MixedTargetsOnSharedRuntimeRule) GenerateRisks(input *types.Model) ([]*
 		currentTrustBoundaryId := ""
 		hasFrontend, hasBackend := false, false
 		riskAdded := false
-		for _, technicalAssetId := range sharedRuntime.TechnicalAssetsRunning {
+		// An asset in no boundary differs from one in a boundary, wherever it sits in the list.
+		for position, technicalAssetId := range sharedRuntime.TechnicalAssetsRunning {
 			technicalAsset := input.TechnicalAssets[technicalAssetId]
-			if len(currentTrustBoundaryId) > 0 && currentTrustBoundaryId != input.GetTechnicalAssetTrustBoundaryId(technicalAsset) {
+			if position > 0 && currentTrustBoundaryId != input.GetTechnicalAssetTrustBoundaryId(technicalAsset) {
 				risks = append(risks, r.createRisk(input, sharedRuntime))
 				riskAdded = true
 				break

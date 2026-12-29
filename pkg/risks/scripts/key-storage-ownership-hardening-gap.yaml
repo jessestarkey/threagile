@@ -3,11 +3,11 @@ title: Key Storage and Ownership Hardening Gap
 function: architecture
 stride: information-disclosure
 finding_class: control-not-evidenced
-cwe: 320
+cwe: 922
 description: >
-  This secrets or key management asset holds consequential key material that is either (1) generated
-  only in software, rather than in a hardware-backed root of trust, or (2) encrypted under a
-  platform-managed key when policy requires a customer-managed one.
+  This secrets or key management asset holds consequential key material, whose protection depends
+  on (1) generation in a hardware-backed root of trust rather than only in software, and (2)
+  encryption under a customer-managed key where policy requires one.
 impact: >
   If this risk remains unmitigated, a compromised host that generated a software-only key yields the
   key material directly, with no hardware boundary to cross.

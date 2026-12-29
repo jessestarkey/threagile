@@ -289,9 +289,6 @@ func TestMissingCloudHardeningRuleGenerateRisksSharedRuntimeWithoutCloudHardenin
 			expectedTitleSuffix:   " (OCP)",
 			expectedMessageSuffix: ": <u>Vendor Best Practices for Oracle Cloud Platform</u>",
 		},
-		"unspecific-cloud": {
-			cloud: "unspecific-cloud",
-		},
 	}
 
 	for name, testCase := range testCases {
@@ -355,9 +352,6 @@ func TestMissingCloudHardeningRuleGenerateRisksSharedRuntimeWithoutCloudHardenin
 			cloud:                 "ocp",
 			expectedTitleSuffix:   " (OCP)",
 			expectedMessageSuffix: ": <u>Vendor Best Practices for Oracle Cloud Platform</u>",
-		},
-		"unspecific-cloud": {
-			cloud: "unspecific-cloud",
 		},
 	}
 
@@ -423,9 +417,6 @@ func TestMissingCloudHardeningRuleGenerateRisksSharedRuntimeWithoutCloudHardenin
 			cloud:                 "ocp",
 			expectedTitleSuffix:   " (OCP)",
 			expectedMessageSuffix: ": <u>Vendor Best Practices for Oracle Cloud Platform</u>",
-		},
-		"unspecific-cloud": {
-			cloud: "unspecific-cloud",
 		},
 	}
 
@@ -699,4 +690,39 @@ func TestMissingCloudHardeningRuleGenerateRisksSpecificTagsCloudHardeningRiskCre
 	assert.Len(t, risks, 1)
 	assert.Equal(t, types.LowImpact, risks[0].ExploitationImpact)
 	assert.Equal(t, "<b>Missing Cloud Hardening (AWS)</b> risk at <b>Test Trust Boundary</b>: <u>CIS Benchmark for AWS</u>", risks[0].Title)
+}
+
+func TestMissingCloudHardeningRuleCountsAnUntaggedSharedRuntimeOnlyInACloudBoundary(t *testing.T) {
+	model := func(boundaryType types.TrustBoundaryType, outOfScope bool) *types.Model {
+		boundary := &types.TrustBoundary{Id: "tb1", Title: "Boundary", Type: boundaryType, TechnicalAssetsInside: []string{"ta1"}}
+		return &types.Model{
+			TechnicalAssets: map[string]*types.TechnicalAsset{
+				"ta1": {Id: "ta1", Title: "Workload", OutOfScope: outOfScope},
+			},
+			TrustBoundaries: map[string]*types.TrustBoundary{"tb1": boundary},
+			SharedRuntimes: map[string]*types.SharedRuntime{
+				"sr1": {Id: "sr1", Title: "Runtime", TechnicalAssetsRunning: []string{"ta1"}},
+			},
+		}
+	}
+	ids := func(risks []*types.Risk) []string {
+		found := make([]string, 0, len(risks))
+		for _, risk := range risks {
+			found = append(found, risk.SyntheticId)
+		}
+		return found
+	}
+	rule := NewMissingCloudHardeningRule()
+
+	onPrem, err := rule.GenerateRisks(model(types.NetworkOnPrem, false))
+	assert.Nil(t, err)
+	assert.Empty(t, onPrem, "a runtime with no cloud tag and no asset in a cloud boundary is not a cloud component")
+
+	cloud, err := rule.GenerateRisks(model(types.NetworkCloudProvider, false))
+	assert.Nil(t, err)
+	assert.ElementsMatch(t, []string{"missing-cloud-hardening@sr1", "missing-cloud-hardening@tb1"}, ids(cloud))
+
+	inherited, err := rule.GenerateRisks(model(types.NetworkCloudProvider, true))
+	assert.Nil(t, err)
+	assert.Empty(t, inherited, "a boundary and a runtime that hold only out-of-scope assets are someone else's to harden")
 }

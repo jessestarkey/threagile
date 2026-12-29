@@ -67,8 +67,10 @@ func isSameExecutionEnvironment(parsedModel *types.Model, ta *types.TechnicalAss
 	if trustBoundaryOfMyAssetOk != trustBoundaryOfOtherAssetOk {
 		return false
 	}
+	// Two assets in no boundary share a network segment at most, since the model shows no
+	// execution environment for either.
 	if !trustBoundaryOfMyAssetOk {
-		return true
+		return false
 	}
 	if trustBoundaryOfMyAsset.Type == types.ExecutionEnvironment && trustBoundaryOfOtherAsset.Type == types.ExecutionEnvironment {
 		return trustBoundaryOfMyAsset.Id == trustBoundaryOfOtherAsset.Id

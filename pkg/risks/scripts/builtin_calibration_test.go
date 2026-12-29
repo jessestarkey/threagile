@@ -54,15 +54,11 @@ var builtinCalibratedOnProfileT = map[string]calibratedRating{
 	"xml-external-entity":                    {types.PossibleLikelihood, types.HighImpact},
 }
 
-// Ratings the kitchen sink's own shape explains:
-//   - it models no trust boundaries, so every asset shares one execution environment and the
-//     isolation rules take their one-level same-execution-environment step;
-//   - it models no DevOps links, so unchecked-deployment has no deployment target to rate
-//     (rank 0, one level below its Low baseline, clamped).
+// A rating the kitchen sink's own shape explains: it models no DevOps links, so
+// unchecked-deployment has no deployment target to rate (rank 0, one level below its Low
+// baseline, clamped).
 var builtinBranchOnKitchenSink = map[string]calibratedRating{
-	"unchecked-deployment":                {types.Likely, types.LowImpact},
-	"missing-identity-provider-isolation": {types.Likely, types.HighImpact},
-	"missing-vault-isolation":             {types.Likely, types.HighImpact},
+	"unchecked-deployment": {types.Likely, types.LowImpact},
 }
 
 func builtinProfileTModel(t *testing.T) *types.Model {

@@ -279,3 +279,32 @@ func TestMixedTargetsOnSharedRuntimeRuleGenerateRisksMixedTrustBoundaryRiskCreat
 		})
 	}
 }
+
+func TestMixedTargetsOnSharedRuntimeRuleIgnoresTheOrderOfTheRuntimesAssets(t *testing.T) {
+	rule := NewMixedTargetsOnSharedRuntimeRule()
+	model := func(running ...string) *types.Model {
+		return &types.Model{
+			TechnicalAssets: map[string]*types.TechnicalAsset{
+				"unbounded": {Id: "unbounded", Title: "Asset In No Boundary"},
+				"bounded":   {Id: "bounded", Title: "Asset In A Boundary"},
+			},
+			TrustBoundaries: map[string]*types.TrustBoundary{
+				"tb1": {Id: "tb1", Title: "Boundary", TechnicalAssetsInside: []string{"bounded"}},
+			},
+			DirectContainingTrustBoundaryMappedByTechnicalAssetId: map[string]*types.TrustBoundary{
+				"bounded": {Id: "tb1", Title: "Boundary", TechnicalAssetsInside: []string{"bounded"}},
+			},
+			SharedRuntimes: map[string]*types.SharedRuntime{
+				"sr1": {Id: "sr1", Title: "Runtime", TechnicalAssetsRunning: running},
+			},
+		}
+	}
+
+	first, err := rule.GenerateRisks(model("unbounded", "bounded"))
+	assert.Nil(t, err)
+	second, err := rule.GenerateRisks(model("bounded", "unbounded"))
+	assert.Nil(t, err)
+
+	assert.Len(t, first, 1)
+	assert.Len(t, second, 1)
+}

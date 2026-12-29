@@ -41,12 +41,13 @@ detection_logic: >
   Then, in a test environment, send injection payloads through the model, and watch each sink.
 risk_assessment: >
   Likelihood starts at Likely, and impact starts at Medium. Impact steps on the highest integrity
-  rating across the asset, the callers that consume its output, and the assets it sends output to,
-  moving one level up at Confidential/Critical or above and one level down at Internal/Operational
-  or below. Additionally, likelihood moves with the asset's attractiveness (RAA) and internet
-  exposure. Once the condition is confirmed, the finding is Critical when the output reaches an
-  unsandboxed interpreter or a broadly privileged API. Otherwise, the finding is High for any sink
-  without sink-specific encoding or validation.
+  rating across the asset, the callers that consume its output directly or through a gateway or
+  guardrail (whose own rating is not counted), and the assets it sends output to, moving one level
+  up at Confidential/Critical or above and one level down at Internal/Operational or below.
+  Additionally, likelihood moves with the asset's attractiveness (RAA) and internet exposure. Once
+  the condition is confirmed, the finding is Critical when the output reaches an unsandboxed
+  interpreter or a broadly privileged API. Otherwise, the finding is High for any sink without
+  sink-specific encoding or validation.
 false_positives: >
   This rule fires on an in-scope ai-llm-endpoint, ai-model-serving, ai-agent-orchestrator, or
   ai-rag-pipeline whose output something consumes. A consumer is any asset that calls it, since the
@@ -136,7 +137,7 @@ risk:
     # and an agent or RAG pipeline, which passes the output on and carries this finding itself
     # wherever the output finally lands. Counting it here would raise the finding twice for one
     # chain (model -> agent -> sink).
-    is_not_a_consumer:
+    passes_output_on:
       parameters:
         - asset_id
       do:
@@ -154,6 +155,59 @@ risk:
                 - true: "{.attributes.ai-rag-pipeline}"
             then:
               - return: true
+        - return: false
+    # True when a gateway or guardrail relays the output to a caller that consumes it. Only then
+    # does it count as a consumer, since a gateway in front of an agent would repeat the agent's
+    # finding, while one in front of an ordinary application is the only path to that sink. One
+    # with no modeled caller counts too, since the model does not show where the output lands.
+    relays_to_a_consumer:
+      parameters:
+        - asset_id
+      do:
+        - assign:
+            - has_caller: false
+        - loop:
+            in: "{$model.incoming_technical_communication_links_mapped_by_target_id.{asset_id}}"
+            item: relayed
+            do:
+              - assign:
+                  has_caller: true
+              - assign:
+                  - passes_on: "passes_output_on({relayed.source_id})"
+              - if:
+                  false: "{passes_on}"
+                  then:
+                    - return: true
+        - if:
+            false: "{has_caller}"
+            then:
+              - return: true
+        - return: false
+    # True for a caller that is not a consumer: one that passes the output on, or a gateway or
+    # guardrail that relays it to no consumer.
+    is_not_a_consumer:
+      parameters:
+        - asset_id
+      do:
+        - assign:
+            - passes_on: "passes_output_on({asset_id})"
+        - if:
+            true: "{passes_on}"
+            then:
+              - return: true
+        - if:
+            any:
+              in: "{$model.technical_assets.{asset_id}.technologies}"
+              or:
+                - true: "{.attributes.ai-gateway}"
+                - true: "{.attributes.ai-guardrails}"
+            then:
+              - assign:
+                  - relays: "relays_to_a_consumer({asset_id})"
+              - if:
+                  false: "{relays}"
+                  then:
+                    - return: true
         - return: false
     # True when the output is consumed: a caller that consumes it (it receives the response), or
     # an outgoing link to an asset that is not model or operational infrastructure.
@@ -190,9 +244,93 @@ risk:
       do:
         - return: "adjust_likelihood(likely, {tech_asset})"
 
+    # True for a gateway or guardrail, which relays the output and does not consume it.
+    is_relay:
+      parameters:
+        - asset_id
+      do:
+        - if:
+            any:
+              in: "{$model.technical_assets.{asset_id}.technologies}"
+              or:
+                - true: "{.attributes.ai-gateway}"
+                - true: "{.attributes.ai-guardrails}"
+            then:
+              - return: true
+        - return: false
+
+    # Highest integrity rank among the callers that consume the output through this relay. The
+    # relay's own rating says little about the sink, so it is not counted. A caller that is itself
+    # a relay (a guardrail in front of a gateway) is followed one more step.
+    relayed_rank:
+      parameters:
+        - asset_id
+      do:
+        - assign:
+            - highest: 0
+        - loop:
+            in: "{$model.incoming_technical_communication_links_mapped_by_target_id.{asset_id}}"
+            item: relayed
+            do:
+              - assign:
+                  - passes_on: "passes_output_on({relayed.source_id})"
+              - if:
+                  false: "{passes_on}"
+                  then:
+                    - assign:
+                        - second_relay: "is_relay({relayed.source_id})"
+                    - if:
+                        true: "{second_relay}"
+                        then:
+                          - assign:
+                              - relayed_caller_rank: "direct_consumer_rank({relayed.source_id})"
+                        else:
+                          - assign:
+                              - relayed_integrity: "{$model.technical_assets.{relayed.source_id}.integrity}"
+                          - assign:
+                              - relayed_caller_rank: "cia_rank({relayed_integrity})"
+                    - if:
+                        greater:
+                          first: "{relayed_caller_rank}"
+                          second: "{highest}"
+                        then:
+                          - assign:
+                              highest: "{relayed_caller_rank}"
+        - return: "{highest}"
+
+    # Highest integrity rank among the direct callers of this asset that consume the output.
+    direct_consumer_rank:
+      parameters:
+        - asset_id
+      do:
+        - assign:
+            - highest_direct: 0
+        - loop:
+            in: "{$model.incoming_technical_communication_links_mapped_by_target_id.{asset_id}}"
+            item: direct
+            do:
+              - assign:
+                  - direct_passes_on: "passes_output_on({direct.source_id})"
+              - if:
+                  false: "{direct_passes_on}"
+                  then:
+                    - assign:
+                        - direct_integrity: "{$model.technical_assets.{direct.source_id}.integrity}"
+                    - assign:
+                        - direct_rank: "cia_rank({direct_integrity})"
+                    - if:
+                        greater:
+                          first: "{direct_rank}"
+                          second: "{highest_direct}"
+                        then:
+                          - assign:
+                              highest_direct: "{direct_rank}"
+        - return: "{highest_direct}"
+
     # Impact baseline: medium.
     # Impact: baseline plus the integrity step for the highest rank across the asset, its
-    # non-monitoring callers and the non-infrastructure consumers of its output.
+    # non-monitoring callers, the callers behind a gateway or guardrail, and the
+    # non-infrastructure consumers of its output.
     get_impact:
       parameters:
         - tech_asset
@@ -209,9 +347,17 @@ risk:
                   false: "{monitoring}"
                   then:
                     - assign:
-                        - caller_integrity: "{$model.technical_assets.{link.source_id}.integrity}"
-                    - assign:
-                        - target_rank: "cia_rank({caller_integrity})"
+                        - relay: "is_relay({link.source_id})"
+                    - if:
+                        true: "{relay}"
+                        then:
+                          - assign:
+                              - target_rank: "relayed_rank({link.source_id})"
+                        else:
+                          - assign:
+                              - caller_integrity: "{$model.technical_assets.{link.source_id}.integrity}"
+                          - assign:
+                              - target_rank: "cia_rank({caller_integrity})"
                     - if:
                         greater:
                           first: "{target_rank}"

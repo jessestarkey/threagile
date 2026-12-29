@@ -5,8 +5,9 @@ stride: elevation-of-privilege
 finding_class: control-not-evidenced
 cwe: 269
 description: >
-  A single identity can both perform key operations and administer or audit the same key vault's
-  access policy and activity log.
+  A key vault's separation of duties rests on no single identity being able to both perform key
+  operations and administer or audit the same vault's access policy and activity log. Nothing in
+  the model shows whether those roles are held apart.
 impact: >
   If this risk remains unmitigated, a single compromised or malicious identity can both misuse a key
   and erase the trace of that misuse, with no independent party positioned to notice.
