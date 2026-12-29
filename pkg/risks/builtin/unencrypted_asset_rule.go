@@ -35,7 +35,7 @@ func (*UnencryptedAssetRule) Category() *types.RiskCategory {
 			"storing data assets rated at least as " + types.Confidential.String() + " or " + types.Critical.String() + ". " +
 			"For technical assets storing data assets rated as " + types.StrictlyConfidential.String() + " or " + types.MissionCritical.String() + " the " +
 			"encryption must be of type " + types.DataWithEndUserIndividualKey.String() + ".",
-		RiskAssessment:             "Likelihood starts at Unlikely. Impact starts at Low and steps on the higher of the confidentiality and the integrity of the data the asset stores, since the rule fires on either. Each step is one level: impact up for a rating of confidential/critical or above, down for internal/operational or below; likelihood also moves with the asset's attractiveness (RAA) and internet exposure.",
+		RiskAssessment:             "Likelihood starts at Unlikely. Impact starts at Low and steps on the higher of the confidentiality and the integrity of the data the asset stores, since the rule fires on either. The rule fires only when one of them is confidential/critical or above, so impact always lands at Medium. Likelihood also moves with the asset's attractiveness (RAA) and internet exposure.",
 		FalsePositives:             "When all sensitive data stored within the asset is already fully encrypted on document or data level.",
 		ModelFailurePossibleReason: false,
 		CWE:                        311,
