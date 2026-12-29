@@ -49,6 +49,11 @@ func compare(firstValue Value, secondValue Value) (*Event, error) {
 		return NewEventFrom(NewNotEqualProperty(second), first, second), nil
 
 	case *DecimalValue:
+		// A zero value is not serialized, so a missing number orders as zero on either side.
+		if isMissing(secondValue) {
+			secondValue = SomeDecimalValue(decimal.Zero, nil)
+		}
+
 		second, conversionError := ToDecimalValue(secondValue)
 		if conversionError != nil {
 			return nil, conversionError
@@ -98,7 +103,6 @@ func compare(firstValue Value, secondValue Value) (*Event, error) {
 			return NewEventFrom(NewNotEqualProperty(second), first, second), nil
 
 		case *DecimalValue:
-			// A zero value is not serialized, so a missing number orders as zero.
 			return compare(SomeDecimalValue(decimal.Zero, nil), second)
 
 		case *StringValue:
@@ -200,4 +204,14 @@ func ToString(value any) (*StringValue, error) {
 	default:
 		return EmptyStringValue(), fmt.Errorf("expected string, got %T", value)
 	}
+}
+
+// isMissing is true for a value the model did not serialize.
+func isMissing(value Value) bool {
+	if value == nil {
+		return true
+	}
+
+	anyValue, isAny := value.(*AnyValue)
+	return isAny && anyValue.Value() == nil
 }

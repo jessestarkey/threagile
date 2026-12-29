@@ -50,11 +50,12 @@ risk_assessment: >
 false_positives: >
   This rule fires on an in-scope ai-llm-endpoint or ai-model-serving asset that is internet-facing
   or on an open path behind an edge component, or that has an incoming link from an outside
-  caller. An outside caller is an external entity, an internet-facing or out-of-scope asset, or a
-  frontend (a web application, reverse proxy, WAF, load balancer, or client) in a different
-  network boundary. As in Threagile's own rules, execution-environment boundaries are looked
-  through to the enclosing network boundary. Thus, a model reached only through internal services
-  (for example, an agent orchestrator) does not fire. Dispose of a confirmed-compliant asset
+  caller. An outside caller is an external entity, an internet-facing or out-of-scope asset, an
+  asset on an open path behind an edge component, or a frontend (a web application, reverse proxy,
+  WAF, load balancer, or client) in a different network boundary. As in Threagile's own rules,
+  execution-environment boundaries are looked through to the enclosing network boundary. Thus, a
+  model reached only through internal services that are not on an open path (for example, an agent
+  orchestrator two hops behind the edge) does not fire. Dispose of a confirmed-compliant asset
   through risk_tracking, logging it as mitigated once authenticated, budgeted access, minimal
   outputs, and privacy-preserving training are confirmed.
 
@@ -173,9 +174,9 @@ risk:
                     - return: "{candidate.id}"
         - return: ""
 
-    # True for an asset outside the organization's own systems: internet-facing, out of scope,
-    # or an external entity (the zero value of type, dropped on re-serialization, so "neither
-    # process nor datastore" is tested).
+    # True for a source of outside requests or content: internet-facing, out of scope, or an
+    # external entity (the zero value of type, dropped on re-serialization, so "neither process
+    # nor datastore" is tested).
     is_external:
       parameters:
         - asset_id
@@ -207,9 +208,9 @@ risk:
               - return: true
         - return: false
 
-    # True when a caller brings outside requests or content in: it is external, or it is a
-    # frontend (web application, reverse proxy, WAF, client, ...) in a different network
-    # boundary from the given one.
+    # True when a caller brings outside requests or content in: it is external, it is on an open
+    # path behind an edge component, or it is a frontend (web application, reverse proxy, WAF,
+    # client, ...) in a different network boundary from the given one.
     is_outside_caller:
       parameters:
         - caller_id
@@ -219,6 +220,10 @@ risk:
             - external: "is_external({caller_id})"
         - if:
             true: "{external}"
+            then:
+              - return: true
+        - if:
+            true: "{$model.technical_assets.{caller_id}.internet_reachable}"
             then:
               - return: true
         - assign:

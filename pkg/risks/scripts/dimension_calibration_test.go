@@ -62,7 +62,7 @@ var approvedImpactByRule = map[string]approvedImpact{
 	"service-registry-poisoning":                    {types.MediumImpact, dimI},
 	"sql-nosql-injection":                           {types.HighImpact, dimCI},
 	"unchecked-deployment":                          {types.LowImpact, dimI},
-	"unencrypted-asset":                             {types.LowImpact, dimC},
+	"unencrypted-asset":                             {types.LowImpact, dimCI},
 	"unencrypted-communication":                     {types.MediumImpact, dimCI},
 	"unguarded-access-from-internet":                {types.LowImpact, dimCIA},
 	"unguarded-direct-datastore-access":             {types.LowImpact, dimCIA},

@@ -50,15 +50,15 @@ risk_assessment: >
   sensitive data. Otherwise, the finding is Medium.
 false_positives: >
   This rule fires on an in-scope ai-rag-ingest-pipeline or ai-rag-pipeline that takes content in
-  from outside, in one of two ways. First, an outside caller writes into it through an incoming link
-  that is not readonly. An outside caller is an external entity, an internet-facing or out-of-scope
-  asset, or a frontend (a web application, reverse proxy, WAF, load balancer, or client) in a
-  different network boundary, and as in Threagile's own rules, execution-environment boundaries are
-  looked through to the enclosing network boundary. Second, it pulls from an external asset through
-  an outgoing readonly link. Read-only queries from users are not corpus writes, so they do not
-  count. Dispose of a confirmed-compliant asset through risk_tracking, logging it as mitigated once
-  approved-source ingest, per-chunk provenance, validation, and trust-level separation are
-  confirmed.
+  from outside, in one of two ways. First, an outside caller writes into it through an incoming
+  link that is not readonly. An outside caller is an external entity, an internet-facing or
+  out-of-scope asset, an asset on an open path behind an edge component, or a frontend (a web
+  application, reverse proxy, WAF, load balancer, or client) in a different network boundary, and
+  as in Threagile's own rules, execution-environment boundaries are looked through to the
+  enclosing network boundary. Second, it pulls from an external asset through an outgoing readonly
+  link. Read-only queries from users are not corpus writes, so they do not count. Dispose of a
+  confirmed-compliant asset through risk_tracking, logging it as mitigated once approved-source
+  ingest, per-chunk provenance, validation, and trust-level separation are confirmed.
 
 risk:
   id:
@@ -184,9 +184,9 @@ risk:
                     - return: "{candidate.id}"
         - return: ""
 
-    # True for an asset outside the organization's own systems: internet-facing, out of scope,
-    # or an external entity (the zero value of type, dropped on re-serialization, so "neither
-    # process nor datastore" is tested).
+    # True for a source of outside requests or content: internet-facing, out of scope, or an
+    # external entity (the zero value of type, dropped on re-serialization, so "neither process
+    # nor datastore" is tested).
     is_external:
       parameters:
         - asset_id
@@ -218,9 +218,9 @@ risk:
               - return: true
         - return: false
 
-    # True when a caller brings outside requests or content in: it is external, or it is a
-    # frontend (web application, reverse proxy, WAF, client, ...) in a different network
-    # boundary from the given one.
+    # True when a caller brings outside requests or content in: it is external, it is on an open
+    # path behind an edge component, or it is a frontend (web application, reverse proxy, WAF,
+    # client, ...) in a different network boundary from the given one.
     is_outside_caller:
       parameters:
         - caller_id
@@ -230,6 +230,10 @@ risk:
             - external: "is_external({caller_id})"
         - if:
             true: "{external}"
+            then:
+              - return: true
+        - if:
+            true: "{$model.technical_assets.{caller_id}.internet_reachable}"
             then:
               - return: true
         - assign:

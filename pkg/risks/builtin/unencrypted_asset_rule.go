@@ -35,8 +35,7 @@ func (*UnencryptedAssetRule) Category() *types.RiskCategory {
 			"storing data assets rated at least as " + types.Confidential.String() + " or " + types.Critical.String() + ". " +
 			"For technical assets storing data assets rated as " + types.StrictlyConfidential.String() + " or " + types.MissionCritical.String() + " the " +
 			"encryption must be of type " + types.DataWithEndUserIndividualKey.String() + ".",
-		// NOTE: the risk assessment does not only consider the CIs of the *stored* data-assets
-		RiskAssessment:             "Likelihood starts at Unlikely. Impact starts at Low and steps on the confidentiality of the data the asset stores. Each step is one level: impact up for a rating of confidential/critical or above, down for internal/operational or below; likelihood also moves with the asset's attractiveness (RAA) and internet exposure.",
+		RiskAssessment:             "Likelihood starts at Unlikely. Impact starts at Low and steps on the higher of the confidentiality and the integrity of the data the asset stores, since the rule fires on either. Each step is one level: impact up for a rating of confidential/critical or above, down for internal/operational or below; likelihood also moves with the asset's attractiveness (RAA) and internet exposure.",
 		FalsePositives:             "When all sensitive data stored within the asset is already fully encrypted on document or data level.",
 		ModelFailurePossibleReason: false,
 		CWE:                        311,
@@ -70,8 +69,9 @@ func (r *UnencryptedAssetRule) GenerateRisks(input *types.Model) ([]*types.Risk,
 		verySensitive := highestStoredConfidentiality == types.StrictlyConfidential || highestStoredIntegrity == types.MissionCritical
 		requiresEndUserKey := verySensitive && technicalAsset.Technologies.GetAttribute(types.IsUsuallyStoringEndUserData)
 		// Encryption at rest protects what the asset stores, so the CIA step reads the stored data.
-		storedImpact := impactForRatings(types.LowImpact, r.Category().STRIDE, highestStoredConfidentiality,
-			highestStoredIntegrity, input.HighestStoredAvailability(technicalAsset))
+		// It takes the higher of confidentiality and integrity, since the rule fires on either.
+		storedImpact := types.AdjustImpactForRank(types.LowImpact,
+			max(int(highestStoredConfidentiality), int(highestStoredIntegrity)))
 		if technicalAsset.Encryption == types.NoneEncryption {
 			risks = append(risks, r.createRisk(technicalAsset, storedImpact, requiresEndUserKey))
 			continue

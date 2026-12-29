@@ -52,11 +52,13 @@ risk_assessment: >
   from a public hub or package index at load time without pinning or verification. However, the
   finding is High when they are pulled through an internal registry without scanning.
 false_positives: >
-  This rule fires on every in-scope ai-model-registry, ai-model-serving, ai-agent-orchestrator, and
-  ai-tool-server asset, because each one loads third-party AI components. However, likelihood steps
-  up one level when the asset pulls, through an outgoing readonly link, from an external asset,
-  namely an external entity, or an internet-facing or out-of-scope asset, such as a public model hub
-  or package index. Callers of the asset do not count. Dispose of a confirmed-compliant asset
+  This rule fires on every in-scope ai-model-registry, ai-model-serving, ai-agent-orchestrator,
+  and ai-tool-server asset, because each one loads third-party AI components. However, likelihood
+  steps up one level when the asset pulls, through an outgoing readonly link, from a source the
+  organization does not run, namely an external entity or an out-of-scope asset, such as a public
+  model hub or package index. An in-scope internet-facing asset is the organization's own and does
+  not count, and neither do callers of the asset. The link must set readonly, since a link that
+  only sends (a call to a vendor API) pulls no component. Dispose of a confirmed-compliant asset
   through risk_tracking, logging it as mitigated once approved-source admission, pinning with
   verification, scanning, and an AI bill of materials are confirmed.
 
@@ -113,16 +115,15 @@ risk:
                     - return: true
         - return: false
 
-    # True for an asset outside the organization's own systems: internet-facing, out of scope,
-    # or an external entity (the zero value of type, dropped on re-serialization, so "neither
-    # process nor datastore" is tested).
+    # True for a source the organization does not run: out of scope, or an external entity (the
+    # zero value of type, dropped on re-serialization, so "neither process nor datastore" is
+    # tested). An in-scope internet-facing asset is the organization's own, so it does not count.
     is_external:
       parameters:
         - asset_id
       do:
         - if:
             or:
-              - true: "{$model.technical_assets.{asset_id}.internet}"
               - true: "{$model.technical_assets.{asset_id}.out_of_scope}"
               - and:
                   - not-equal:

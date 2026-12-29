@@ -221,3 +221,30 @@ func TestUnboundedConsumptionLeavesAnEndpointBehindAGatewayToTheGateway(t *testi
 		"the gateway carries the finding for the endpoint it fronts, while an endpoint on the open "+
 			"path with no gateway in front carries its own")
 }
+
+// A caller on an open path behind an edge component relays internet requests, whatever its
+// technology and boundary.
+func TestOutsideCallerIncludesACallerOnAnOpenPath(t *testing.T) {
+	api := agencyAsset("api", "web-service-rest", agencyLink("api>llm", "llm", false))
+	model := boundaryModel(map[string]string{"api": "core", "llm": "core"}, api, agencyAsset("llm", "ai-llm-endpoint"))
+
+	assert.Empty(t, generateScriptRisks(t, aiUnboundedConsumption, model), "a backend in the same boundary")
+
+	api.InternetReachable = true
+	assert.Len(t, generateScriptRisks(t, aiUnboundedConsumption, model), 1)
+}
+
+func TestSupplyChainDoesNotCountAnInScopeInternetFacingSource(t *testing.T) {
+	mirror := agencyAsset("mirror", "web-server")
+	mirror.Internet = true
+	model := boundaryModel(map[string]string{},
+		mirror,
+		agencyAsset("registry", "ai-model-registry", agencyLink("registry>mirror", "mirror", true)),
+	)
+
+	fired := firedOn(generateScriptRisks(t, aiSupplyChainCompromise, model))
+
+	assert.Equal(t, types.PossibleLikelihood, fired["registry"].ExploitationLikelihood,
+		"the organization's own internet-facing mirror is not an outside source")
+}
+
